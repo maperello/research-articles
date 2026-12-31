@@ -1,0 +1,18 @@
+/* Reading layout on top of the LaTeXML default styles */
+body { margin: 0; background: #fff; color: #1a1a1a; }
+.ltx_page_main { max-width: 48rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+.ltx_page_content { font-size: 1.06rem; line-height: 1.55; }
+.ltx_page_content .ltx_p { overflow-wrap: break-word; }
+.ltx_title_document { font-size: 1.25rem !important; font-weight: normal; line-height: 1.35; }
+.ltx_title_document .ltx_text { font-size: 1.75rem !important; font-weight: bold; }
+.ltx_text.ltx_font_typewriter { overflow-wrap: anywhere; }
+.ltx_equationgroup, .ltx_equation { max-width: 100%; }
+a { color: #1f4e8c; }
+@media print { .ltx_page_main { max-width: none; padding: 0; } }
+@media (max-width: 52rem) {
+  .ltx_page_content table.ltx_tabular, .ltx_page_content table.ltx_equation,
+  .ltx_page_content table.ltx_equationgroup { display: block; overflow-x: auto; max-width: 100%; }
+  .ltx_para, .ltx_p, .ltx_abstract { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+}
+.ltx_page_content td.ltx_td .ltx_text { overflow-wrap: anywhere; }
+.ltx_page_content th.ltx_td .ltx_text { overflow-wrap: normal; word-break: normal; }

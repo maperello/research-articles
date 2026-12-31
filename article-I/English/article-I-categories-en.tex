@@ -1,0 +1,1419 @@
+% !TeX program = xelatex
+% UTF-8
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,enumitem,booktabs,longtable,array,microtype}
+\usepackage[english]{babel}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=3pt}
+\emergencystretch=2em
+\newtheorem{teorema}{Theorem}[section]
+\newtheorem{lema}[teorema]{Lemma}
+\newtheorem{proposicio}[teorema]{Proposition}
+\newtheorem{corollari}[teorema]{Corollary}
+\newtheorem{principal}{Theorem}
+\renewcommand{\theprincipal}{\Alph{principal}}
+\theoremstyle{definition}
+\newtheorem{definicio}[teorema]{Definition}
+\newtheorem{observacio}[teorema]{Remark}
+\newcommand{\ZFC}{\mathrm{ZFC}}\newcommand{\ZF}{\mathrm{ZF}}
+\newcommand{\Dom}{\mathrm{Dom}}\newcommand{\Cod}{\mathrm{Cod}}\newcommand{\Com}{\mathrm{Com}}
+\newcommand{\Ob}{\mathrm{Ob}}\newcommand{\Disc}{\mathrm{Disc}}\newcommand{\Ter}{\mathrm{Term}}
+\newcommand{\CM}{\mathrm{CM}}\newcommand{\Epi}{\mathrm{Epi}}\newcommand{\Mono}{\mathrm{Mono}}
+\newcommand{\Set}{\mathrm{Set}}\newcommand{\Cat}{\mathrm{Cat}}\newcommand{\Vm}{\mathrm V}
+\newcommand{\cS}{\mathcal S}\newcommand{\cC}{\mathcal C}\newcommand{\cD}{\mathcal D}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\uu}{\mathbf 1}\newcommand{\dd}{\mathbf 2}\newcommand{\tr}{\mathbf 3}
+\newcommand{\Kb}{\mathrm K_!}
+\newcommand{\Uu}{(\mathrm U)}\newcommand{\Pp}{(\mathrm P)}\newcommand{\Dd}{(\mathrm D)}
+\newcommand{\Nn}{(\mathrm N)}\newcommand{\AC}{(\mathrm{AC})}\newcommand{\SR}{(\mathrm{SR})}
+\newcommand{\Ei}{(\mathrm{E1})}\newcommand{\Eii}{(\mathrm{E2})}\newcommand{\Eiii}{(\mathrm{E3})}
+\newcommand{\de}{^{\delta}}\newcommand{\sk}{\mathrm{sk}}\newcommand{\disc}{\mathrm{disc}}\newcommand{\Mar}{\mathrm{Mar}}\newcommand{\SRm}{(\mathrm{SR}^{-})\de}\newcommand{\eqc}{\approx}\newcommand{\pc}{\mathrel{\hat\in}}\newcommand{\rin}{\mathrel{\dot\in}}\newcommand{\ETCS}{\mathrm{ETCS}}
+\newcommand{\Fiii}{\mathcal F_{\mathrm{III}}}
+\newcommand{\buit}{\mathrm{Buit}}\newcommand{\disj}{\mathrm{Disj}}
+\newcommand{\eps}{\mathrel{\varepsilon}}
+\newcommand{\Lean}[1]{\texttt{\small #1}}
+\title{The Category of Categories in First-Order Logic\\[.32em]\large Independence of Thirteen Axiom Blocks\\and Reconstruction with Eight Named Constants}
+\author{Miquel A. Perelló}
+\date{\normalsize Publication date\enspace$\cdot$\enspace 31 December 2026}
+\hypersetup{pdftitle={The Category of Categories in First-Order Logic},pdfauthor={Miquel A. Perelló},pdfsubject={Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants},pdflang={en}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a first-order theory of functors with composition as a primitive relation and eight constants naming the categories $\mathbf 1$, $\mathbf 2$ and $\mathbf 3$ and five face maps. The thirteen axiom blocks comprise the category laws, a terminal object axiom, three reconstruction blocks and five blocks of the elementary theory of the category of sets with structural replacement, relativized to discrete objects. If $\mathrm{ZFC}$ is consistent, no block follows from the other twelve. We reconstruct each model as the category of internal categories in its category of discrete objects, up to an equivalence preserving the three named categories and all five face maps through a single compatible family of isomorphisms. We prove that a second presentation requiring finite limits, exponentials and finite colimits in the ambient category has the same models. In the converse direction we derive point separation by a majority argument and construct a natural numbers object from a least subobject of loops. In this second presentation, the axiom asserting that every sketch is realizable is independent of the others. Without it, the remaining axioms do not imply that the discrete objects have a natural numbers object. Lean certifies the existence of countermodels for all thirteen blocks, with no consistency assumptions in the statements, and verifies some of the other results.
+\end{abstract}
+\tableofcontents
+\section{Introduction}
+
+\subsection{The problem}
+
+Lawvere proposed taking the notion of a functor between categories as the foundation of mathematics \cite{lawvere66}. Isbell \cite{isbell} pointed out a difficulty with his axiomatization, which Blanc and Preller \cite{blancpreller} subsequently analyzed. The axioms did not guarantee that every description of a category by its objects, arrows and composition is realized by a category of the theory. We study a first-order theory of functors, $T_3$, that addresses this issue through three axiom blocks. We prove three results. If $\ZFC$ is consistent, the thirteen blocks are independent. Every model can be reconstructed from its discrete objects while retaining the constants. Finally, the theory has the same theorems as a presentation that requires certain constructions throughout the ambient category.
+
+\subsection{The theory}
+
+The language $L_3$ has domain, codomain and composition relations and eight constants denoting the categories $\uu$, $\dd$ and $\tr$ and the five face maps $0,1:\uu\to\dd$ and $\alpha,\beta,\gamma:\dd\to\tr$. We read individuals as functors and objects as categories. The axioms of $T_3$ form the list $\Sigma_3$ of thirteen blocks (Definition~\ref{def:sigma3}).
+\begin{itemize}
+\item The category laws form four blocks, and the terminal object axiom forms a fifth, $(\mathrm U_1)$.
+\item The blocks $\Ei$, $\Eii$ and $\Eiii$ describe how to reconstruct a category from discrete objects. Each category has data for its objects, arrows and composable pairs. Every homomorphism between the sketches given by these data comes from a unique functor, and every sketch of discrete objects is isomorphic to the sketch of some category. Here a \emph{sketch} is a tuple consisting of an object of objects, an object of arrows, an object of composable pairs and the structure maps of an internal category (Definition~\ref{def:dades}).
+\item The blocks $\Pp\de$, $\Dd\de$, $\Nn\de$, $\AC\de$ and $\SR\de$ are five blocks of the list $\Sigma_2$ for maps, interpreted in the discrete objects.
+\end{itemize}
+A \emph{block} is an axiom, a conjunction of clauses or a schema treated as a unit. The list $\Sigma_2$ consists of ten blocks in the language of maps and is equivalent to the elementary theory of the category of sets, $\ETCS$, together with a structural replacement schema (Corollary~\ref{co:etcs}). Section~\ref{sec:estructural} collects the results we need.
+
+\subsection{Results}
+
+\begin{principal}\label{pa:indep3}
+Suppose that $\ZFC$ is consistent. No block of $\Sigma_3$ follows from the other twelve.
+\end{principal}
+
+This is Theorem~\ref{th:indep3}, which specifies a sufficient hypothesis in each case. The countermodels for $\Ei$ and $\Eii$ are categories with marked arrows, and the countermodel for $\Eiii$ is the category of preorders. Proposition~\ref{pr:clausules} also separates the clauses of two of the blocks.
+
+\begin{principal}\label{pa:retorn}
+If $\cS$ is a model of $\Sigma_2$, the category $\Cat(\cS)$ of internal categories in $\cS$ is a model of $\Sigma_3$, and its discrete objects form a category equivalent to $\cS$. If $\cC$ is a model of $\Sigma_3$, its discrete objects form a model $\cD(\cC)$ of $\Sigma_2$, and there is an equivalence from $\cC$ to $\Cat(\cD(\cC))$ preserving the eight constants up to isomorphism.
+\end{principal}
+
+These are Theorems~\ref{th:cats} and~\ref{th:retornC} and Proposition~\ref{pr:discretes}. The second theorem makes essential use of the eight constants. It requires three object isomorphisms compatible with the five face maps. Along the way we prove that points separate arrows between discrete objects using a fragment of $\Sigma_3$ that includes neither choice nor structural replacement (Theorem~\ref{th:separacio3}).
+
+\begin{principal}\label{pa:fiii}
+Let $\Fiii$ be the presentation of Definition~\ref{def:fiii}, which requires finite limits, exponentials and finite colimits in the ambient category. The theories axiomatized by $\Sigma_3$ and $\Fiii$ have the same theorems. In $\Fiii$ the axiom $\Eiii$ does not follow from the others, and without it the remaining axioms do not imply $\Nn\de$.
+\end{principal}
+
+The first assertion is Theorem~\ref{th:fiii} and the second is Proposition~\ref{pr:e3fiii}(a). The countermodel has infinitely many objects. They are the finite categories coded in $V_\omega$ in which every endomorphism is an identity. Its arrows are all functors between these categories. Lean certifies this countermodel.
+
+\subsection{Related work}
+
+\emph{Categories and functors.} Lawvere states that the theorems of the elementary theory of the category of sets hold when relativized to discrete objects \cite[p.~11]{lawvere66} and gives a version for models \cite[p.~16]{lawvere66}. Blanc and Preller show that neither is a theorem of Lawvere's basic theory. They also point out that the claim about realizing descriptions \cite[p.~15]{lawvere66} fails in that theory. They describe a model of it in which all categories are finite and the monoid proposed as the natural numbers coincides with the terminal object \cite[pp.~14--16]{blancpreller}. Proposition~\ref{pr:discretes} establishes the analogue for $\Sigma_3$. Reconstructing the model with its eight constants is a separate assertion. Blanc and Donnadieu \cite{blancdonnadieu} resolve the difficulty pointed out by Isbell by an axiom that constructs categories and functors from sketches of discrete objects. They prove that the discrete objects form a well-pointed topos \cite[Ch.~IV]{blancdonnadieu} with a natural numbers object, which they obtain from the coequalizer of the two endpoints of $\dd$ \cite[Ch.~VI]{blancdonnadieu}. Their theory requires finite limits, finite colimits and exponentials throughout the category, and requires $\dd$ to be a generator. It includes no replacement schema of any kind. Our blocks $\Ei$, $\Eii$ and $\Eiii$ derive from their sketch axiom \cite[Axiom~2-9, pp.~143--144]{blancdonnadieu}. McLarty \cite{mclartycat} gives a different axiomatization and proves independence results for his axioms, which differ from those of $\Sigma_3$. He proves that adding an axiom of infinity yields a theory equiconsistent with the theory of well-pointed toposes with a natural numbers object and separation \cite[§8, p.~1253]{mclartycat}. He derives separation by points for discrete objects from the assumption that $\dd$ is a generator. He studies the existence of sets of objects and of arrows, establishes a correspondence between functors and internal functors when arrow sets exist, and shows that small internal categories may fail to be realizable \cite[§5--6]{mclartycat}. McLarty thus already distinguishes the three questions corresponding to $\Ei$, $\Eii$ and $\Eiii$. Here we formulate each as a separate axiom block and prove its independence within the list of thirteen. Hughes and Miranda \cite{hughesmiranda} characterize the 2-categories of small categories of a model of $\ETCS$. They prove that a category $\mathcal E$ is a model of $\ETCS$ if and only if the 2-category $\Cat(\mathcal E)$ is a model of their theory, and that every model of the latter is 2-equivalent to the 2-category of internal categories in its discrete objects \cite[Theorem~9.3, pp.~226--227]{hughesmiranda}. Their definition is two-dimensional. It neither specifies a tuple of eight constants such as that of $L_3$ nor includes the structural replacement schema for discrete objects. The authors announce an extension with a discrete opfibration classifier satisfying a categorified form of replacement \cite[pp.~197, 232 and~240, entry HM]{hughesmiranda}. The presentation $\Sigma_3$ explicitly includes structural replacement for discrete objects.
+
+The table compares our results on $\Sigma_3$ with earlier work. The underlying theories differ, so we do not assume that Axiom 2-9 is literally equivalent to $\Ei$, $\Eii$ and $\Eiii$.
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}p{.37\linewidth}>{\raggedright\arraybackslash}p{.38\linewidth}@{}}
+\toprule
+Topic & Earlier work & This paper\\
+\midrule
+Sketches & \cite[Axiom~2-9]{blancdonnadieu} gives the passage from categories and functors to sketches and realizes homomorphisms up to comparison isomorphisms. \cite[§6]{mclartycat} studies object sets, internal functors and limits on realizability. & We treat $\Ei$, $\Eii$ and $\Eiii$ as separate blocks, with data defined by universal properties. Their independence follows given a model of $\ZFC$ (Lemmas~\ref{le:e1e2} and~\ref{le:e3}).\\
+\addlinespace
+Discrete objects & \cite[Ch.~IV]{blancdonnadieu} obtains a well-pointed topos in a theory with choice in which $\dd$ is a generator. & Points separate arrows over $\Gamma$ without choice or structural replacement (Theorem~\ref{th:separacio3}). In $\Fiii$ the proof uses the majority operation and $\AC\de$ (Proposition~\ref{pr:puntsfiii}).\\
+\addlinespace
+Natural numbers & The coequalizer of the endpoints of $\dd$ in \cite[Theorem~4]{blancpreller} and \cite[Ch.~VI]{blancdonnadieu}. & The least subobject of loops and the endomorphism monoid (Proposition~\ref{pr:natsfiii}).\\
+\addlinespace
+From the base to categories & \cite[Theorem~9.3(1)]{hughesmiranda} passes from $\ETCS$ to the 2-category of internal categories. & From (S1)--(S3) we transfer the five blocks separately (Theorem~\ref{th:cat}). For structural replacement see Theorem~\ref{th:cats}.\\
+\addlinespace
+From categories to the base & \cite[Proposition~3.1 and Theorem~9.3(2)]{hughesmiranda} reconstructs by a 2-equivalence using Bourke's characterization. & Reconstruction in a first-order theory of functors uses three isomorphisms compatible with the five designated face maps (Theorem~\ref{th:retornC}).\\
+\addlinespace
+Independence & \cite[§9--10]{mclartycat} uses preorders, distinguished squares and substandard models for a different axiomatization. & The thirteen blocks are independent if $\ZFC$ is consistent (Theorem~\ref{th:indep3}).\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Our comparison is confined to the presentations discussed above. Within a single first-order language we separate the existence of data, lifting with fixed data and realization, and establish the independence of each block in the list of thirteen. Reconstruction preserves the entire diagram of constants. As for $\ZFC$, Theorem~\ref{th:catm} constructs a model of $\Sigma_3$ from each model of $\ZFC$. The converse consistency implication lies outside the scope of this paper.
+
+\subsection{Proofs and certificates}
+
+Our metatheory is $\ZFC$. Our proofs are semantic, using model constructions and the completeness theorem. The matrix accompanying Theorem~\ref{th:indep3} specifies the hypothesis used in each construction. Lean certifies the existence of a countermodel for each of the thirteen blocks and some of the other results. In particular, it certifies two models in which every axiom of $\Fiii$ holds except $\Eiii$, which fails in both. In one model $\Nn\de$ holds and in the other it fails. Section~\ref{sec:certificacio} explains what this means, and Appendix~\ref{ap:lean} lists the certificates. The round trip with constants and the equivalence of the two presentations have no formal certificates.
+
+\subsection{Organization}
+
+Section~\ref{sec:marc} introduces the language, typed formulas, invariance and relativization. Section~\ref{sec:estructural} presents $\Sigma_2$, its models and the structures used as countermodels. Section~\ref{sec:categories} introduces $\Sigma_3$, studies its discrete objects, constructs models using internal categories and proves independence. Section~\ref{sec:retorn} proves the round-trip result with constants, and Section~\ref{sec:fiii} establishes equivalence with the second presentation. Appendix~\ref{ap:literal} gives the literal formulas and Appendix~\ref{ap:lean} matches the results to the Lean declarations.
+
+\emph{Dependencies.} The round trip with constants (Theorem~\ref{th:retornC}) uses $\Ei$, $\Eii$ and $\Eiii$, Lemmas~\ref{le:lectura} and~\ref{le:esbint} and the representation~\eqref{eq:rep} in Theorem~\ref{th:cat}. The equivalence with $\Fiii$ (Theorem~\ref{th:fiii}) uses this result via Proposition~\ref{pr:s3fiii}. Neither proof uses independence (Theorem~\ref{th:indep3}). Outside this introduction, no proof invokes a later result. References to Appendix~\ref{ap:literal} point to formulas.
+
+\section{Logical and metatheoretical framework}\label{sec:marc}
+
+\subsection{Logic, theories and models}
+
+We work in classical first-order logic with equality. All structures have nonempty domains. The languages are
+\[
+ L_1=\{\in\},\qquad L_2=\{\Dom,\Cod,\Com\},\qquad L_3=L_2\cup\{\uu,\dd,\tr,0,1,\alpha,\beta,\gamma\},
+\]
+where $\in$, $\Dom$ and $\Cod$ are binary and $\Com$ is ternary. A schema is the set of its instances. We take all free variables in an axiom, including the parameters of a schema, to be universally quantified. For a set $\Sigma$ of sentences, $\mathrm{Cn}(\Sigma)$ is the set of sentences derivable from it.
+
+The metatheory is $\ZFC$. By completeness, $\Sigma\vdash\sigma$ if and only if $\sigma$ holds in every model of $\Sigma$. Almost all the proofs in this paper are semantic and use this equivalence. We neither construct transformations of derivations nor investigate the weakest metatheory required.
+
+A model of $\ZFC$ is a set $M$ in the metatheory equipped with a relation $\in^M$. We do not assume that $\in^M$ is actual membership, that $M$ is externally well-founded, or that its natural numbers are those of the metatheory. When we reason \emph{inside $M$}, we understand sets, functions, ranks, cardinals and $\omega$ in the sense of $M$.
+
+\subsection{Categories as first-order structures}
+
+In $L_2$ there is a single sort of individuals, which we regard as arrows. The objects are the identities. We write
+\[
+ \Ob(a):\ \Dom(a,a)\land\Cod(a,a),\qquad f:a\to b\,:\ \Dom(f,a)\land\Cod(f,b).
+\]
+We read $\Com(f,g,h)$ as $h=f;g$, meaning “$f$ followed by $g$”. Consider the following four axioms.
+\begin{description}[leftmargin=12mm,labelwidth=10mm]
+\item[$A_1$] $\forall f\,\exists!a\,\Dom(f,a)$ and $\forall f\,\exists!b\,\Cod(f,b)$.
+\item[$A_2$] $\forall f,g\,\bigl(\exists a\,(\Cod(f,a)\land\Dom(g,a))\Leftrightarrow\exists h\,\Com(f,g,h)\bigr)$.
+\item[$A_5$] $\forall f,a\,(\Dom(f,a)\Rightarrow\Com(a,f,f))$ and $\forall f,b\,(\Cod(f,b)\Rightarrow\Com(f,b,f))$.
+\item[$\Kb$] $\Com(f,g,p)\land\Com(p,h,w)\Rightarrow\exists q\,\bigl(\Com(g,h,q)\land\Com(f,q,w)\land\forall z\,(\Com(f,q,z)\Rightarrow z=w)\bigr)$.
+\end{description}
+
+\begin{proposicio}\label{pr:categoria}
+A structure for $L_2$ satisfies $A_1$, $A_2$, $A_5$ and $\Kb$ if and only if it is a category. That is, domains and codomains are objects, the composite $f;g$ exists precisely when $\Cod\,f=\Dom\,g$ and is then unique with the prescribed endpoints, identities act as units, and composition is associative.
+\end{proposicio}
+\begin{proof}
+The four blocks hold immediately in any category. Conversely, by $A_1$ we may write $\Dom\,f$ and $\Cod\,f$ as functions.
+
+\emph{Endpoints are objects.} Let $a=\Dom\,f$. By $A_5$ we have $\Com(a,f,f)$, and by $A_2$ we have $\Cod\,a=\Dom\,f=a$. Let $b=\Cod\,g$. By $A_5$ we have $\Com(g,b,g)$, and by $A_2$ we have $\Dom\,b=\Cod\,g=b$. Thus $\Cod(\Dom\,f)=\Dom\,f$ and $\Dom(\Cod\,g)=\Cod\,g$ for all $f$ and $g$. Since $a=\Cod\,a$, we also have $\Dom\,a=\Dom(\Cod\,a)=\Cod\,a=a$, so $a$ is an object. The case of $b$ is symmetric.
+
+\emph{Units.} Let $a=\Dom\,p$. Applying $\Kb$ to $\Com(a,a,a)$ and $\Com(a,p,p)$ gives $q$ with $\Com(a,p,q)$ and $\Com(a,q,p)$, where $p$ is the unique $z$ such that $\Com(a,q,z)$. By $A_2$ we have $\Dom\,q=\Cod\,a=a$, and by $A_5$ we have $\Com(a,q,q)$. Hence $q=p$, and $p$ is the unique $z$ such that $\Com(a,p,z)$. Now let $b=\Cod\,p$ and apply $\Kb$ to $\Com(p,b,p)$ and $\Com(p,b,p)$. There is a $q$ with $\Com(b,b,q)$, and $p$ is the unique $z$ such that $\Com(p,q,z)$. By the preceding case, $q=b$. Thus $p$ is the unique $z$ such that $\Com(p,b,z)$.
+
+\emph{Uniqueness and endpoints.} Suppose $\Com(f,g,p)$ and let $c=\Cod\,p$. Applying $\Kb$ to $\Com(f,g,p)$ and $\Com(p,c,p)$ gives $q$ with $\Com(g,c,q)$, where $p$ is the unique $z$ such that $\Com(f,q,z)$. By $A_2$ we have $\Cod\,g=\Dom\,c=c$, and by the preceding step $q=g$. Thus $p$ is the unique composite of $f$ and $g$, and $\Cod\,p=\Cod\,g$. Let $a=\Dom\,f$. From $\Com(a,f,f)$ and $\Com(f,g,p)$, axiom $\Kb$ gives $q$ with $\Com(f,g,q)$ and $\Com(a,q,p)$. By uniqueness $q=p$, and by $A_2$ we obtain $\Dom\,p=\Cod\,a=a$.
+
+\emph{Associativity.} If $(f;g);h$ exists, $\Kb$ asserts that $g;h$ and $f;(g;h)$ exist and that $f;(g;h)=(f;g);h$. Conversely, if $f;(g;h)$ exists, the endpoint conditions ensure that $(f;g);h$ exists as well.
+\end{proof}
+
+\subsection{Typed formulas}
+
+A \emph{context} is a finite list of declarations of the form $A:\Ob$ or $f:A\to B$, where $A$ and $B$ are previously declared object variables. Each variable is declared exactly once. An object variable $A$ also counts as an arrow $A\to A$, namely the identity.
+
+\begin{definicio}\label{def:tipada}
+The formulas of $L_2$ that are \emph{typed} in a context $\Delta$ are those generated by the following rules.
+\begin{enumerate}[label=(T\arabic*)]
+\item $x=y$, if $x$ and $y$ have in $\Delta$ the same type $A\to B$, with the very same variables $A$ and $B$.
+\item $\Com(x,y,z)$, if $\Delta$ contains $x:A\to B$, $y:B\to C$ and $z:A\to C$.
+\item Combinations of formulas typed in $\Delta$ using logical connectives.
+\item $\exists A\,(\Ob(A)\land\varphi)$ and $\forall A\,(\Ob(A)\Rightarrow\varphi)$, if $\varphi$ is typed in $\Delta,\ A:\Ob$.
+\item $\exists f\,(f:A\to B\land\varphi)$ and $\forall f\,(f:A\to B\Rightarrow\varphi)$, if $\varphi$ is typed in $\Delta,\ f:A\to B$.
+\end{enumerate}
+In (T4) and (T5) the bound variable is fresh. A \emph{typed sentence} is a formula typed in the empty context. For $L_3$ we treat the eight constants as distinguished names. A typed formula of $L_3$ is a formula typed in a context in which these names have the declared types
+\[
+ \uu,\dd,\tr:\Ob,\qquad 0,1:\uu\to\dd,\qquad \alpha,\beta,\gamma:\dd\to\tr .
+\]
+\end{definicio}
+
+In a typed formula, $\Dom$ and $\Cod$ occur only in guards. The expression $A=B$ between two distinct object variables is untyped. Simply forbidding equality between objects would not suffice. The formula $\exists f\,(\Dom(f,A)\land\Dom(f,B))$ contains no equality and is equivalent in any category to $A=B$.
+
+An \emph{assignment} of a context $\Delta$ in a category $\cC$ assigns to each variable an object or arrow of the declared type. Two assignments $\rho$ and $\rho'$ are \emph{isomorphic} if there are isomorphisms $\iota_A:\rho(A)\to\rho'(A)$, one for each object variable, such that $\rho(f);\iota_B=\iota_A;\rho'(f)$ for each $f:A\to B$ in $\Delta$.
+
+\begin{teorema}[Invariance under isomorphism]\label{th:inviso}
+If $\varphi$ is typed in $\Delta$ and $\rho$ and $\rho'$ are isomorphic, then $\cC\models\varphi[\rho]$ if and only if $\cC\models\varphi[\rho']$.
+\end{teorema}
+\begin{proof}
+We argue by induction. Conjugation by the isomorphisms, $x\mapsto\iota_A^{-1};x;\iota_B$, is a bijection from the arrows $\rho(A)\to\rho(B)$ to the arrows $\rho'(A)\to\rho'(B)$. It preserves composition and takes $\rho(x)$ to $\rho'(x)$. This proves (T1) and (T2), and (T3) is immediate. In (T4) the same object witnesses both assignments, with its identity as the new isomorphism. In (T5), if $x$ is a witness for $\rho$, the conjugate of $x$ is a witness for $\rho'$, and the extended assignments are isomorphic. The converse is symmetric. Negation reduces universal quantifiers to existential ones.
+\end{proof}
+
+A \emph{functor} is a map from the individuals of one category to those of another that preserves $\Dom$, $\Cod$ and $\Com$. It is an \emph{equivalence} if it induces a bijection from the arrows $A\to B$ to the arrows $F(A)\to F(B)$ for all objects $A$ and $B$, and every object of the target is isomorphic to some $F(A)$. Two categories are \emph{equivalent} if there is an equivalence from one to the other. Choice in the metatheory makes this relation symmetric.
+
+\begin{teorema}[Invariance under equivalence]\label{th:inveq}
+Let $F:\cC\to\cD$ be an equivalence, $\varphi$ a formula typed in $\Delta$ and $\rho$ an assignment of $\Delta$ in $\cC$. Then $\cC\models\varphi[\rho]$ if and only if $\cD\models\varphi[F\rho]$. In particular, equivalent categories satisfy the same typed sentences.
+\end{teorema}
+\begin{proof}
+We argue by induction. Rules (T1) and (T2) follow because $F$ preserves composition and is injective on each hom-set. Rule (T5) follows from surjectivity on these hom-sets. In (T4), if $X$ is a witness in $\cC$, then $F(X)$ is a witness in $\cD$. Conversely, suppose $Y$ is a witness in $\cD$ and $F(X)\cong Y$. The quantified variable is declared last and no arrow in the context depends on it. Hence the assignment giving it the value $Y$ is isomorphic to the one giving it the value $F(X)$. By Theorem~\ref{th:inviso}, $F(X)$ is also a witness, and by the induction hypothesis so is $X$.
+\end{proof}
+
+Both theorems are known. Shulman states them for his language \cite[Lemmas 3.4 and 3.5]{shulman}. The converse asserts that every formula invariant under equivalences is equivalent to a typed formula. Blanc \cite{blanc} states this result, as does Freyd \cite{freyd} for sentences, both with proof sketches. We do not use the converse here.
+
+\begin{observacio}\label{ob:tipus-constants}
+The theorems hold for $L_3$ when the isomorphisms and functors respect the constants. One must check in each model that the constants have the declared types.
+\end{observacio}
+
+\subsection{Relativization}
+
+Let $\cC$ be a structure for $L_3$. An object $X$ is \emph{discrete} if
+\[
+ \Disc(X):\ \forall h{:}\dd\to X\ \exists u{:}\dd\to\uu\ \exists x{:}\uu\to X\ \Com(u,x,h).
+\]
+For a typed formula $\varphi$ of $L_2$, we obtain $\varphi\de$ by adding $\Disc(A)$ to the guard of each object quantifier. We do not relativize the quantifiers inside $\Disc$ again. If $\cC$ is a category, $\cD(\cC)$ is the full subcategory of discrete objects.
+
+\begin{lema}[Relativization]\label{le:relativitzacio}
+Let $\cC$ be a structure for $L_3$ that is a category and has at least one discrete object. Let $\varphi$ be a formula of $L_2$ typed in a context $\Delta$. For every assignment $\rho$ of $\Delta$ that assigns discrete objects to the object variables,
+\[
+ \cC\models\varphi\de[\rho]\iff\cD(\cC)\models\varphi[\rho].
+\]
+In particular, for a typed sentence $\sigma$, we have $\cC\models\sigma\de$ if and only if $\cD(\cC)\models\sigma$.
+\end{lema}
+\begin{proof}
+We argue by induction. In (T1) and (T2), equality and composition of arrows in $\cD(\cC)$ are those of $\cC$. Rule (T3) is immediate. In (T4), the objects of $\cC$ satisfying the extended guard are precisely the objects of $\cD(\cC)$, since we evaluate $\Disc$ in $\cC$. In (T5), the endpoints are discrete, and the arrows between two discrete objects are the same in $\cC$ and $\cD(\cC)$.
+\end{proof}
+
+The proof uses no further property of the constants. In particular, it does not require them to have the intended types.
+
+\begin{observacio}\label{ob:dom-restringit}
+In countermodels, $\cC$ need not be a category. For any typed sentence $\sigma$ and any structure $\cC$ for $L_3$, we have $\cC\models\sigma\de$ if and only if $\sigma$ holds in the structure $\cC\de$ with the same individuals, the same relations $\Cod$ and $\Com$, and first relation $\Dom(f,a)\land\Disc(a)$. Indeed, the guard $\Ob(A)$ interpreted in $\cC\de$ reads $\Ob(A)\land\Disc(A)$, and the guard $f:A\to B$ is unchanged because $A$ is already discrete at that point. The certificates use this interpretation.
+\end{observacio}
+
+
+\subsection{Independence of axiom blocks}
+
+\begin{definicio}\label{def:independencia}
+Let $\Sigma$ be a finite list of \emph{blocks}, each a sentence, a conjunction of sentences or a schema. A block $B$ is \emph{independent} in $\Sigma$ if some sentence in $B$ is not derivable from the union of the other blocks. The list $\Sigma$ is \emph{independent} if each of its blocks is independent.
+\end{definicio}
+
+By soundness and completeness, $B$ is independent if and only if there is a structure in which all the other blocks hold and some sentence of $B$ fails. We call such a structure a \emph{countermodel} for $B$. Three points deserve emphasis.
+\begin{itemize}
+\item Independence is a property of a \emph{presentation}, not of the theory. It depends on how the axioms of the theory are grouped into blocks and how these blocks are formulated.
+\item If $B$ is a conjunction, independence of $B$ implies nothing about independence of its individual clauses. For a schema it does not imply that every instance is needed.
+\item A countermodel must satisfy \emph{all} the other blocks. No background axioms are exempt. In particular, the countermodels for $A_1$, $A_2$, $A_5$ and $\Kb$ are not categories. In them we read the remaining blocks literally, including their guards.
+\end{itemize}
+
+\emph{Consistency assumptions.} We may construct a countermodel in the metatheory without further assumptions or from a given model of some theory. In the latter case the existence of that model is a hypothesis of the statement. This hypothesis is sufficient. We claim necessity only where we prove it.
+
+\subsection{What a certificate establishes}\label{sec:certificacio}
+
+Some results have certificates in Lean~4, version 4.37.1. Appendix~\ref{ap:lean} identifies the statements covered and the corresponding declarations. The following conventions specify the scope of certification.
+\begin{itemize}
+\item Formulas of $L_2$ form a data type, and satisfaction in a structure is defined recursively. A relativized sentence is evaluated in the structure $\cC\de$ of Remark~\ref{ob:dom-restringit}.
+\item The individuals of a structure form a type in \Lean{Type}, which may be empty. The certified countermodels for $\Sigma_2$ are nonempty because a block fails in each (\Lean{Revisio4.contra2\_no\_buit}). The certified model of $\Sigma_2$ is also nonempty (\Lean{Revisio4.consistencia\_no\_buida}, using \Lean{Deu.base}). Structures for $\Sigma_3$ are nonempty because they interpret the constants.
+\item A certified independence result asserts that there exists a structure in which the other blocks hold and the block in question fails. This is a semantic assertion. Nonderivability follows by soundness of the calculus, which has not been formalized.
+\item The metatheory of a certificate differs from $\ZFC$. It is Lean's type theory. The only auxiliary axioms reported by \Lean{\#print axioms} for the certified theorems are \Lean{propext}, \Lean{Quot.sound} and \Lean{Classical.choice}. This list does not enumerate the principles of the type theory. A certificate may therefore dispense with a hypothesis required by the written proof.
+\item A partial certificate covers only the specified part of the statement.
+\end{itemize}
+The written proofs of the numbered results do not rely on the certificates.
+
+
+\section{Foundations in terms of maps}\label{sec:estructural}
+
+This section studies a list $\Sigma_2$ of ten blocks in the language $L_2$. We collect the results needed for the list $\Sigma_3$, which interprets five of these blocks in the discrete categories. We first describe the models and compare the list with the elementary theory of the category of sets, $\ETCS$. We then use sets to construct models and the structures that will serve as countermodels in Section~\ref{sec:categories}.
+
+\subsection{The ten blocks}
+
+Appendix~\ref{ap:sigma2} gives the literal formulas. We describe their interpretation in a category. A \emph{point} of $X$ is an arrow $S\to X$ with $S$ terminal. We write $!_X$ for the unique arrow $X\to S$ and $A$ for the identity of $A$.
+
+\begin{definicio}\label{def:sigma2}
+$\Sigma_2$ consists of the following blocks.
+\begin{description}[leftmargin=3.6em,labelwidth=3em,labelsep=.6em]
+\item[$A_1$] Every arrow has a unique domain and a unique codomain.
+\item[$A_2$] The arrows $f$ and $g$ have a composite if and only if $\Cod\,f=\Dom\,g$.
+\item[$A_5$] Identities act as units.
+\item[$\Kb$] If $p$ is a composite of $f$ and $g$ and $w$ is a composite of $p$ and $h$, then $g$ and $h$ have a composite $q$ such that $w$ is the only composite of $f$ and $q$.
+\item[$\Uu$] There is a terminal object.
+\item[$\Pp$] Every object $X$ has a power object, that is, an object $P$ and a relation $E$ between $X$ and $P$ such that every relation between $X$ and an object $Y$ arises from a unique arrow $Y\to P$, and every arrow $Y\to P$ arises from a relation.
+\item[$\Dd$] For every terminal object $S$ there is an object $X$ with no arrow $S\to X$.
+\item[$\Nn$] For every terminal object $S$ there is a natural numbers object given by arrows $z:S\to N$ and $s:N\to N$ universal for definition by recursion.
+\item[$\AC$] Every epimorphism has a section.
+\item[$\SR$] \emph{Structural replacement.} Suppose that to each point $i$ of $I$ there corresponds a structure $\mathcal X_i$ satisfying $\varphi(i,\mathcal X_i)$, determined up to unique isomorphism. Then there exists a structured family $p:W\to I$ whose fibers are structures with this property. This is a schema with one instance for each signature and each typed formula $\varphi$.
+\end{description}
+\end{definicio}
+
+We write $T_2=\mathrm{Cn}(\Sigma_2)$.
+
+A \emph{relation} between $X$ and $Y$ is a jointly monic pair $m=(m_1,m_2)$ of arrows $m_1:D\to X$ and $m_2:D\to Y$. Thus $\Pp$ makes no reference to products. Given $u:Z\to X$ and $v:Z\to Y$, we write $(u,v)\rin m$ if there exists $h:Z\to D$ with $h;m_1=u$ and $h;m_2=v$. Such an $h$ is unique. In the notation of the appendix, $c:Y\to P$ is the \emph{code} of $m$ if
+\begin{equation}\label{eq:codi}
+ (u,v)\rin m\iff(u,\,v;c)\rin E\qquad\text{for all }Z,\ u:Z\to X,\ v:Z\to Y,
+\end{equation}
+where $E$ denotes the relation $(e_1,e_2)$. Block $\Pp$ says that every relation between $X$ and $Y$ has a unique code and that every arrow $Y\to P$ is such a code.
+
+The literal formulas show that $\Uu$, $\Pp$, $\Dd$, $\Nn$ and $\AC$ are typed sentences. So is every instance of $\SR$, since all the components in Appendix~\ref{ap:sr} have guards and $\varphi$ is typed. Lean certifies this fact. Proposition~\ref{pr:categoria} and Theorem~\ref{th:inveq} give the following result.
+
+\begin{corollari}\label{co:sigma2-equiv}
+If $\cC$ is a model of $\Sigma_2$ and $\cD$ is a category equivalent to $\cC$, then $\cD$ is a model of $\Sigma_2$.
+\end{corollari}
+
+The first four blocks are untyped. They quantify over all individuals without guards.
+
+\subsection{\texorpdfstring{Models of $\Sigma_2$}{Models of Sigma 2}}
+
+An \emph{elementary topos} is a category with finite limits and, for each $X$, an object $P_X$ equipped with a bijection between subobjects of $X\times Y$ up to isomorphism and arrows $Y\to P_X$, natural in $Y$ \cite[IV.1, (3), p.~162]{mm}.
+
+\begin{proposicio}\label{pr:topos}
+A category satisfies $\Uu$ and $\Pp$ if and only if it is an elementary topos.
+\end{proposicio}
+\begin{proof}
+Assume $\Uu$ and $\Pp$, and fix a terminal object $S$.
+
+\emph{Products.} Let $X$ and $Y$ be objects, and take $P$ and $E$ as in $\Pp$ for $X$. The pair $(X,!_X)$ is a relation between $X$ and $S$, with $(u,!_Z)\rin(X,!_X)$ for every $u:Z\to X$. If $c_0:S\to P$ is its code, we have $(u,\,!_Z;c_0)\rin E$ for every $u:Z\to X$. The arrow $!_Y;c_0:Y\to P$ codes a relation $m$ between $X$ and $Y$. Given $u:Z\to X$ and $v:Z\to Y$, we have $v;!_Y;c_0=\,!_Z;c_0$, so by~\eqref{eq:codi} we obtain $(u,v)\rin m$. Hence there is a unique $h$ with $h;m_1=u$ and $h;m_2=v$, making $m$ a product of $X$ and $Y$.
+
+\emph{Subobject classifier.} Apply $\Pp$ to $X=S$ and let $\Omega$ and $E$ be the resulting object and relation. A relation between $S$ and $Y$ amounts to a monomorphism $n:D\to Y$, since the first component of each pair carries no information. We write $v\rin n$ if $v$ factors through $n$. Let $t:E\to\Omega$ be the monomorphism $e_2$. Every monomorphism $n$ into $Y$ has a unique code $c:Y\to\Omega$ satisfying $v\rin n\iff v;c\rin t$, and every arrow $Y\to\Omega$ is such a code. The object $E$ is terminal. Indeed, given $Z$, the code $c$ of the identity monomorphism $Z$ satisfies $c\rin t$, giving an arrow $Z\to E$. If $k,k':Z\to E$, then $k;t$ and $k';t$ both code the identity monomorphism $Z$, since $v;k;t\rin t$ and $v;k';t\rin t$ for every $v$. Hence $k;t=k';t$ and so $k=k'$. We may therefore take $E=S$ and $t:S\to\Omega$, in which case
+\begin{equation}\label{eq:car}
+ v\rin n\iff v;c=\,!_Z;t .
+\end{equation}
+
+\emph{Equalizers.} Let $f,g:A\to B$. The diagonal $\Delta:B\to B\times B$ is monic, and $\langle b,b'\rangle\rin\Delta$ if and only if $b=b'$. Let $c$ be its code, and let $n$ be a monomorphism with code $\langle f,g\rangle;c:A\to\Omega$. Then $v\rin n$ is equivalent to $\langle v;f,v;g\rangle\rin\Delta$, that is, to $v;f=v;g$. Thus $n$ is an equalizer. A terminal object, binary products and equalizers yield all finite limits.
+
+\emph{Power objects.} A subobject of $X\times Y$ is a relation between $X$ and $Y$, and two relations are isomorphic if and only if they have the same pairs $(u,v)$. Thus taking codes gives the required bijection. To see naturality, the pullback of $m$ along $k:Y'\to Y$ consists of the pairs $(u,v)$ such that $(u,v;k)\rin m$, so its code is $k;c$.
+
+Conversely, a topos has a terminal object. Given $X$, let $E$ be the subobject of $X\times P_X$ corresponding to the identity of $P_X$. By naturality, the subobject corresponding to $c:Y\to P_X$ is the one satisfying~\eqref{eq:codi}, and the bijection gives exactly $\Pp$.
+\end{proof}
+
+A topos has an initial object $O$ \cite[IV.5, Corollary~4, p.~182]{mm}, which is strict, meaning that every arrow $A\to O$ is an isomorphism \cite[IV.7, Proposition~4, p.~194]{mm}. Every arrow factors as an epimorphism followed by a monomorphism \cite[IV.6, Proposition~1, p.~185]{mm}. If every epimorphism also has a section, every subobject has a complement \cite[p.~178]{diaconescu}.
+
+\begin{lema}\label{le:dzero}
+A topos satisfies $\Dd$ if and only if there is no arrow $S\to O$ with $S$ terminal.
+\end{lema}
+\begin{proof}
+If there is no such arrow, $O$ has no points. If one exists, composing it with $O\to X$ gives a point of each $X$.
+\end{proof}
+
+The following sentence says that points separate arrows.
+\[
+ (\mathrm W):\quad\forall S\ \bigl(\Ter(S)\Rightarrow\forall A,B\ \forall f,g{:}A\to B\ (\forall x{:}S\to A\ [x;f=x;g]_{S,B}\Rightarrow f=g)\bigr).
+\]
+
+\begin{teorema}[Separation by points]\label{th:punts}
+$\Sigma_2$ proves $(\mathrm W)$.
+\end{teorema}
+\begin{proof}
+We work in a model of $\Sigma_2$, which is a topos by Proposition~\ref{pr:topos}. Fix a terminal object $S$.
+
+\emph{Subobjects of $S$.} Let $n:U\to S$ be monic. We show that either $U$ is initial or $n$ is an isomorphism. Apply $\SR$ with index $I=\Omega$, parameter $t:S\to\Omega$ from~\eqref{eq:car} and the empty signature, so that a structure is just an object. The formula $\varphi(i,X)$ says that $X$ is initial if $i=t$ and terminal if $i\ne t$. It is typed. Both $\mathrm H_1$ and $\mathrm H_2$ hold because initial and terminal objects exist and there is a unique isomorphism between any two initial objects or any two terminal objects. Let $p:W\to\Omega$ be the resulting family. Its fiber at $t$ is initial, and its fiber at any other point is terminal.
+
+Let $c:S\to\Omega$ be the code of $n$. By~\eqref{eq:car} with $v=n$, and since $!_U=n$, we have $n;c=n;t$. If $c=t$, then $S\rin n$ and $n$ has a one-sided inverse. Being monic, it is an isomorphism. If $c\ne t$, the fiber of $p$ at $c$ is terminal and gives $y:S\to W$ with $y;p=c$. Then $n;y;p=n;c=n;t$, so the pair $(n;y,\,n)$ factors through the fiber of $p$ at $t$. Thus there is an arrow from $U$ to an initial object, and $U$ is initial.
+
+\emph{Every noninitial object has a point.} Let $X$ be noninitial and factor $!_X$ into an epimorphism $X\to U$ followed by a monomorphism $U\to S$. If $U$ were initial, so would $X$ be. Hence $U\to S$ is an isomorphism and $!_X$ is epic. By $\AC$ it has a section, which is a point of $X$.
+
+\emph{Conclusion.} Let $f,g:A\to B$ be distinct, and let $D$ be a complement of their equalizer $D'$, a proper subobject of $A$. If $D$ were initial, $D'$ would be all of $A$. Thus $D$ has a point, giving a point $x$ of $A$. If $x;f=x;g$, then $x$ would also factor through $D'$ and there would be a point of the intersection of $D$ and $D'$, which is initial. This contradicts Lemma~\ref{le:dzero}. Hence $x;f\ne x;g$.
+\end{proof}
+
+We take $\ETCS$ in $L_2$ to be the theory of well-pointed toposes with a natural numbers object and choice \cite{lawvere}, \cite[p.~268]{mm}. By \emph{well-pointed} we mean that $(\mathrm W)$ holds and $O$ is not terminal \cite[p.~275]{mm}. Mac~Lane and Moerdijk list Booleanity in their presentation of ETCS. Under this nondegeneracy convention, Booleanity follows from well-pointedness \cite[VI.1, Proposition~7, p.~276]{mm}.
+
+\begin{corollari}\label{co:etcs}
+The models of $\Sigma_2$ are precisely the models of $\ETCS$ satisfying $\SR$.
+\end{corollari}
+\begin{proof}
+This follows from Propositions~\ref{pr:categoria} and~\ref{pr:topos}, Lemma~\ref{le:dzero} and Theorem~\ref{th:punts}. In a topos, if $O$ is not terminal, there is no arrow $S\to O$, since $O$ is strict.
+\end{proof}
+
+Thus $T_2$ is $\ETCS$ with $\SR$.
+
+
+\subsection{\texorpdfstring{Reasoning with points in a model of $\Sigma_2$}{Reasoning with points in a model of Sigma 2}}
+
+Throughout this subsection, $\cS$ is a model of $\Sigma_2$ with a fixed terminal object $T$. By Corollary~\ref{co:etcs} it is a topos in which points separate arrows. For a point $x:T\to X$ and an arrow $f:X\to Y$ we write $f(x)$ for the point $x;f$ of $Y$. We say that $x$ belongs to a subobject $m:A\to X$ if $x\rin m$.
+
+\begin{lema}\label{le:punts}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item An arrow is monic if and only if it is injective on points, epic if and only if it is surjective on points, and an isomorphism if and only if it is bijective on points.
+\item An object with no points is initial.
+\item For every typed formula $\psi(x)$ with parameters, where $x$ is a point of $X$, there is a subobject of $X$ whose points are precisely those satisfying $\psi$. Two subobjects of $X$ with the same points are equal as subobjects.
+\item Let $\rho(x,y)$ be a typed formula with parameters. If for every point $x$ of $X$ there is a unique point $y$ of $Y$ satisfying $\rho(x,y)$, then there is a unique $f:X\to Y$ such that $\rho(x,f(x))$ for every point $x$.
+\item Binary coproducts are disjoint and stable under pullback. Every point of $A+B$ comes from a point of either $A$ or $B$, but never both.
+\item If $E$ is a subobject of $X\times X$ defining an equivalence relation on points, there are an object $Q$ and an arrow $q:X\to Q$ surjective on points such that $q(x)=q(y)$ if and only if $(x,y)$ belongs to $E$.
+\end{enumerate}
+\end{lema}
+\begin{proof}
+(a) Since points separate arrows, if $f$ is injective on points it is monic, and if it is surjective on points it is epic. A monomorphism is injective on points. If $f$ is epic, it has a section $s$ by $\AC$, and $y=f(s(y))$ for every point $y$. If it is bijective on points, it is both epic and monic. A section $s$ satisfies $f;s;f=f$, and $f;s$ is the identity.
+
+(b) Let $X$ have no points and let $O$ be initial. The arrow $O\to X$ is monic since $O$ is strict. It is bijective on points since neither $O$ nor $X$ has any points (Lemma~\ref{le:dzero}).
+
+(c) Apply $\SR$ with index $X$, the empty signature and the formula asserting that an object $Y$ is terminal if $\psi(x)$ and initial otherwise. Both $\mathrm H_1$ and $\mathrm H_2$ hold. The resulting family $W\to X$ has at most one point over each $x$, and it has one precisely when $\psi(x)$ holds. By (a) it is monic, giving the desired subobject. If $m$ and $m'$ have the same points, the pullback of $m'$ along $m$ is bijective on points. By (a) it is an isomorphism, so $m$ is contained in $m'$. Symmetrically, $m'$ is contained in $m$.
+
+(d) By (c) there is a subobject of $X\times Y$ consisting of the pairs satisfying $\rho$. Its projection onto $X$ is bijective on points and hence invertible by (a). The other projection gives $f$. Uniqueness follows from separation by points.
+
+(e) A topos has finite colimits \cite[IV.5, Corollary~4, p.~182]{mm}. Coproduct injections are monic with initial intersection \cite[IV.10, Corollary~5, p.~212]{mm}. Pullback has a right adjoint \cite[IV.7, Theorem~2, p.~193]{mm} and hence preserves coproducts. Let $x$ be a point of $A+B$. By stability, $T$ is the coproduct of the pullbacks $U$ and $V$ of the two injections. If neither had points, both would be initial by (b), and so would $T$, contrary to Lemma~\ref{le:dzero}. A point of $U$ says that $x$ comes from $A$, and a point of $V$ that it comes from $B$. If it came from both, the intersection of the injections would have a point.
+
+(f) Let $c:X\to P_X$ be the code of $E$ as a relation between $X$ and $X$. On points, $c(x)=c(y)$ if and only if the classes of $x$ and $y$ coincide, that is, if $(x,y)$ belongs to $E$. Factor $c$ as an epimorphism $q$ followed by a monomorphism and apply (a).
+\end{proof}
+
+From now on we describe subobjects by their points, using the notation $\{x:\psi(x)\}$, and take their finite unions, finite intersections and complements.
+
+
+\subsection{Models built from sets}\label{sec:models-conjunts}
+
+Let $\mathcal U$ be a set of sets with the following two properties. Some member of $\mathcal U$ has at least two elements, and every set that embeds into a member of $\mathcal U$ is in bijection with a member of $\mathcal U$. Let $\cC_{\mathcal U}$ be the category whose objects are the members of $\mathcal U$ and whose arrows are all functions between them. The individuals are triples $(X,Y,f)$, and an object $X$ is the triple representing its identity.
+
+\begin{lema}\label{le:diccionari}
+In $\cC_{\mathcal U}$, an object is terminal if and only if it has exactly one element. Points of $X$ correspond to elements of $X$, and two parallel arrows are equal if they agree on points. A pair $(m_1,m_2)$ with domain $D$ is jointly monic if and only if $d\mapsto(m_1(d),m_2(d))$ is injective. An arrow is epic if and only if it is surjective.
+\end{lema}
+\begin{proof}
+There are objects with zero, one and two elements. If $T$ has one element, it is clearly terminal. If $T$ is terminal and $S$ has one element, there is exactly one arrow $S\to T$, so $T$ has one element. The next two assertions are immediate. If the function taking values in pairs is injective, $(m_1,m_2)$ is jointly monic. For the converse, consider two arrows $S\to D$. A surjective function is epic. If $b$ is outside the image of $q:A\to B$, two functions from $B$ to a two-element object differing only at $b$ have the same composite with $q$.
+\end{proof}
+
+\begin{lema}\label{le:mides}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item In $\cC_{\mathcal U}$ the blocks $A_1$, $A_2$, $A_5$, $\Kb$, $\Uu$, $\Dd$ and $\AC$ hold.
+\item $\Pp$ holds if and only if, for every $X\in\mathcal U$, $\Pow(X)$ is in bijection with a member of $\mathcal U$.
+\item $\Nn$ holds if $\mathcal U$ has an infinite member and fails if $\mathcal U=\omega$.
+\item $\SR$ holds if, for every $I\in\mathcal U$ and every family $(X_i)_{i\in I}$ of members of $\mathcal U$, the disjoint union $\bigsqcup_iX_i$ is in bijection with a member of $\mathcal U$.
+\end{enumerate}
+Consequently, in $\cC_\omega$ only $\Nn$ fails, in $\cC_{\omega\cup\{\omega\}}$ only $\Pp$ fails, and in $\cC_{V_{\omega+\omega}}$ all blocks hold except possibly $\SR$.
+\end{lema}
+\begin{proof}
+(i) This is a category. The empty object witnesses $\Dd$, and choice in the metatheory gives $\AC$.
+
+(ii) Suppose that for every $X\in\mathcal U$, $\Pow(X)$ is in bijection with a member of $\mathcal U$. If $X,Y\in\mathcal U$, every $D\subseteq X\times Y$ is in bijection with a member of $\mathcal U$. Indeed, let $Z_0$ be the one of greater cardinality, choosing either in case of equality. Then $X\times Y$ embeds into $Z_0\times Z_0$, which in turn embeds into $\Pow(\Pow(Z_0))$ by Kuratowski pairing. Applying the hypothesis first to $Z_0$ and then to a member of $\mathcal U$ in bijection with $\Pow(Z_0)$ shows that $\Pow(\Pow(Z_0))$ is in bijection with a member of $\mathcal U$. Now fix $X\in\mathcal U$ and let $P\in\mathcal U$ be in bijection with $\Pow(X)$. Identify the two. Take $E=\{(x,U):x\in U\subseteq X\}$ with its projections. A relation $m$ between $X$ and $Y$ has an image $R\subseteq X\times Y$, and $(u,v)\rin m$ if and only if $(u(z),v(z))\in R$ for every $z\in Z$. Thus $c:Y\to P$ is its code if $c(y)=\{x:(x,y)\in R\}$ for every $y$, and only then, as we see by taking $Z$ to be a one-element object. Conversely, every $c$ codes the relation $\{(x,y):x\in c(y)\}$.
+
+Now suppose that $\Pp$ holds and let $S$ be terminal. Up to isomorphism, relations between $X$ and $S$ are the subsets of $X$. Coding gives a bijection between these and the points of $P$. Thus $P$ is in bijection with $\Pow(X)$.
+
+(iii) If there is an infinite member, $\omega$ embeds into it and is in bijection with a member $N$ of $\mathcal U$. Transport zero and successor along this bijection. Then $\Nn$ is the principle of definition by recursion. Now let $\mathcal U=\omega$ and suppose that $N$ is a natural numbers object with $m$ elements. Let $A=m+1$, let $t$ be a cyclic permutation of $A$ and let $a$ be a point of $A$. The image of the arrow $u:N\to A$ given by $\Nn$ contains $a$ and is closed under $t$. It is therefore all of $A$, which has more elements than $N$.
+
+(iv) Fix an instance with index object $I$ and assume $\mathrm H_1$. We shall not need $\mathrm H_2$. For each $i\in I$ choose a structure $\mathcal X_i$ satisfying $\mathrm{BF}(\mathcal X_i)$ and $\varphi(i,\mathcal X_i)$, with underlying object $X_i$ and objects $D_{j,i}$. Let $W$ and $D^W_j$ be objects in bijection with $\bigsqcup_iX_i$ and $\bigsqcup_iD_{j,i}$, respectively. There are a projection $p:W\to I$ and arrows $r^W_{j,l}$ assembling the $r_{j,l}$ of the various $\mathcal X_i$, with codomain $W$ or the corresponding fixed object. Each component has at least one variable coordinate, which determines the index $i$. Thus the arrows out of $D^W_j$ are jointly monic. The inclusion $e_i:X_i\to W$ exhibits $X_i$ as the fiber of $p$ over $i$. Finally, a tuple of arrows $v_l$ with domain $Z$ factors through $D_{j,i}$ if and only if, for every $z\in Z$, the tuple $(v_l(z))_l$ lies in the image of $D_{j,i}$. This also holds if $Z$ is empty. Since the variable coordinate lies in $X_i$, this is equivalent to saying that the tuple composed with $e_i$ factors through $D^W_j$. This is condition $\mathrm{Res}$, so $\mathrm K$ holds.
+
+\emph{Consequence.} All three sets have the two properties stated at the outset. For $\mathcal U=\omega$, power sets of finite sets and finite unions of finite sets are finite. For $\mathcal U=\omega\cup\{\omega\}$, countable unions of countable sets are countable, whereas $\Pow(\omega)$ is uncountable. If $X\in V_{\omega+\omega}$, then $\Pow(X)\in V_{\omega+\omega}$. Moreover, $\omega\in V_{\omega+\omega}$.
+\end{proof}
+
+We now construct a model of $\Sigma_2$. If $M$ is a model of $\ZFC$, let $\Set(M)$ be the structure whose individuals are the triples $(X,Y,f)$ in $M$ such that $f$ is, in $M$, a function from $X$ to $Y$, with $\Dom$, $\Cod$ and $\Com$ as in $\cC_{\mathcal U}$.
+
+\begin{teorema}\label{th:setm}
+If $M$ is a model of $\ZFC$, then $\Set(M)$ is a model of $\Sigma_2$. In particular, if $\ZFC$ is consistent, so is $\Sigma_2$.
+\end{teorema}
+\begin{proof}
+We reason inside $M$, with the class of all sets playing the role of $\mathcal U$. The proofs of Lemma~\ref{le:diccionari} and of parts (i), (ii) and (iii) of Lemma~\ref{le:mides} involve only a few sets at a time and use axioms of $\ZFC$. They therefore carry over to $M$ and give all blocks except $\SR$, since the subsets of a set form a set, $\omega$ is infinite and choice holds.
+
+Fix an instance of $\SR$ with its parameters and an index object $I$, and assume $\mathrm H_1$. Satisfaction in $\Set(M)$ of a fixed formula of $L_2$ is expressible in $M$ by a formula of $L_1$ obtained by restricting the quantifiers to triples and replacing $\Dom$, $\Cod$ and $\Com$ by their definitions. Thus the condition “$\mathcal X$ is a structure satisfying $\mathrm{BF}(\mathcal X)$ and $\varphi(i,\mathcal X)$” is definable in $M$. For every $i\in I$ there is some $\mathcal X$ satisfying it. Collection in $M$ yields a set containing at least one such structure for each $i$. By separation and replacement, $M$ contains the family assigning to each $i$ the nonempty set of such structures in that set. Choice in $M$ selects one for each $i$, giving a family $(\mathcal X_i)_{i\in I}$ that is a set in $M$. A choice made outside $M$ would not suffice, since the family might not belong to $M$. The rest of the proof of Lemma~\ref{le:mides}(iv) carries over to $M$, since the disjoint unions $\bigsqcup_iX_i$ and $\bigsqcup_iD_{j,i}$ are sets in $M$.
+
+The last assertion follows from the completeness theorem.
+\end{proof}
+
+\subsection{Countermodels}
+
+\subsubsection*{Two small categories}
+
+\begin{lema}\label{le:petites}
+The category with two objects and only identity arrows satisfies every block except $\Uu$. The category with a single individual satisfies every block except $\Dd$.
+\end{lema}
+\begin{proof}
+In the first category there is no terminal object, and $\Dd$, $\Nn$ and every instance of $\SR$ hold vacuously. For $\Pp$, given $X$ take $P=E=X$ and $e_1=e_2=X$. Between $X$ and $X$ there is just one relation and just one arrow, its code. If $Y\ne X$, there is neither a relation between $X$ and $Y$ nor an arrow $Y\to P$. The only epimorphisms are identities, so $\AC$ holds.
+
+In the second category everything exists and is unique. In $\SR$, $\mathrm H_1$ says that the unique structure satisfies $\varphi$, and the structure itself is the family required by $\mathrm K$. The block $\Dd$ fails because the unique object has a point.
+\end{proof}
+
+\subsubsection*{Structural replacement}
+
+\begin{lema}\label{le:torre}
+In $\cC_{V_{\omega+\omega}}$ the block $\SR$ fails.
+\end{lema}
+\begin{proof}
+Take as index object $I=\omega$, which is indeed an object, and as parameter the successor function $s:I\to I$. The signature has three components, $(X,X)$, $(X,I)$ and $(X,I)$. Thus a well-formed structure is an object $X$ with three relations $R\subseteq X\times X$ and $\lambda,\beta\subseteq X\times I$. Read $x\mathrel Ry$ as “$x$ is a member of $y$” and $x\mathrel\lambda k$ as “$x$ has level $k$”. Let $\varphi(i,\mathcal X)$ be the conjunction of the following conditions, where $x$ and $y$ are points of $X$ and $k$ is a point of $I$.
+\begin{enumerate}[label=(t\arabic*)]
+\item Every $x$ has a unique level.
+\item $\beta$ is the graph of a bijection between the elements $x$ of level $i$ and the points of $I$.
+\item If $x\mathrel Ry$ and $y$ has level $k$, then $x$ has level $s(k)$ and $k\ne i$.
+\item Two elements of the same level $k\ne i$ with the same members are equal.
+\item If some element has level $s(k)$, then for every object $Z$ and every $m:Z\to X$ taking the points of $Z$ to elements of level $s(k)$, there is a $y$ of level $k$ whose members are precisely the images of the points of $Z$.
+\end{enumerate}
+This formula is typed, since each equality compares points of the same object. Every subset of $X$ is the image of some $m:Z\to X$. Thus (t5) ranges over all subsets of level $s(k)$.
+
+\emph{Solutions.} Let $\mathcal X$ be a solution for $i=n$. There is no element of level $k>n$. Otherwise (t5) would give elements of level $k-1$, and so on down to an element $x$ of level $n+1$. Applying (t5) to $\{x\}$ would give a $y$ of level $n$ with $x\mathrel Ry$, contrary to (t3). Level $n$ is a copy of $\omega$ by (t2). If $k<n$ and level $k+1$ is nonempty, (t3), (t4) and (t5) say that level $k$ is in bijection with the power set of level $k+1$, so it too is nonempty. Thus level $k$ is in bijection with $\Pow^{n-k}(\omega)$, and level $0$ with $\Pow^n(\omega)$.
+
+\emph{Hypotheses.} For $\mathrm H_1$, take the disjoint union of the sets $\Pow^{n-k}(\omega)$ for $k\le n$, with membership between consecutive levels, the level relation and the identity on $\omega$ at level $n$. This is a solution and belongs to $V_{\omega+\omega}$. For $\mathrm H_2$, a compatible isomorphism between two solutions for the same $n$ must preserve levels. At level $n$ it is determined by $\beta$, and if it is determined at level $k+1$, it is determined at level $k$, since each element there is determined by its members. The same recursion constructs such an isomorphism.
+
+\emph{Failure of $\mathrm K$.} Suppose there is a $p:W\to I$ as in $\mathrm K$. Since $W\in V_{\omega+\omega}$, there is a natural number $k$ with $W\subseteq V_{\omega+k}$, so $|W|\le|V_{\omega+k}|=\beth_k$. The fiber of $p$ over $k+1$ embeds into $W$ and carries a solution for $i=k+1$. It therefore contains a set in bijection with $\Pow^{k+1}(\omega)$, of cardinality $\beth_{k+1}$. This is impossible.
+\end{proof}
+
+\subsubsection*{Choice}
+
+\begin{lema}\label{le:involucions}
+Let $M$ be a model of $\ZFC$. The category of sets in $M$ equipped with an involution, with functions in $M$ commuting with the involutions as arrows, satisfies every block except $\AC$, which fails.
+\end{lema}
+\begin{proof}
+We reason inside $M$. An object is a pair $(X,\sigma)$ with $\sigma\sigma=\mathrm{id}$. A terminal object is a singleton, and the points of $(X,\sigma)$ are the fixed points of $\sigma$. Let $G$ be the two-element set with the transposition. For every $x\in X$ there is a unique arrow $G\to X$ taking the first element of $G$ to $x$. Thus $G$ plays the role that points played in Lemma~\ref{le:diccionari}. In particular, $(m_1,m_2)$ is jointly monic if and only if $d\mapsto(m_1(d),m_2(d))$ is injective.
+
+The category laws and $\Uu$ are clear. The empty set witnesses $\Dd$. For $\Nn$ take $\omega$ with the identity. If $a$ is a point of $A$ and $t:A\to A$, the values $t^n(a)$ are fixed and the recursively defined function is an arrow. For $\Pp$ take $P=\Pow(X)$ with the involution $U\mapsto\sigma[U]$, and take $E=\{(x,U):x\in U\}$. The image of a relation between $(X,\sigma)$ and $(Y,\tau)$ is an invariant subset $R\subseteq X\times Y$, and $c(y)=\{x:(x,y)\in R\}$ satisfies $c(\tau y)=\sigma[c(y)]$. This is the unique code, as we see by taking $Z=G$ in~\eqref{eq:codi}. Every arrow $c:Y\to P$ codes the invariant subset $\{(x,y):x\in c(y)\}$.
+
+For $\SR$ the proof is that of Lemma~\ref{le:mides}(iv) with two changes. The indices are the fixed elements $i$ of $I$, which form a set in $M$. We choose the $\mathcal X_i$ inside $M$ as in the proof of Theorem~\ref{th:setm}, since for each instance satisfaction of $\mathrm{BF}\land\varphi$ in this category is definable in $M$ by a formula. On the disjoint unions the involution acts summand by summand, and all the functions in the proof commute with the involutions, including $p$, since each $i$ is fixed. Factorization of $(v_l)_l$ can still be checked element by element, since the resulting function commutes with the involutions. Indeed, the two possible composites with them have the same coordinates, and the coordinates determine the element. $\mathrm K$ only imposes conditions on the fibers over points.
+
+The block $\AC$ fails. The arrow from $G$ to the terminal object is surjective and hence epic. A section would be a point of $G$, and there are none.
+\end{proof}
+
+\subsubsection*{The four untyped blocks}
+
+The remaining four countermodels modify a model of $\Sigma_2$ in ways that typed sentences cannot detect. An individual $x$ of a structure for $L_2$ is \emph{visible} if there are objects $a$ and $b$ with $x:a\to b$.
+
+\begin{lema}\label{le:visibles}
+Let $\sigma$ be a typed sentence of $L_2$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\sigma$ has the same truth value in any structure with at least one object and in its restriction to the visible individuals.
+\item $\sigma$ has the same truth value in two structures with the same individuals, the same relations $\Dom$ and $\Cod$, and the same truth value for $\Com(x,y,z)$ whenever there are objects $a$, $b$ and $c$ with $x:a\to b$, $y:b\to c$ and $z:a\to c$.
+\end{enumerate}
+\end{lema}
+\begin{proof}
+Induct on typed formulas in context, with assignments taking object variables to objects and the other variables to arrows of the declared types. Every object $a$ is visible because $a:a\to a$, and the guards in (T4) and (T5) admit only visible individuals. In (T2) only triples of the specified type are tested.
+\end{proof}
+
+The lemma assumes no axioms. It applies to the blocks $\Uu$, $\Pp$, $\Dd$, $\Nn$, $\AC$ and $\SR$.
+
+\begin{lema}\label{le:a1a5}
+Let $M$ be a model of $\Sigma_2$. For each object $C$ add a new individual $j_C$ with $\Cod(j_C,C)$, and the triples $\Com(j_C,g,j_D)$ for each arrow $g:C\to D$ of $M$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If we assign no domain to the new individuals, the structure satisfies every block except $A_1$.
+\item If we fix an object $C_*$ and assign domain $j_{C_*}$ to all the new individuals, the structure satisfies every block except $A_5$.
+\end{enumerate}
+\end{lema}
+\begin{proof}
+No new individual is visible. In (i) it has no domain, and in (ii) its domain is not an object, since $j_{C_*}$ has codomain $C_*$. The visible individuals are thus those of $M$, and the typed blocks hold by Lemma~\ref{le:visibles}.
+
+$\Kb$. Let $\Com(f,g,p)$ and $\Com(p,h,w)$ hold. If the first triple belongs to $M$, then $p$ belongs to $M$ and so does the second triple. Applying $\Kb$ in $M$ gives $q$, and $f$ has no new composites. If the first triple is $\Com(j_C,g,j_D)$, the second is $\Com(j_D,h,j_F)$ with $h:D\to F$. Take $q=g;h$, since $\Com(j_C,q,z)$ holds only for $z=j_F$.
+
+$A_2$. A new individual is never the second factor in a triple, and no individual has the domain of a new individual as its codomain. The pair $(j_C,g)$ has a composite precisely when $\Dom\,g=C$.
+
+$A_1$ and $A_5$. The codomain condition holds with $\Com(j_C,C,j_C)$. In (i), $j_C$ has no domain, so $A_1$ fails and the domain clause of $A_5$ says nothing about $j_C$. In (ii), $A_1$ holds and $A_5$ fails, since there is no triple $\Com(j_{C_*},j_C,z)$.
+\end{proof}
+
+\begin{lema}\label{le:a2}
+Let $M$ be a model of $\Sigma_2$ and $C_*$ an object. For each object $C$ add a new individual $k_C$ with domain $C$ and codomain $e=k_{C_*}$, and the triples
+\[
+ \Com(g,k_C,k_D)\ \text{ for each }g:D\to C\text{ in }M,\qquad \Com(k_C,e,k_C).
+\]
+The structure satisfies every block except $A_2$.
+\end{lema}
+\begin{proof}
+The individual $e$ has domain $C_*$ and is not an object. Hence no new individual is visible, and Lemma~\ref{le:visibles} applies. Both $A_1$ and $A_5$ hold, the latter by the triples $\Com(C,k_C,k_C)$ and $\Com(k_C,e,k_C)$. But $A_2$ fails, since $k_C$ and $e$ have a composite even though $\Cod\,k_C=e$ and $\Dom\,e=C_*$.
+
+$\Kb$. Suppose that $\Com(f,g,p)$ and $\Com(p,h,w)$ hold in the expanded structure and that at least one of the two triples is new. If the first belongs to $M$, then $h=k_C$ and $w=k_A$, with $A=\Dom\,f$. Take $q=k_B$, with $B=\Dom\,g$. If the first is $\Com(f,k_C,k_A)$, the second is $\Com(k_A,e,k_A)$, and we take $q=k_C$. If the first is $\Com(k_C,e,k_C)$, so is the second, and we take $q=e$ by the triple $\Com(e,e,e)$. In all three cases the composite of $f$ and $q$ is unique.
+\end{proof}
+
+\begin{lema}\label{le:kb}
+Let $M$ be a model of $\Sigma_2$, $T$ a terminal object and $X$ an object with no points. The structure obtained from $M$ by adjoining just the triple $\Com(T,T,X)$ satisfies every block except $\Kb$.
+\end{lema}
+\begin{proof}
+$T$ has a point, so $T\ne X$. The relations $\Dom$ and $\Cod$ are unchanged, so $A_1$ holds. The pair $(T,T)$ already had a composite, so $A_2$ holds. We have removed no triples, so $A_5$ holds. The new triple does not have the type required in Lemma~\ref{le:visibles}(ii), which would require $X:T\to T$, whereas $\Dom\,X=X\ne T$. Thus the typed blocks hold. The block $\Kb$ fails for $\Com(T,T,X)$ and $\Com(X,X,X)$, since a composite of $T$ and $X$ would be required, and by $A_2$ there is none.
+\end{proof}
+
+
+\section{Foundations in terms of categories and functors}\label{sec:categories}
+
+This section studies a list $\Sigma_3$ of thirteen blocks in the language $L_3$. Individuals are interpreted as functors and objects as categories. We first study the discrete categories. We then construct models using internal categories and give a countermodel for each block.
+
+\subsection{The thirteen blocks}
+
+Appendix~\ref{ap:sigma3} gives the literal formulas. We describe their meaning in a category $\cC$ where the constants have the types specified in Definition~\ref{def:tipada} and $\uu$ is terminal. When $\uu$ is not terminal, as in Lemma~\ref{le:u1}, we must use the literal formula. There $\mathrm{Ext}$ requires some arrow to $\uu$ with the specified property and makes no use of uniqueness. The discrete objects are those of Section~\ref{sec:marc}. For $f:X\to Y$ and an object $J$, we write $f\times J:X\times J\to Y\times J$.
+
+\begin{definicio}\label{def:dades}
+A \emph{system of data} for an object $A$ consists of
+\begin{itemize}
+\item a discrete object $O$ and an arrow $r:O\to A$ universal among arrows from discrete objects to $A$, in the sense that every arrow $X\to A$ with $X$ discrete is $k;r$ for a unique $k:X\to O$,
+\item a discrete object $R$, a product $R\times\dd$ and an arrow $a:R\times\dd\to A$ universal in the sense that for every discrete object $X$, every product $X\times\dd$ and every $h:X\times\dd\to A$, there is a unique $k:X\to R$ with $h=(k\times\dd);a$,
+\item a discrete object $P$, a product $P\times\tr$ and an arrow $t:P\times\tr\to A$ universal in the same sense,
+\item arrows $d_0,d_1:R\to O$, $e:O\to R$ and $p_1,p_2,c:P\to R$ corresponding under these universal properties, respectively, to the restrictions of $a$ along $0$ and $1$, to the arrow $O\times\dd\to O\to A$, and to the restrictions of $t$ along $\alpha$, $\beta$ and $\gamma$.
+\end{itemize}
+We require $\sk(d)=(O,R,P,d_0,d_1,e,p_1,p_2,c)$ to satisfy the internal category laws.
+\begin{enumerate}[label=C\arabic*.]
+\item Both $e;d_0$ and $e;d_1$ are the identity.
+\item $P$ with $p_1$ and $p_2$ is the pullback of $d_1$ and $d_0$.
+\item $c;d_0=p_1;d_0$ and $c;d_1=p_2;d_1$.
+\item Identities act as units.
+\item Composition is associative.
+\end{enumerate}
+A \emph{sketch} is a tuple $(O,R,P,d_0,d_1,e,p_1,p_2,c)$ with $O$ and $R$ discrete satisfying C1--C5. A \emph{homomorphism} of sketches is a pair $H_0:O\to O'$, $H_1:R\to R'$ commuting with all the structure maps. An arrow $f:A\to B$ \emph{induces} $(H_0,H_1)$ between $\sk(d)$ and $\sk(d')$ if $r;f=H_0;r'$ and $a;f=(H_1\times\dd);a'$.
+\end{definicio}
+
+Conditions C2 and C5 are required for arrows from arbitrary objects, discrete or otherwise.
+
+\begin{definicio}\label{def:sigma3}
+The list $\Sigma_3$ consists of the following blocks.
+\begin{description}[leftmargin=9em,labelwidth=8.4em,labelsep=.6em]
+\item[$A_1$, $A_2$, $A_5$, $\Kb$] The category laws.
+\item[$(\mathrm U_1)$] $\uu$ is terminal.
+\item[$\Pp\de$, $\Dd\de$, $\Nn\de$, $\AC\de$, $\SR\de$] The indicated blocks of $\Sigma_2$, relativized to discrete objects.
+\item[$\Ei$] Every object admits a system of data.
+\item[$\Eii$] If $d$ and $d'$ are systems of data for $A$ and $B$, every homomorphism $\sk(d)\to\sk(d')$ is induced by a unique arrow $A\to B$.
+\item[$\Eiii$] Every sketch is isomorphic to $\sk(d)$, where $d$ is a system of data for some object.
+\end{description}
+\end{definicio}
+
+Write $T_3=\mathrm{Cn}(\Sigma_3)$. The schema $\SR\de$ counts as a single block, and $A_1$ and $A_5$ are each conjunctions of two clauses. The assertion that the constants have their declared types is not an axiom.
+
+The three blocks $\Ei$, $\Eii$ and $\Eiii$ originate in Axiom 2-9 of Blanc and Donnadieu \cite[pp.~143--144]{blancdonnadieu}, which has two parts. The first says that the tuple associated with a category $A$, constructed in their theory from the discrete parts of the exponentials $A^{\uu}$, $A^{\dd}$ and $A^{\tr}$, is a sketch and that every functor induces a homomorphism of sketches. The second part combines realization of the two sketches with lifting of the homomorphism through comparison isomorphisms. The language of $\Sigma_3$ has no symbol for the discrete part of an object, and neither products nor exponentials are assumed. Block $\Ei$ requires data specified by universal properties relative to discrete objects. In $\Eii$ the data at both ends are fixed before uniqueness of the arrow is required. Block $\Eiii$ separately requires each sketch to be realizable. In \cite{blancdonnadieu} the pullback in a sketch is required relative to discrete objects. Here C2 and C5 are required for all objects. Lemmas~\ref{le:planes}(e) and~\ref{le:esbint} show that the two formulations agree in a model of $\Sigma_3$. We make no claim that the conjunction of the three blocks is equivalent to Axiom 2-9, since the base theories differ.
+
+McLarty distinguishes the same three questions in his axiomatization \cite[§6, pp.~1250--1252]{mclartycat}. In his paper, a \emph{set of objects} of a category $A$ is a monomorphism $S\to A$ with $S$ discrete through which every functor from a discrete category to $A$ factors. Monicity makes the factorization unique, giving the first universal property in Definition~\ref{def:dades}. McLarty says that he believes his axioms do not guarantee existence, and gives no proof. For categories with sets of arrows, his Theorem~26 puts functors in correspondence with internal functors between the associated small internal categories, as does $\Eii$. He also shows that a small internal category need not correspond to a category \cite[pp.~1243, 1251 and~1258]{mclartycat}, the issue addressed by $\Eiii$.
+
+\begin{lema}[The types of the constants]\label{le:tipus}
+In every model of $A_1$, $A_2$, $A_5$, $\Kb$, $\Ei$ and $\Eiii$, the constants $\uu$, $\dd$ and $\tr$ are objects, and we have $0,1:\uu\to\dd$ and $\alpha,\beta,\gamma:\dd\to\tr$.
+\end{lema}
+\begin{proof}
+We use the literal formulas. In a category, if $\Com(x,y,z)$ holds and we know the endpoints of $x$ and $z$, we know those of $y$.
+
+The structure has at least one individual. The domain of that individual is an object, and by $\Ei$ this object has a system of data $d$. Now $\mathrm{Ext}(0,d_0)$ gives $u:R\to\uu$ and $z:R\to\dd$ with $\Com(u,0,z)$. Hence $\uu$ and $\dd$ are objects and $0:\uu\to\dd$. Likewise, $1:\uu\to\dd$. The formula $\mathrm{Fam}(A;P,\dots;\tr)$ includes an arrow to $\tr$, which is therefore an object.
+
+We show that $P$ and $\dd$ have a product. The tuple $(P,P,P,\mathrm{id},\dots,\mathrm{id})$ is a sketch, since $P$ is discrete and all the laws are immediate. By $\Eiii$ it is isomorphic to $\sk(d')$ for some system of data $d'$ containing a product of $R_{d'}$ and $\dd$. Since $R_{d'}\cong P$, there is a product of $P$ and $\dd$ with projection $j$ onto $\dd$. Applying $\mathrm{Lliga}(\alpha,p_1)$ to this product gives an arrow $q$ to $\tr$ with $\Com(j,\alpha,q)$, hence $\alpha:\dd\to\tr$. The argument for $\beta$ and $\gamma$ is the same. It is essential here that $\mathrm{Lliga}$ assert the existence of the composite.
+\end{proof}
+
+When the constants have these types, the nine blocks other than the category laws are equivalent to typed sentences of $L_3$. This is clear for $(\mathrm U_1)$. For the five relativized blocks, the additional guard $\Disc$ is itself typed. For $\Ei$, $\Eii$ and $\Eiii$, expand the abbreviations in the literal formulas and reorder the quantifiers and guards, placing objects before arrows. Every object variable carries the guard $\Ob$ and every arrow variable its type, as an antecedent for universal quantifiers and a conjunct for existential ones. The atoms are well-typed equalities and composition statements. This equivalence follows by first-order logic alone, using no category laws and dropping no guards. It therefore holds even in structures that are not categories.
+
+\subsection{The discrete objects of a model}
+
+\begin{proposicio}\label{pr:discretes}
+If $\cC$ satisfies the ten blocks of $\Sigma_3$ other than $\Ei$, $\Eii$ and $\Eiii$, then $\cD(\cC)$ is a model of $\Sigma_2$.
+\end{proposicio}
+\begin{proof}
+$\cC$ is a category by Proposition~\ref{pr:categoria}. The object $\uu$ is discrete since every $h:\dd\to\uu$ is $h;\uu$. Thus $\cD(\cC)$ has at least one object and, as a full subcategory, is a category. The first four blocks hold, as does $\Uu$, since $\uu$ is terminal in $\cC$. The remaining five hold by Lemma~\ref{le:relativitzacio}.
+\end{proof}
+
+For the rest of this subsection we work with fewer axioms. Put
+\[
+ \Gamma_0=\{A_1,A_2,A_5,\Kb,(\mathrm U_1),\Ei,\Eii,\Eiii\},\qquad \Gamma=\Gamma_0\cup\{\Pp\de\}.
+\]
+In a model of $\Gamma_0$, for a discrete object $X$, the \emph{constant sketch} on $X$ is $(X,X,X,\mathrm{id},\dots,\mathrm{id})$.
+
+\begin{lema}\label{le:planes}
+In a model of $\Gamma_0$, let $A$ be an object and $d$ a system of data for $A$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $Z$ and $X$ are discrete, every arrow $Z\times\dd\to X$ factors through the projection $Z\times\dd\to Z$. Moreover, $X$ admits a system of data whose sketch is isomorphic to the constant sketch on $X$.
+\item If $A$ is discrete, then $d_0=d_1$.
+\item If every point $\rho:\uu\to R$ satisfies $\rho;d_0;e=\rho$, then $A$ is discrete.
+\item If $X$ is discrete, then $f\mapsto r;f$ is a bijection between arrows $f:A\to X$ and arrows $h:O\to X$ satisfying $d_0;h=d_1;h$.
+\item A finite limit of discrete objects computed in $\cD(\cC)$ is also a limit in $\cC$.
+\end{enumerate}
+\end{lema}
+\begin{proof}
+(a) First, every discrete object $Z$ has products $Z\times\dd$ and $Z\times\tr$. Indeed, by $\Eiii$ some system of data has a sketch isomorphic to the constant sketch on $Z$. It includes products $R\times\dd$ and $P\times\tr$ with $R\cong Z$ and $P\cong Z$. Transport the products along these isomorphisms.
+
+Now let $B$ be an object with a system of data whose sketch is isomorphic to the constant sketch on $X$. In these data $e_B$ is an isomorphism with inverse $d_0=d_1$, and $O_B\cong X$. The condition on $e$ says that $(e\times\dd);a$ is the projection $O_B\times\dd\to O_B$ followed by $r$. Since $e$ is an isomorphism, $a$ is the projection $\pi:R_B\times\dd\to R_B$ followed by $d_0;r$. Every $h:Z\times\dd\to B$ is $(k\times\dd);a$ for some $k:Z\to R_B$ and hence factors through the projection onto $Z$. Taking $Z=\uu$ and using $\uu\times\dd\cong\dd$ by $(\mathrm U_1)$, we obtain that $B$ is discrete. Then $r:O_B\to B$ is an isomorphism by its universal property, so $B\cong X$. Transport the data along this isomorphism.
+
+(b) By (a), $a=\pi;w$ for some $w:R\to A$. Restriction along $0$ and $1$ gives $d_0;r=w=d_1;r$, and $d_0=d_1$ by the universal property of $r$.
+
+(c) An arrow $h:\dd\to A$ corresponds to a point $\rho$ of $R$. If $\rho=o;e$, the identity condition gives $h=!_{\dd};o;r$, where $!_{\dd}:\dd\to\uu$ is the unique arrow.
+
+(d) Transporting the data in (a) along the isomorphisms, we may assume that the sketch of $X$ is constant, that $r_X$ is the identity of $X$ and that $a_X$ is the projection $X\times\dd\to X$. Let $f:A\to X$. By (a), $a;f=\pi;w$ for some $w:R\to X$. Restricting gives $d_0;r;f=w=d_1;r;f$. Thus $h=r;f$ satisfies the condition, with $w=d_0;h$, and $f$ induces the pair $(h,w)$, which is a homomorphism by the verification below. By uniqueness in $\Eii$, $h$ determines $f$. Conversely, let $h$ satisfy $d_0;h=d_1;h$. Put $w=d_0;h$. The pair $(h,w)$ is a homomorphism. It commutes with $d_0$ and $d_1$ by hypothesis, and with $e$ by C1. On composable pairs, $p_1;w=p_1;d_1;h=p_2;d_0;h=p_2;w$ by the hypothesis on $h$ and C2, and $c;w=p_1;d_0;h=p_1;w$ by C3. Thus it commutes with composition, with action on $P$ given by $p_1;w$. By $\Eii$ it is induced by some $f$, and $r;f=h$ since $r_X$ is the identity.
+
+(e) Let $L$ with projections $\lambda_i:L\to X_i$ be a limit in $\cD(\cC)$, and let $(f_i:A\to X_i)$ be a cone with $A$ arbitrary. The arrows $r;f_i$ form a cone with domain $O$, giving a unique $h:O\to L$ with $h;\lambda_i=r;f_i$. By (d) applied to each $X_i$, we have $d_0;r;f_i=d_1;r;f_i$. Hence $d_0;h$ and $d_1;h$ have the same composites with the $\lambda_i$ and, since $R$ is discrete, they are equal. By (d) applied to $L$, there is a unique $f:A\to L$ with $r;f=h$. Since $r;f;\lambda_i=r;f_i$, (d) applied to each $X_i$ gives $f;\lambda_i=f_i$. If $f'$ also factors the cone, then $r;f'=h$, so $f'=f$.
+\end{proof}
+
+\begin{lema}\label{le:mono}
+Let $\cC$ be a model of $\Gamma_0$ such that $\cD(\cC)$ has finite limits. An arrow between discrete objects that is injective on points is monic in $\cD(\cC)$.
+\end{lema}
+\begin{proof}
+Let $f:X\to Y$ be injective on points and let $k_0,k_1:K\to X$ be its kernel pair in $\cD(\cC)$. Put $O=X$, $R=K$, $d_0=k_0$, $d_1=k_1$. The identity is the diagonal, $P$ is $K\times_XK$ with its projections, and composition is given by the universal property of $K$. By Lemma~\ref{le:planes}(e) these pullbacks are also pullbacks in $\cC$. Conditions C1, C2 and C3 hold, and C4 and C5 are equalities of arrows into $K$ that hold by joint monicity of $(k_0,k_1)$. Thus we have a sketch. By $\Eiii$ it is isomorphic to the sketch of some system of data for an object $A$.
+
+A point of $K$ is a pair of points of $X$ with the same image under $f$. By hypothesis they are equal, so the point is an identity. By Lemma~\ref{le:planes}(c), $A$ is discrete, and by (b), $k_0=k_1$. Thus $f$ is monic.
+\end{proof}
+Every model of $\Gamma$ satisfies the hypothesis, since $\cD(\cC)$ satisfies $\Uu$ and $\Pp$ and is a topos by Proposition~\ref{pr:topos}.
+
+\begin{lema}\label{le:topospunts}
+In a topos in which every arrow injective on points is monic, points separate arrows.
+\end{lema}
+\begin{proof}
+Let $f,g:X\to Y$ agree on points, let $\chi:X\to\Omega$ be the code of their equalizer and let $t$ be the point of $\Omega$ in~\eqref{eq:car}. For every point $x$, we have $x;\chi=t$. Let $\land:\Omega\times\Omega\to\Omega$ be the code of the point $\langle t,t\rangle$ regarded as a subobject of $\Omega\times\Omega$. Then $\langle t,p\rangle;\land=t$ implies $p=t$ for every point $p$. Moreover, $\langle q,q\rangle;\land=q$ and $\langle q,\,!;t\rangle;\land=q$ for every $q:Z\to\Omega$, since in each equality both sides code the same subobject of $Z$. Let $D\hookrightarrow X\times\Omega$ be the equalizer of $\langle\pi_1;\chi,\pi_2\rangle;\land$ and $\pi_1;\chi$. In terms of generalized elements of arbitrary domain,
+\[
+ D=\{(x,p)\in X\times\Omega:\ \chi(x)\land p=\chi(x)\}.
+\]
+Let $\delta:D\to X$ be the restriction of the first projection. If $(x,p)$ is a point of $D$, then $p=t$. Thus $\delta$ is injective on points and hence monic by hypothesis. But $\delta$ has two sections $\langle X,\chi\rangle$ and $\langle X,\,!_X;t\rangle$. They are therefore equal, so $\chi=\,!_X;t$. The equalizer is all of $X$, and $f=g$.
+\end{proof}
+
+\begin{teorema}[Separation by points without choice or structural replacement]\label{th:separacio3}
+In every model of $\Gamma$, two parallel arrows between discrete objects that agree on points are equal.
+\end{teorema}
+\begin{proof}
+By Lemmas~\ref{le:mono} and~\ref{le:topospunts}.
+\end{proof}
+
+In $\Sigma_2$, by contrast, separation by points is no longer derivable if we remove $\SR$. Let $\cC=\cC_{V_{\omega+\omega}}$. In the category $\cC\times\cC$ with relations defined componentwise, power objects, natural numbers and sections are constructed componentwise. The pair of empty sets has no points. Thus the remaining nine blocks hold. The object $(2,\varnothing)$ has no points and has exactly four endomorphisms. In the proof of Theorem~\ref{th:separacio3}, $\Eiii$ allows us to realize the sketch in Lemma~\ref{le:mono}. Lean certifies Theorem~\ref{th:separacio3} under these very hypotheses (\Lean{Tretze.separacio}).
+
+\subsection{Internal categories}\label{sec:internes}
+
+Let $\cS$ be a category with the following properties.
+\begin{description}[leftmargin=14mm,labelwidth=12mm]
+\item[(S1)] It has a terminal object $T$ and pullbacks.
+\item[(S2)] It has an initial object and binary coproducts that are disjoint and stable under base change.
+\item[(S3)] Points separate arrows.
+\end{description}
+Let us spell out a consequence of (S2). Given an arrow $X\to Z$ to an initial object $Z$, base change of the coproduct $Z+Z=Z$ with both injections the identity exhibits $X$ as the coproduct of $X$ with itself, again with both injections the identity. By disjointness the pullback of these identities, namely $X$, is initial. Thus the initial object is strict. Any cone over the cospan of the two coproduct injections factors through their initial pullback, so its vertex is initial. This is the form of disjointness used in Lean. Finite coproducts are obtained inductively from the initial object and binary coproducts.
+
+Write $n\cdot B$ for the coproduct of $n$ copies of $B$. By (S2), $B\times(n\cdot T)\cong n\cdot B$.
+
+Let $\Cat(\cS)$ be the structure of internal functors. Individuals are triples $(X,Y,H)$ where $X$ and $Y$ are internal categories $(O,R,P,d_0,d_1,e,p_1,p_2,c)$ in $\cS$ and $H=(H_0,H_1)$ is an internal functor. The constants $\uu$, $\dd$ and $\tr$ are the linear orders on one, two and three elements, with objects, arrows and composable pairs given respectively by
+\[
+ (T,T,T),\qquad(2\cdot T,\ 3\cdot T,\ 4\cdot T),\qquad(3\cdot T,\ 6\cdot T,\ 10\cdot T),
+\]
+and $0,1,\alpha,\beta,\gamma$ are the face maps. The maps $0$ and $1$ pick out the two elements of $\dd$, and $\alpha=(0<1)$, $\beta=(1<2)$ and $\gamma=(0<2)$. For an object $B$ of $\cS$, let $\disc(B)$ be the internal category with $O=R=P=B$ and all structure maps identities.
+
+\begin{teorema}\label{th:cat}
+If $\cS$ satisfies \textup{(S1)--(S3)}, then $\Cat(\cS)$ satisfies $A_1$, $A_2$, $A_5$, $\Kb$, $(\mathrm U_1)$, $\Ei$, $\Eii$ and $\Eiii$. Moreover, $\disc$ is an equivalence from $\cS$ to $\cD(\Cat(\cS))$. Consequently, each of the blocks $\Pp\de$, $\Dd\de$, $\Nn\de$, $\AC\de$ and $\SR\de$ holds in $\Cat(\cS)$ if and only if the corresponding block of $\Sigma_2$ holds in $\cS$.
+\end{teorema}
+\begin{proof}
+\emph{Step 1. $\Cat(\cS)$ is a category with terminal object $\uu$.} A pair $(H_0,H_1)$ determines the action on composable pairs by C2 in the target. The rest is immediate.
+
+\emph{Step 2. Arrows from $\disc(B)\times\dd$ and $\disc(B)\times\tr$.} In the first product, the object of objects is $2\cdot B$ and the object of arrows is $3\cdot B$. Two of the three components are identities. A functor to $X$ is determined by the third component, an arrow $B\to R_X$, and every arrow $B\to R_X$ gives such a functor. In the second product, of the six arrow components three are identities, two form a composable pair and the sixth is their composite. Thus, naturally in $B$ and $X$,
+\begin{equation}\label{eq:rep}
+\begin{aligned}
+ \mathrm{Hom}(\disc B,X)&\cong\cS(B,O_X),\\
+ \mathrm{Hom}(\disc B\times\dd,X)&\cong\cS(B,R_X),\\
+ \mathrm{Hom}(\disc B\times\tr,X)&\cong\cS(B,P_X).
+\end{aligned}
+\end{equation}
+Restriction along $0$, $1$, $\alpha$, $\beta$ and $\gamma$ corresponds to composition with $d_0$, $d_1$, $p_1$, $p_2$ and $c$.
+
+\emph{Step 3. Discrete objects.} By~\eqref{eq:rep} with $B=T$, an arrow $\dd\to X$ is a point of $R_X$, and $\Disc(X)$ says that every point of $R_X$ is an identity. Then $d_0;e$ and the identity on $R_X$ agree on points, so they are equal by (S3). Thus $e$ is an isomorphism and $X\cong\disc(O_X)$. Conversely, every $\disc(B)$ is discrete. Since $\disc$ is full and faithful, it gives an equivalence with the full subcategory of discrete objects.
+
+\emph{Step 4. $\Ei$.} Take $\disc(O_A)$, $\disc(R_A)$ and $\disc(P_A)$ and the arrows $r$, $a$ and $t$ corresponding to the identities under~\eqref{eq:rep}. The universal properties are precisely~\eqref{eq:rep} for the discrete objects $\disc(B)$, since any other product $X\times\dd$ is isomorphic to the one used here. The structure maps of the sketch are those of $A$ by naturality in Step~2. They satisfy C1--C5. Pullbacks in $\Cat(\cS)$ are computed componentwise and preserved by $\disc$. Conditions C4 and C5 are equalities of arrows into $\disc(R_A)$ that depend only on the laws of $A$.
+
+\emph{Step 5. $\Eii$.} By the universal properties, any two systems of data for the same object are isomorphic by a unique isomorphism compatible with $r$, $a$ and $t$. It commutes with the structure maps of the sketch, since these are determined by restriction. Thus it suffices to consider the data in Step~4. A homomorphism between the sketches of $A$ and $B$ is a pair of arrows $\disc O_A\to\disc O_B$ and $\disc R_A\to\disc R_B$ respecting the structure, that is, an internal functor $A\to B$. For $f$ to induce $(H_0,H_1)$ means that the components of $f$ are $H_0$ and $H_1$. Thus $f$ is unique.
+
+\emph{Step 6. $\Eiii$.} In a sketch, $O$ and $R$ are discrete. So is $P$, since pullbacks in $\Cat(\cS)$ are computed componentwise and a pullback of discrete categories is discrete. By Step~3 the sketch is isomorphic to the image under $\disc$ of a tuple in $\cS$. Conditions C1--C5 for arrows with domain $\disc(Z)$ are the laws of an internal category $A$ in $\cS$, since $\disc$ is full and faithful, and $\sk(d)$ for the data $d$ of $A$ in Step~4 is isomorphic to the given sketch.
+
+\emph{Step 7.} The last assertion follows from Lemma~\ref{le:relativitzacio} and Theorem~\ref{th:inveq} applied to the equivalence $\disc$.
+\end{proof}
+
+Lean certifies Theorem~\ref{th:cat}. Assumption (S3) cannot be dropped from the argument. Let $\cS$ be the category of hereditarily finite sets with an involution. The monoid $\{e,s,s'\}$ with $xy=x$ for $x,y\ne e$ and the involution interchanging $s$ and $s'$ is an internal category in which every point of $R$ is an identity, yet it is not isomorphic to any $\disc(B)$. The countermodel in Lemma~\ref{le:involucions} cannot be used here for choice. Indeed, let $\cS'$ be the category of Lemma~\ref{le:involucions} and $G$ the two-element set with the transposition. The identity and the transposition of $\disc(G)$ are distinct arrows between discrete objects, and they agree on points because $\disc(G)$ has none. By Theorem~\ref{th:separacio3}, $\Cat(\cS')$ is not a model of $\Gamma$.
+
+\begin{lema}\label{le:bases}
+The categories $\cC_\omega$, $\cC_{\omega\cup\{\omega\}}$ and $\cC_{V_{\omega+\omega}}$, as well as $\Set(M)$ for every model $M$ of $\ZFC$, satisfy \textup{(S1)--(S3)}.
+\end{lema}
+\begin{proof}
+In the first three cases, if $X,Y\in\mathcal U$, the sets $X\times Y$ and $X\sqcup Y$ are in bijection with members of $\mathcal U$. A pullback is a subset of a product. The empty set is initial and disjoint unions are disjoint, stable coproducts. Points separate arrows by Lemma~\ref{le:diccionari}. For $\Set(M)$ the same argument takes place inside $M$.
+\end{proof}
+
+Write $\Cat(M)$ for $\Cat(\Set(M))$. Its individuals are the functors between categories that are small in the sense of $M$.
+
+\begin{teorema}\label{th:catm}
+If $M$ is a model of $\ZFC$, then $\Cat(M)$ is a model of $\Sigma_3$. In particular, if $\ZFC$ is consistent, so is $\Sigma_3$.
+\end{teorema}
+\begin{proof}
+By Lemma~\ref{le:bases} and Theorems~\ref{th:setm} and~\ref{th:cat}.
+\end{proof}
+
+\subsection{Countermodels}
+
+\subsubsection*{The category laws}
+
+\begin{lema}\label{le:visibles3}
+Lemma~\ref{le:visibles} also holds for typed sentences of $L_3$ in structures where the constants have their declared types, provided that the constants are the same in both structures.
+\end{lema}
+\begin{proof}
+The induction is the same. Start with the assignment giving the constants their values, which are objects and arrows between objects and hence visible.
+\end{proof}
+
+\begin{lema}\label{le:f1}
+Let $M$ be a model of $\Sigma_3$. The structures of Lemmas~\ref{le:a1a5}\textup{(i)}, \ref{le:a2}, \ref{le:a1a5}\textup{(ii)} and~\ref{le:kb}, constructed from $M$ with the same constants and, in the last case, with $T=\uu$ and $X$ a discrete object without points, satisfy every block of $\Sigma_3$ except $A_1$, $A_2$, $A_5$ and $\Kb$, respectively.
+\end{lema}
+\begin{proof}
+A discrete object without points exists by $\Dd\de$. As regards the category laws, the proofs of those lemmas use only that $M$ is a category and, in the last case, that $T\neq X$. Here $\uu\ne X$ since $\uu$ has a point. The other nine blocks are equivalent to typed sentences of $L_3$ without assuming any category laws. The constants have their declared types in $M$ (Lemma~\ref{le:tipus}) and retain them, and the constructions leave $\Dom$ and $\Cod$ unchanged on the individuals of $M$. Lemma~\ref{le:visibles3} applies.
+\end{proof}
+
+\subsubsection*{The terminal object}
+
+\begin{lema}\label{le:u1}
+Let $M$ be a model of $\ZFC$, let $D$ be a discrete object of $\Cat(M)$ with two points, and let $t_D:D\to\uu$. The structure obtained from $\Cat(M)$ by replacing the constants $\uu$, $0$ and $1$ by $D$, $t_D;0$ and $t_D;1$ satisfies every block except $(\mathrm U_1)$.
+\end{lema}
+\begin{proof}
+The block $(\mathrm U_1)$ fails since there are two arrows $\uu\to D$. The category laws are unchanged, as is the notion of discreteness. Indeed, if $h:\dd\to X$ is $u;x$ with $u:\dd\to D$ and $x:D\to X$, then $u$ is constant since $D$ is discrete, and so is $h$. Conversely, if $h$ is constant it factors through $\uu$ and hence through $D$ by choosing a point of the latter. Thus the five relativized blocks are unchanged. In the definition of a system of data, once we know that $\Disc$ is unchanged, only $\mathrm{Ext}$ remains to be checked, since it is the only other condition involving $\uu$, $0$ and $1$. It requires an arrow $z:R\to\dd$ that is the composite of some $u:R\to\uu$ with $0$ or $1$, and in the new structure the composite of some $u':R\to D$ with $t_D;0$ or $t_D;1$. If $z=u;0$, choose a point $x:\uu\to D$ and take $u'=u;x$. Since $x;t_D$ is the identity on $\uu$, we have $u';t_D;0=z$. Conversely, if $z=u';t_D;0$, take $u=u';t_D$. The argument for $1$ is the same. The arrow $u'$ need not be unique, but $\mathrm{Ext}$ requires only existence. Thus $\Ei$, $\Eii$ and $\Eiii$ are unchanged as well.
+\end{proof}
+
+\subsubsection*{\texorpdfstring{Marked categories for $\Ei$ and $\Eii$}{Marked categories for (E1) and (E2)}}
+
+McLarty considers categories with distinguished commutative squares and functors preserving them. One of his interpretations refutes PCC2 and hence CC5 \cite[§9, pp.~1255--1257]{mclartycat}. Here we distinguish arrows and, keeping the marking on the interval fixed, vary the marking on the triangle to separate $\Ei$ and $\Eii$. The analogy concerns the method.
+
+Let $M$ be a model of $\ZFC$. A \emph{marked category} is a small category in $M$ with a set of marked arrows containing the identities. A marked functor takes marked arrows to marked arrows. Write $A^\flat$ when only the identities are marked, and $A^\sharp$ when all arrows are marked. Consider two structures with marked functors as individuals and with constants
+\[
+ \Mar_\sharp:\ \uu,\ \dd^\flat,\ \tr^\sharp,\qquad\qquad
+ \Mar_\flat:\ \uu,\ \dd^\flat,\ \tr^\flat .
+\]
+
+\begin{lema}\label{le:marques}
+The following statements concern $\Mar_\sharp$ and $\Mar_\flat$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The blocks $A_1$, $A_2$, $A_5$, $\Kb$, $(\mathrm U_1)$ and the five relativized blocks hold.
+\item In $\Mar_\flat$, a system of data for $A$ becomes, on forgetting the markings, a system of data for the underlying category with the same sketch, and conversely. Every $A$ admits such data.
+\item In $\Mar_\sharp$, $A$ admits a system of data if and only if all its arrows are marked, in which case the data are those of the underlying category in the same sense as above.
+\end{enumerate}
+\end{lema}
+\begin{proof}
+(a) Every functor out of $\dd^\flat$ is marked. Thus $A$ is discrete if and only if its underlying category is discrete. In a discrete category all arrows are identities, so the marking is unique. The discrete objects and the arrows between them are those of $\Cat(M)$.
+
+(b) A product of marked categories is the underlying product with precisely those arrows marked whose two components are marked. If $X$ is discrete, only identities are marked in $X\times\dd^\flat$ and $X\times\tr^\flat$, and every functor out of either is marked. Every functor into a discrete category is marked. Thus the universal properties and C1--C5 are the same as in $\Cat(M)$.
+
+(c) Suppose $A$ admits a system of data and let $f$ be an arrow of $A$. It is a marked functor $\dd^\flat\to A$ and by universality corresponds to an element $\rho$ of $R$. Let $v$ be the element of $P$ with $p_1(v)=\rho$ and $p_2(v)=e(d_1(\rho))$. The functor $j\mapsto t(v,j)$ from $\tr^\sharp$ to $A$ is a composite of marked functors and hence marked. The image under $\alpha$ of the generating arrow of $\dd$ is marked in $\tr^\sharp$. The functor determined by $v$ sends it to the arrow corresponding to $p_1(v)=\rho$, namely $f$. Thus $f$ is marked. Conversely, if all arrows of $A$ are marked, every functor $X\times\tr^\sharp\to A$ is marked, so the data in $\Cat(M)$ suffice.
+\end{proof}
+
+\begin{lema}\label{le:e1e2}
+The structure $\Mar_\sharp$ satisfies every block except $\Ei$, and $\Mar_\flat$ satisfies every block except $\Eii$.
+\end{lema}
+\begin{proof}
+In $\Mar_\sharp$, the object $\dd^\flat$ has an unmarked arrow and by Lemma~\ref{le:marques}(c) admits no system of data, so $\Ei$ fails. The block $\Eii$ holds since any two objects admitting data have all arrows marked, so every functor between them is marked. For $\Eiii$, realize the sketch in $\Cat(M)$ and mark all arrows.
+
+In $\Mar_\flat$, the block $\Ei$ follows from Lemma~\ref{le:marques}(b), and $\Eiii$ follows by realizing the sketch in $\Cat(M)$ with any marking. The block $\Eii$ fails. Since $\dd^\sharp$ and $\dd^\flat$ are distinct objects, their data are not the same individuals, as the arrows $r$, $a$ and $t$ have these objects as targets. But by Lemma~\ref{le:marques}(b) both admit data with the same sketch, that of $\dd$. The identity of this sketch can be induced only by a functor whose underlying functor is the identity of $\dd$, and this is not a marked functor $\dd^\sharp\to\dd^\flat$.
+\end{proof}
+
+\subsubsection*{\texorpdfstring{Preorders for $\Eiii$}{Preorders for (E3)}}
+
+McLarty refers to Lawvere \cite{lawvere66} for the interpretation by preorders and uses it to refute his axiom CC3 \cite[§9, p.~1254]{mclartycat}. In a preorder any two parallel arrows coincide. Here the same restriction prevents the realization of a sketch with two distinct parallel arrows.
+
+\begin{lema}\label{le:e3}
+Let $M$ be a model of $\ZFC$ and let $\mathcal O$ be the full substructure of $\Cat(M)$ whose objects are preorders, that is, categories in which two arrows with the same endpoints are equal. Then $\mathcal O$ satisfies every block except $\Eiii$.
+\end{lema}
+\begin{proof}
+The discrete objects, $\uu$, $\dd$, $\tr$ and the products $X\times\dd$ and $X\times\tr$ with $X$ discrete are preorders. Thus the category laws, $(\mathrm U_1)$ and the five relativized blocks hold, and $\Disc$ is unchanged.
+
+The systems of data for a preorder are the same in $\mathcal O$ and $\Cat(M)$. They consist of objects of $\mathcal O$, and the universal conditions quantify only over discrete objects and these products. In $\mathcal O$ the laws C1--C5 are required only for arrows from preorders. But $O$, $R$ and $P$ are discrete, and any arrow from a category $Z$ to a discrete category factors uniquely through the discrete category of connected components of $Z$, which belongs to $\mathcal O$. Hence the laws hold for all $Z$ if they hold for discrete objects. This gives $\Ei$ and, by fullness of $\mathcal O$, also $\Eii$.
+
+The block $\Eiii$ fails. The sketch of the category with two objects and two distinct parallel arrows from one to the other consists of discrete objects and is a sketch in $\mathcal O$. If it were isomorphic to the sketch of a system of data for a preorder, it would also be so in $\Cat(M)$, and the category would be a preorder.
+\end{proof}
+
+\subsubsection*{Small bases}
+
+\begin{lema}\label{le:petites3}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The one-individual structure in which all atoms hold satisfies every block except $\Dd\de$.
+\item $\Cat(\cC_\omega)$ satisfies all but $\Nn\de$, $\Cat(\cC_{\omega\cup\{\omega\}})$ all but $\Pp\de$, and $\Cat(\cC_{V_{\omega+\omega}})$ all but $\SR\de$.
+\end{enumerate}
+\end{lema}
+\begin{proof}
+(i) The sole individual is a discrete object. All existence and uniqueness requirements are satisfied, giving the category laws, $(\mathrm U_1)$, $\Ei$, $\Eii$, $\Eiii$, $\Pp\de$, $\Nn\de$ and $\AC\de$. The proof of $\SR\de$ is as in Lemma~\ref{le:petites}. The block $\Dd\de$ fails since the sole object has a point.
+
+(ii) By Theorem~\ref{th:cat} and Lemmas~\ref{le:bases}, \ref{le:mides} and~\ref{le:torre}.
+\end{proof}
+
+\subsubsection*{Symmetric sets and choice}
+
+Let $M$ be a model of $\ZFC$. We reason inside $M$. Let $\mathbb A=\{(k,b):k\in\omega,\ b\in\{0,1\}\}$ be a set of atoms and $V(\mathbb A)$ the cumulative universe over $\mathbb A$. This is a definable class in $M$. It can be represented by codes, with atoms represented by pairs $(0,(k,b))$ and sets by pairs $(1,y)$, where $y$ is a set of codes. The group $G=\prod_{k\in\omega}\mathbb Z/2$ acts on $\mathbb A$ by $g(k,b)=(k,b+g(k))$ and on $V(\mathbb A)$ by $gx=\{gy:y\in x\}$. The \emph{pure} sets, built without atoms, are fixed. Put
+\[
+ G_n=\{g\in G:\ g(k)=0\text{ for all }k<n\}.
+\]
+We say that $x$ has \emph{support $n$} if $gx=x$ for every $g\in G_n$ and has \emph{finite support} if it has some such support. Since $G$ is abelian, if $x$ has support $n$, so does $gx$. Every element of $G$ is its own inverse.
+
+Let $\cS_G$ be the category whose objects are the sets $X\in V(\mathbb A)$ that have finite support and whose elements all have finite support, and whose arrows are the functions between these objects whose graphs have finite support. No condition is imposed on the elements of the elements of $X$.
+
+A support $n$ of a map $f:X\to Y$ is a common support of $X$, $Y$ and the graph of $f$. When $X$ and $Y$ have support $n$, this amounts to requiring that $f(gx)=g\,f(x)$ for every $g\in G_n$. Each $g\in G$ gives an automorphism of $\cS_G$ taking $X$ to $gX$ and $f$ to the function $x\mapsto g\,f(gx)$. In particular, if an object, element or arrow is the only one satisfying a condition preserved by the action of $G_n$, it has support $n$. We call this the \emph{uniqueness argument}.
+
+\begin{lema}\label{le:simetric}
+The category $\cS_G$ satisfies \textup{(S1)--(S3)}, $\Uu$, $\Dd$, $\Nn$ and $\Pp$, and fails to satisfy $\AC$.
+\end{lema}
+\begin{proof}
+Every element $x\in X$ is a point. The constant function with value $x$ on a pure singleton has finite support because $x$ does. This gives (S3). Set-theoretic pullbacks and disjoint unions have finite support, as do the arrows witnessing their universal properties, by the uniqueness argument. There is an empty object, giving $\Dd$. The pure set $\omega$ is a natural numbers object, since a function defined by recursion from $x$ and $f$ has every common support of $x$ and $f$.
+
+\emph{$\Pp$.} The set of finitely supported subsets of $X$ is an object, as is the membership relation. A finitely supported relation $D\subseteq X\times Y$ corresponds to $y\mapsto\{x:(x,y)\in D\}$, which has finite support. Each value has finite support because $y$ does.
+
+\emph{$\AC$.} The projection $q:\mathbb A\to\omega$, $q(k,b)=k$, is surjective and hence epic. Suppose it has a section $s$ with support $n$. Let $s(n)=(n,b)$ and choose $g$ with $g(n)=1$ and $g(k)=0$ for $k\neq n$. Then $g\in G_n$ and $(n,b)=s(gn)=g\,s(n)=(n,b+1)$, a contradiction.
+\end{proof}
+
+\begin{lema}\label{le:srsim}
+The category $\cS_G$ satisfies every instance of $\SR$.
+\end{lema}
+\begin{proof}
+Fix an instance. The index object $I$, the terminal object and the other parameters are finite in number and have a common support $N$. From now on $g$ and $h$ belong to $G_N$. Identify the points of $I$ with its elements and assume $\mathrm H_1$ and $\mathrm H_2$.
+
+\emph{Step 1. Choice.} For each $i\in I$ choose a structure $\mathcal X_i$ satisfying $\mathrm{BF}(\mathcal X_i)$ and $\varphi(i,\mathcal X_i)$ inside $M$, as in the proof of Theorem~\ref{th:setm}. In general the family $(\mathcal X_i)$ has no symmetry, and the supports of the $\mathcal X_i$ need not be bounded. Write $x\in\mathcal X_i$ to mean that $x$ is an element of the object $X_i$ or of one of the $D_{j,i}$, treating each of these sets separately. Thus the maps $\theta_{i,g}$, $\omega_{i,g}$ and $c_i$ defined below also depend on the set $B$ in which $x$ is considered. If the same element belongs to two of these sets, the maps should be read as $\theta^B_{i,g}$, $\omega^B_{i,g}$ and $c^B_i$. We suppress this index. As throughout this subsection, we reason inside $M$, so finite support means support $n$ for some natural number $n$ of $M$.
+
+\emph{Step 2. Coherence.} The action of $g$ is an automorphism of $\cS_G$ fixing the parameters and taking the point $gi$ to the point $i$. Thus $g\,\mathcal X_{gi}$ is a structure satisfying $\varphi$ over the same $i$ as $\mathcal X_i$. By $\mathrm H_2$ there is a unique compatible isomorphism $\theta_{i,g}:\mathcal X_i\to g\,\mathcal X_{gi}$. Its action on the $D_{j,i}$ is also unique by joint monicity. Put
+\[
+ \omega_{i,g}(x)=g\,\theta_{i,g}(x)\in\mathcal X_{gi}.
+\]
+Two properties hold.
+\begin{enumerate}[label=(\arabic*)]
+\item $\omega_{i,gh}(x)=\omega_{gi,h}(\omega_{i,g}(x))$. Indeed, applying $g$ to $\theta_{gi,h}$ gives a compatible isomorphism $g\,\mathcal X_{gi}\to gh\,\mathcal X_{hgi}$ taking $y$ to $g\,\theta_{gi,h}(gy)$. Composed with $\theta_{i,g}$, it must be $\theta_{i,gh}$ by uniqueness. Thus $\omega_{i,gh}(x)=gh\cdot g\,\theta_{gi,h}(g\,\theta_{i,g}(x))=h\,\theta_{gi,h}(\omega_{i,g}(x))$.
+\item If $g$ fixes $i$ and $\mathcal X_i$, then $\omega_{i,g}(x)=gx$, since the identity is a compatible isomorphism $\mathcal X_i\to g\,\mathcal X_{gi}=\mathcal X_i$.
+\end{enumerate}
+
+\emph{Step 3. Codes.} Let $\kappa\mapsto t(\kappa)$ be a surjection from a pure set $\Lambda$ onto the set of elements of all the $\mathcal X_i$. No symmetry is required of this map. For $h\in G$ put $\hat h=\{(k,h(k)):k\in\omega\}\subseteq\mathbb A$. Then $g\hat h=\widehat{gh}$. For $x\in\mathcal X_i$ define
+\[
+ c_i(x)=\bigl\{(\hat h,\kappa)\ :\ h\in G_N,\ \kappa\in\Lambda,\ t(\kappa)=\omega_{i,h}(x)\bigr\}.
+\]
+This records all the images of $x$.
+\begin{enumerate}[label=(\arabic*),start=3]
+\item $g\,c_i(x)=c_{gi}(\omega_{i,g}(x))$. Since $g(\hat h,\kappa)=(\widehat{gh},\kappa)$, the set $g\,c_i(x)$ consists of the pairs $(\hat h,\kappa)$ with $t(\kappa)=\omega_{i,gh}(x)$, and (1) applies.
+\item $c_i$ is injective on each set in $\mathcal X_i$. If $c_i(x)=c_i(y)$, comparing the pairs in which $h$ is the identity element $0$ of $G$ gives $\omega_{i,0}(x)=\omega_{i,0}(y)$, and $\omega_{i,0}$ is bijective.
+\item $c_i(x)$ has finite support. Let $m\ge N$ be a support of $i$, $\mathcal X_i$ and $x$. For $g\in G_m$, (2) gives $\omega_{i,g}(x)=gx=x$ and (3) gives $g\,c_i(x)=c_i(x)$.
+\end{enumerate}
+
+\emph{Step 4. The strict family.} Let $\mathcal Y_i$ be obtained from $\mathcal X_i$ by replacing each element of $X_i$ and of each $D_{j,i}$ by its code. Leave the parameters unchanged. If $m\ge N$ is a support of $i$ and $\mathcal X_i$, then (2) and (3) give $g\,c_i(x)=c_i(gx)$ for $g\in G_m$. Thus $c_i$ and the sets of codes have support $m$, and $c_i$ is an isomorphism in $\cS_G$ between $\mathcal X_i$ and $\mathcal Y_i$. By Theorem~\ref{th:inviso}, $\mathcal Y_i$ satisfies $\varphi$ over $i$. It remains to check that the arrows of the structures are compatible with the $\omega_{i,g}$. For a variable coordinate this is clear since $\theta_{i,g}$ is a compatible isomorphism. For a coordinate $a_i:D_{j,i}\to C$ with fixed target, compatibility with $g\,\mathcal X_{gi}$ gives $a_{gi}(\omega_{i,g}(x))=g\,a_i(x)$. The fact that $C$ is fixed does not mean that $g$ fixes its elements. By (3) and these equalities,
+\[
+ g\,\mathcal Y_i=\mathcal Y_{gi}\qquad\text{for every }g\in G_N .
+\]
+The two structures are strictly equal.
+
+\emph{Step 5. Assembling the family.} Let $W=\{(i,y):i\in I,\ y\in Y_i\}$, assemble the relations in the same way, and put $p(i,y)=i$. If $g\in G_N$, then $g(i,y)=(gi,gy)$ and $gy$ belongs to $Y_{gi}$. Thus $W$, its relations and $p$ have support $N$. Each $(i,y)$ has finite support since $i$ and $y$ do. The support of $W$ is that of the parameters, with no need for a bound on the supports of the $\mathcal Y_i$.
+
+The inclusion $y\mapsto(i,y)$ has finite support and identifies $\mathcal Y_i$, together with all its relations, with the fiber of $p$ over $i$. The arrows required by the pullback and by $\mathrm{Res}$ exist uniquely as functions and belong to $\cS_G$ by the uniqueness argument. The arrows of each component of $W$ are jointly injective, since a variable coordinate determines $i$ and the arrows are jointly injective on each fiber. This gives $\mathrm K$.
+\end{proof}
+
+\begin{lema}\label{le:ac3}
+The structure $\Cat(\cS_G)$ satisfies every block of $\Sigma_3$ except $\AC\de$.
+\end{lema}
+\begin{proof}
+By Theorem~\ref{th:cat} and Lemmas~\ref{le:simetric} and~\ref{le:srsim}.
+\end{proof}
+
+\subsection{Independence}
+
+\begin{teorema}\label{th:indep3}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item None of the blocks $\Pp\de$, $\Dd\de$, $\Nn\de$ and $\SR\de$ follows from the other twelve.
+\item If $\ZFC$ has a model, the same holds for each of the remaining nine blocks.
+\end{enumerate}
+\smallskip\noindent Consequently, if $\ZFC$ is consistent, no block of $\Sigma_3$ follows from the other twelve.
+\end{teorema}
+\begin{proof}
+Part (a) is Lemma~\ref{le:petites3}. For (b), if $\ZFC$ has a model, so does $\Sigma_3$ by Theorem~\ref{th:catm}, and Lemmas~\ref{le:f1}, \ref{le:u1}, \ref{le:e1e2}, \ref{le:e3} and~\ref{le:ac3} apply.
+\end{proof}
+
+Lean certifies the theorem without any consistency assumption and also certifies that $\Sigma_3$ has a model. The following matrix summarizes the proof. The five blocks P, D, N, AC and SR are the relativized ones.
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llccccccccccccclll@{}}
+\toprule
+Block & Structure & $A_1$ & $A_2$ & $A_5$ & $\Kb$ & U$_1$ & P & D & N & AC & SR & E1 & E2 & E3 & Proof & Assumption\\
+\midrule
+$A_1$ & no domain & $-$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & \ref{le:f1} & model of $\Sigma_3$\\
+$A_2$ & extra composite & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & \ref{le:f1} & model of $\Sigma_3$\\
+$A_5$ & nonunital domain & $+$ & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & \ref{le:f1} & model of $\Sigma_3$\\
+$\Kb$ & added triple & $+$ & $+$ & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & \ref{le:f1} & model of $\Sigma_3$\\
+\addlinespace
+$(\mathrm U_1)$ & new constants & $+$ & $+$ & $+$ & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & \ref{le:u1} & model of $\ZFC$\\
+$\Pp\de$ & $\Cat(\cC_{\omega\cup\{\omega\}})$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & \ref{le:petites3} & none\\
+$\Dd\de$ & one individual & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & \ref{le:petites3} & none\\
+$\Nn\de$ & $\Cat(\cC_\omega)$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & $+$ & \ref{le:petites3} & none\\
+$\AC\de$ & $\Cat(\cS_G)$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & \ref{le:ac3} & model of $\ZFC$\\
+$\SR\de$ & $\Cat(\cC_{V_{\omega+\omega}})$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & $+$ & $+$ & $+$ & \ref{le:petites3} & none\\
+$\Ei$ & $\Mar_\sharp$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & $+$ & $+$ & \ref{le:e1e2} & model of $\ZFC$\\
+$\Eii$ & $\Mar_\flat$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & $+$ & \ref{le:e1e2} & model of $\ZFC$\\
+$\Eiii$ & preorders & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & \ref{le:e3} & model of $\ZFC$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first column identifies the block that fails in each row. The assumptions in the last column suffice. We do not prove that any of them is necessary. The Lean certificates require none of these assumptions in their statements, since they construct the models in a stronger metatheory (Section~\ref{sec:certificacio}).
+
+Independence is by blocks. For $A_1$ and $A_5$ we can say more.
+
+\begin{proposicio}[The clauses of $A_1$ and $A_5$]\label{pr:clausules}
+If $\Sigma_3$ has a model, each of the two clauses of $A_1$ and each of the two clauses of $A_5$ is independent of the other twelve blocks together with the other clause of its own block.
+\end{proposicio}
+\begin{proof}
+\emph{Domains.} In the structures of Lemma~\ref{le:f1} for $A_1$ and $A_5$ only the domain clause fails.
+
+\emph{Codomains.} Let $M$ be a model of $\Sigma_3$ and $C_*$ an object. For every object $C$ add an individual $k_C$ with domain $C$ and codomain $k_{C_*}$, and the triples $\Com(g,k_C,k_D)$ for each $g:D\to C$ in $M$, and no others. The codomain of $k_C$ is not an object, since $k_{C_*}$ has domain $C_*$, and no new individual is visible. The block $A_1$ holds. So does $A_2$, since a new individual is never the first factor in a triple, no individual has domain $k_{C_*}$, and $(g,k_C)$ has a composite precisely when $\Cod\,g=C$. To see that $\Kb$ holds, note that if either of the triples $\Com(f,g,p)$ and $\Com(p,h,w)$ is new, only the second is new, with $h=k_C$, and we may take $q=k_B$, where $B=\Dom\,g$. The domain clause of $A_5$ holds by $\Com(C,k_C,k_C)$, and the codomain clause fails because $k_C$ and $k_{C_*}$ have no composite. If we assign no codomain to the new individuals, the codomain clause of $A_1$ fails and the other three clauses hold. The typed blocks hold by Lemma~\ref{le:visibles3}.
+\end{proof}
+
+The same proof works for $\Sigma_2$ using Lemma~\ref{le:visibles}.
+
+\begin{observacio}[The certificates]\label{ob:certificats3}
+In Lean the blocks $(\mathrm U_1)$, $\Ei$, $\Eii$ and $\Eiii$ are predicates quantifying only over individuals, rather than formalized formulas. The five relativized blocks are interpreted in the structure $\cC\de$ of Remark~\ref{ob:dom-restringit}. The countermodels are essentially those of this section, with the following differences. For $\SR\de$ the written proof uses $V_{\omega+\omega}$. Lean bounds the size of the sets by finite iterates of the power set operation starting from the natural numbers and uses a descent argument. In both cases an instance of the schema describing a tower of power sets fails. For $\Eiii$ the general theorem uses a different countermodel consisting of the discrete objects and their products with $\dd$ and $\tr$. The preorder countermodel has a separate certificate. For $A_1$ the witness that \Lean{Tretze.sepA1} obtains from \Lean{CatS.Complet.tancatA1} violates both the domain and codomain clauses. In the construction of Lemma~\ref{le:f1} only the domain clause fails. The separation of clauses in Proposition~\ref{pr:clausules} has its own certificate \Lean{Tretze.clausules} in \Lean{CatSclausules.lean}. The declarations assembled by \Lean{Tretze.independencia} are, in matrix order, \Lean{Tretze.sepA1}, \Lean{.sepA2}, \Lean{.sepA5}, \Lean{.sepK}, \Lean{.sepF3}, \Lean{.sepP}, \Lean{.sepD0}, \Lean{.sepN}, \Lean{.sepAC}, \Lean{.sepSR}, \Lean{.sepE1}, \Lean{.sepE2} and \Lean{.sepE3}, where \Lean{F3} and \Lean{D0} are the names for $(\mathrm U_1)$ and $\Dd\de$. The certificate for preorders is \Lean{Tretze.sepE3Prim}.
+\end{observacio}
+
+
+\section{Internal categories and the round trip with constants}\label{sec:retorn}
+
+In this section we prove that every model of $\Sigma_3$ can be recovered, up to an equivalence with constants, as the category of internal categories in its category of discrete objects. We first apply Theorem~\ref{th:cat} to models of $\Sigma_2$ and describe the constants of $\Cat(\cS)$.
+
+\subsection{\texorpdfstring{Internal categories in a model of $\Sigma_2$}{Internal categories in a model of Sigma 2}}
+
+\begin{teorema}\label{th:cats}
+If $\cS$ is a model of $\Sigma_2$, then $\Cat(\cS)$ is a model of $\Sigma_3$ and $\disc$ is an equivalence from $\cS$ to $\cD(\Cat(\cS))$.
+\end{teorema}
+\begin{proof}
+The category $\cS$ satisfies (S1) because it is a topos, (S2) by Lemma~\ref{le:punts}(e) and (S3) by Theorem~\ref{th:punts}. Apply Theorem~\ref{th:cat}.
+\end{proof}
+
+The constants of $\Cat(\cS)$ depend on the choice of terminal object and coproducts. We do not define them in $\cS$. It suffices that they be determined up to isomorphism. In fact, none of the concrete tuples thus obtained for the eight constants is definable without parameters in the pure structure of $\cS$. Let $u$ be the automorphism of $2\cdot T$, the object of objects of $\dd$, interchanging its two injections. The map taking each arrow $f:X\to Y$ of $\cS$ to $u_X;f;u_Y$, where $u_X$ is $u$ if $X$ is $2\cdot T$ and the identity otherwise, preserves $\Dom$, $\Cod$ and $\Com$ because $u;u$ is the identity. It is an automorphism of $\cS$ and moves the object component of the constant $0$, which is one of the two injections. Let $K$ be a list of variables for three internal categories $K_1$, $K_2$ and $K_3$ and five functors $z_0,z_1:K_1\to K_2$ and $z_\alpha,z_\beta,z_\gamma:K_2\to K_3$. Let $\mathrm{Const}(K)$ be the formula asserting the following.
+\begin{itemize}
+\item These data are internal categories and internal functors, with C1--C5 and the functor conditions as guards.
+\item There is a terminal object $T$ and, for $n=1,2,3$, there are pairwise distinct points $o^n_0,\dots,o^n_{n-1}:T\to O_{K_n}$ exhausting the points of $O_{K_n}$. For each pair of indices there is exactly one point $a:T\to R_{K_n}$ with $a;d_0=o^n_i$ and $a;d_1=o^n_j$ if $i\le j$, and none if $i>j$.
+\item The functors $z_0$ and $z_1$ take $o^1_0$ to $o^2_0$ and $o^2_1$, respectively, and $z_\alpha$, $z_\beta$ and $z_\gamma$ take $(o^2_0,o^2_1)$ to $(o^3_0,o^3_1)$, $(o^3_1,o^3_2)$ and $(o^3_0,o^3_2)$, respectively.
+\end{itemize}
+This is a finite conjunction and is typed, since each equality compares points of the same object. The labels $o^n_i$ are quantified within the formula and are not parameters. The conditions on objects determine the functors, since in $K_2$ and $K_3$ there is at most one arrow between any two objects and points separate arrows in $\cS$.
+
+
+\begin{lema}\label{le:kappa}
+Let $\cS$ be a model of $\Sigma_2$. The constants of $\Cat(\cS)$ satisfy $\mathrm{Const}$, and any two lists satisfying $\mathrm{Const}$ are isomorphic assignments, both in $\cS$ and in $\Cat(\cS)$.
+\end{lema}
+\begin{proof}
+Let $K_0$ be the list of constants of $\Cat(\cS)$. It satisfies $\mathrm{Const}$, since the points of $n\cdot T$ are the $n$ pairwise distinct injections by Lemma~\ref{le:punts}(e) and induction on $n$. Suppose $K$ also satisfies $\mathrm{Const}$. The labels give bijections between the points of the corresponding objects $O$ of $K_0$ and $K$, and likewise for the objects $R$. By Lemma~\ref{le:punts}(d) and~(a) these are isomorphisms in $\cS$. They commute with $d_0$, $d_1$ and $e$ because they do so on points. By C2 there is a unique arrow between the objects $P$ compatible with $p_1$ and $p_2$, and the arrow obtained from the inverse isomorphisms is its inverse. It commutes with $c$ since on a point of $P$ both results are arrows with the same endpoints, and there is only one such arrow. We thus have isomorphisms of the three internal categories with all their data. They commute with the five functors on points and hence as arrows.
+\end{proof}
+
+
+\subsection{Recovering categories and functors}
+
+On the side of $\Sigma_2$ we already have the round trip, since $\disc$ is an equivalence from $\cS$ to $\cD(\Cat(\cS))$ (Theorem~\ref{th:cats}). We now start with a model of $\Sigma_3$. Recall that $\Gamma_0$ is the list consisting of the category laws, $(\mathrm U_1)$, $\Ei$, $\Eii$ and $\Eiii$. Here a \emph{point} of an object is an arrow out of $\uu$.
+
+\begin{lema}\label{le:lectura}
+Let $\cC$ be a model of $\Gamma_0$ and let $d$ and $d'$ be systems of data for $A$ and $B$, respectively.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The points of $O$, $R$ and $P$ correspond bijectively to the arrows from $\uu$, $\dd$ and $\tr$ to $A$, respectively. Precomposing these arrows with $0$, $1$, $\alpha$, $\beta$ and $\gamma$ corresponds to postcomposing the points with $d_0$, $d_1$, $p_1$, $p_2$ and $c$.
+\item Every $f:A\to B$ induces a unique homomorphism $f_*=(f_0,f_1)$ from $\sk(d)$ to $\sk(d')$. If $\rho$ is the point of $R$ corresponding to $h:\dd\to A$, then $\rho;f_1$ corresponds to $h;f$. The same holds for $O$ and for $P$, using the action $f_2$ of $f_*$ on $P$. Identities and composition are preserved.
+\end{enumerate}
+\end{lema}
+\begin{proof}
+(a) Since $\uu$ is terminal, $\dd$ with $!$ and the identity is a product of $\uu$ and $\dd$, and likewise for $\tr$. Since $\uu$ is discrete, the universal properties of $r$, $a$ and $t$ with $X=\uu$ give the bijections. The point $o:\uu\to O$ corresponds to $o;r$, the point $\rho:\uu\to R$ to the arrow $h_\rho=\langle\,!;\rho,\,\dd\rangle;a$, and the point $k:\uu\to P$ to the arrow $\langle\,!;k,\,\tr\rangle;t$. By the definition of $d_0$, we have $0;h_\rho=\langle\rho,0\rangle;a=\rho;d_0;r$. By that of $p_1$, we have $\alpha;\langle\,!;k,\,\tr\rangle;t=\langle\,!;k,\alpha\rangle;t=\langle\,!;k;p_1,\,\dd\rangle;a$. The other cases are similar.
+
+(b) The universal properties of $r'$, $a'$ and $t'$ give unique arrows $f_0:O\to O'$, $f_1:R\to R'$ and $f_2:P\to P'$ with $f_0;r'=r;f$, $(f_1\times\dd);a'=a;f$ and $(f_2\times\tr);t'=t;f$. Restricting the second equality along $0$ gives $f_1;d'_0;r'=d_0;r;f=d_0;f_0;r'$ and hence, by uniqueness, $f_1;d'_0=d_0;f_0$. We obtain compatibility with $d_1$ in the same way and with $e$ by the condition on $e$. Restricting the third equality along $\alpha$, $\beta$ and $\gamma$ gives $f_2;p'_1=p_1;f_1$, $f_2;p'_2=p_2;f_1$ and $f_2;c'=c;f_1$. Thus $(f_0,f_1)$ is a homomorphism and $f_2$ is its action on $P$. The correspondence on points follows directly from the definitions, and the last assertion follows by uniqueness.
+\end{proof}
+
+\begin{lema}\label{le:esbint}
+Let $\cC$ be a model of $\Sigma_3$. The sketches in $\cC$ are exactly the internal categories in $\cD(\cC)$, and the homomorphisms are the internal functors.
+\end{lema}
+\begin{proof}
+By Proposition~\ref{pr:discretes}, $\cD(\cC)$ is a model of $\Sigma_2$ and has finite limits, which by Lemma~\ref{le:planes}(e) are also limits in $\cC$. Let $(O,R,P,\dots)$ be a sketch. The pullback of $d_1$ and $d_0$ computed in $\cD(\cC)$ is a pullback in $\cC$ and is isomorphic to $P$. Thus $P$ is discrete and the laws hold in $\cD(\cC)$.
+
+Conversely, consider an internal category in $\cD(\cC)$. Condition C2 holds in $\cC$ for the same reason. Conditions C1, C3 and C4 are equalities of arrows between discrete objects. For C5 let $L$ be the limit in $\cD(\cC)$ defining composable triples. A composable triple $x,y,z:Z\to R$ in $\cC$ factors through $L$, and the two composites in C5 are those for $L$ precomposed with this factorization. They are equal since C5 holds for $L$. Homomorphisms and internal functors satisfy the same equalities.
+\end{proof}
+
+We call an equivalence $E:\cC\to\cC'$ between models of $\Sigma_3$ an \emph{equivalence with constants} if the image under $E$ of the assignment of the eight constants of $\cC$ is isomorphic to the assignment in $\cC'$. A composite of two equivalences with constants is again one, as is every quasi-inverse of an equivalence with constants, since the unit and counit transport the assignments. Not every equivalence between two models so related is an equivalence with constants. For a model $M$ of $\ZFC$, passage to the opposite category is an autoequivalence of $\Cat(M)$, and the unique isomorphism from $\dd^{\mathrm{op}}$ to $\dd$ interchanges the endpoints, so it cannot respect both $0$ and $1$. Isbell already noted the role of constants in determining orientation \cite{isbell}. By Theorems~\ref{th:inviso} and~\ref{th:inveq}, two models related by an equivalence with constants satisfy the same typed sentences of $L_3$.
+
+\begin{teorema}\label{th:retornC}
+If $\cC$ is a model of $\Sigma_3$, there is an equivalence with constants from $\cC$ to $\Cat(\cD(\cC))$.
+\end{teorema}
+\begin{proof}
+In forming $\Cat(\cD(\cC))$ take $\uu$ as the terminal object of $\cD(\cC)$. By Lemma~\ref{le:kappa} a different choice of terminal object or coproducts merely replaces the constants by isomorphic ones.
+
+\emph{The equivalence.} By $\Ei$ choose in the metatheory a system of data $d_A$ for each object $A$. Put $S(A)=\sk(d_A)$ and $S(f)=f_*$. By Lemmas~\ref{le:lectura}(b) and~\ref{le:esbint}, $S$ is a functor from $\cC$ to $\Cat(\cD(\cC))$. It is full and faithful since by $\Eii$ every homomorphism from $\sk(d_A)$ to $\sk(d_B)$ is $f_*$ for a unique $f$. It is essentially surjective since by $\Eiii$ every sketch is isomorphic to $\sk(d)$ for some system of data $d$ for an object $A$, and $\sk(d)$ is isomorphic to $\sk(d_A)$ by the homomorphism induced by the identity of $A$.
+
+\emph{The constants.} Write $\uu'$, $\dd'$, $\tr'$, $0'$, $1'$, $\alpha'$, $\beta'$ and $\gamma'$ for the constants of $\Cat(\cD(\cC))$. The internal category $\disc(\uu)$ is $\uu'$, which is terminal. By~\eqref{eq:rep} with $B=\uu$, the arrows from $\uu'$, $\dd'$ and $\tr'$ to an internal category $X$ correspond, naturally in $X$, to the points of $O_X$, $R_X$ and $P_X$, respectively. Precomposition with $0'$, $1'$, $\alpha'$, $\beta'$ and $\gamma'$ corresponds to postcomposition of the points with $d_0$, $d_1$, $p_1$, $p_2$ and $c$. Let $J$ be one of the three constants $\uu$, $\dd$ and $\tr$, and let $J'$ be the corresponding internal constant. By Lemma~\ref{le:lectura}, the arrows $J\to A$ in $\cC$ correspond to the same points of $S(A)$, giving a bijection natural in $A$,
+\[
+ \Phi_{J,A}:\cC(J,A)\to\mathrm{Hom}(J',S(A)).
+\]
+Put $v_J=\Phi_{J,J}(J)$, the image of the identity. By naturality, $\Phi_{J,A}(f)=v_J;S(f)$. Since $S$ is full and faithful, precomposition with $v_J$ is a bijection from $\mathrm{Hom}(S(J),S(A))$ to $\mathrm{Hom}(J',S(A))$ for every $A$. Since every object of $\Cat(\cD(\cC))$ is isomorphic to some $S(A)$, this holds for every codomain. By the Yoneda lemma, $v_J:J'\to S(J)$ is an isomorphism.
+
+It remains to show that these isomorphisms respect the five arrows. Let $\theta:J\to K$ be one of the constants $0$, $1$, $\alpha$, $\beta$ and $\gamma$, and let $\theta':J'\to K'$ be the corresponding internal arrow. Composition with $\theta$ and composition with $\theta'$ correspond to the same operation on points. Thus for every $h:K\to A$,
+\[
+ \Phi_{J,A}(\theta;h)=\theta';\Phi_{K,A}(h).
+\]
+Taking $A=K$ and $h$ the identity gives $v_J;S(\theta)=\theta';v_K$. The three arrows $v_J$ therefore form an isomorphism of assignments.
+\end{proof}
+
+The proof requires no prior knowledge of the number of points of $\dd$ or of its orientation. The constants are determined by what they represent. The pattern of the two round trips has precedents. Blanc and Donnadieu present their axiom as an equivalence between the universe of their theory and the metacategory of sketches \cite[Introduction]{blancdonnadieu}. For the elementary theory of the 2-category of small categories without structural replacement, Hughes and Miranda prove that $\mathcal E$ is a model of $\ETCS$ if and only if $\Cat(\mathcal E)$ is a model of their theory, with $\mathcal E$ equivalent to the discrete objects of $\Cat(\mathcal E)$, and that every model $\mathcal K$ of their theory is 2-equivalent to the internal categories in its category of discrete objects \cite[Theorem~9.3, pp.~226--227]{hughesmiranda}. Their reconstruction follows from Bourke's characterization of 2-categories of internal categories \cite[Proposition~3.1, p.~206]{hughesmiranda}. Theorems~\ref{th:cat}, \ref{th:cats} and~\ref{th:retornC} give the analogue for a first-order theory of the category of functors without 2-cells. Three features are specific to our setting. Theorem~\ref{th:cat} uses hypotheses (S1)--(S3) and transfers each block separately. We include the structural replacement schema. Finally, Theorem~\ref{th:retornC} accounts for the eight constants, requiring three object isomorphisms compatible with the five face maps in addition to an equivalence.
+
+
+\section{An alternative axiomatization in terms of categories and functors}\label{sec:fiii}
+
+The monograph on which this work is based \cite{perello} axiomatizes foundations in terms of categories and functors by requiring constructions in the ambient category in place of properties of the discrete objects. In this respect it resembles the theory of Blanc and Donnadieu \cite{blancdonnadieu}, which also requires finite limits, finite colimits and exponentials throughout the category.
+
+\begin{definicio}\label{def:fiii}
+Let $\Fiii$ be the theory in the language $L_3$ with the following axioms.
+\begin{description}[leftmargin=4.6em,labelwidth=4em,labelsep=.6em]
+\item[F1] $A_1$, $A_2$, $A_5$ and $\Kb$.
+\item[F2] The constants have the types specified in Definition~\ref{def:tipada}.
+\item[F3] $\uu$ is terminal.
+\item[F4] $1;\alpha=0;\beta$, $\ 0;\gamma=0;\alpha$ and $1;\gamma=1;\beta$.
+\item[F5] Every pair of objects has a product.
+\item[F6] Every pair of parallel arrows has an equalizer.
+\item[(X)] Every pair of objects has an exponential.
+\item[(CF)] There is an initial object, every pair of objects has a coproduct and every pair of parallel arrows has a coequalizer.
+\item[(O)] $0\ne1$.
+\item[]\hspace*{-\labelsep}$\Ei$, $\Eii$, $\Eiii$, $\AC\de$ and $\SR\de$.
+\end{description}
+\end{definicio}
+
+Given the types in F2, all the other axioms except F1 are equivalent to typed sentences.
+
+The monograph expresses the second condition of $\mathrm{Lliga}$ using the equality of composites $[m;\varrho'=j;x]_{Y,\tr}$ of Appendix~\ref{ap:literal} in place of the existence of a common composite as in Appendix~\ref{ap:sigma3}. Over F1 and F2 the two formulations are equivalent. Indeed, by F2 we have $x:\dd\to\tr$ for $x$ equal to $\alpha$, $\beta$ or $\gamma$. Since $m:Y\to Q'$, $\varrho':Q'\to\tr$ and $j:Y\to\dd$, by F1 the composites $m;\varrho'$ and $j;x$ exist, are unique and go from $Y$ to $\tr$. Both the equality of composites and the existence of a $q:Y\to\tr$ with $\Com(m,\varrho',q)$ and $\Com(j,x,q)$ assert that they coincide. Thus either formulation gives the same theory $\Fiii$. In $\Sigma_3$ we use the existential formulation in Lemma~\ref{le:tipus} to derive F2 without presupposing the types of the constants.
+
+\begin{proposicio}\label{pr:s3fiii}
+Every model of $\Sigma_3$ is a model of $\Fiii$.
+\end{proposicio}
+\begin{proof}
+Let $\cC$ be a model of $\Sigma_3$ and put $\cS=\cD(\cC)$. The axioms F1, F3, $\Ei$, $\Eii$, $\Eiii$, $\AC\de$ and $\SR\de$ are blocks of $\Sigma_3$, and F2 is Lemma~\ref{le:tipus}. By Proposition~\ref{pr:discretes} and Corollary~\ref{co:etcs}, $\cS$ is a nondegenerate elementary topos with a natural numbers object. By Theorem~\ref{th:retornC} there is an equivalence with constants from $\cC$ to $\Cat(\cS)$. By Theorems~\ref{th:inviso} and~\ref{th:inveq} and Remark~\ref{ob:tipus-constants}, it suffices to verify F4, F5, F6, (X), (CF) and (O) in $\Cat(\cS)$.
+
+F4 holds by the definition of the face maps. The two inclusions of the terminal object into the coproduct of two copies of itself are distinct by disjointness and nondegeneracy, giving (O). Products and equalizers of internal categories are computed on objects and arrows, with the induced operations. The initial internal category has initial objects as its object of objects and its object of arrows. Binary coproducts are also computed componentwise, since coproducts in the base are disjoint and stable under base change.
+
+For (X) we apply Theorem~4.1 of Hughes and Miranda \cite[p.~208]{hughesmiranda}, since $\cS$ has finite limits and is cartesian closed. To complete (CF) we need ordinary coequalizers of internal functors. Hughes and Miranda construct them in the proof of Theorem~5.2 of \cite{hmcolimits}. That theorem requires the base to be extensive, to have pullbacks and pullback-stable coequalizers, and to admit a left adjoint to the forgetful functor from internal categories to internal graphs. An elementary topos is extensive and has finite colimits. Since it is locally cartesian closed, base change between slice categories has a right adjoint and hence preserves coequalizers. The natural numbers object supplies the parametrized list objects used to construct the free internal category on an internal graph \cite[arXiv version, Remark~5.3 and §7.2.4, pp.~16 and~24]{hmcolimits}.
+
+If pullbacks are fixed in the definition of internal categories, forgetting the choice of $P$ in each tuple and transporting composition along the canonical isomorphism gives an equivalence with the ordinary category used in these results. Indeed, internal functors are still the same pairs of arrows, and every category with the prescribed pullback is one of our tuples.
+\end{proof}
+
+Lean certifies F2, F4, F5 and F6 in every model of $\Gamma$ (\Lean{CAF.Suficient.redundanciaFons}). With the additional assumption $\Dd\de$, it also certifies (O) (\Lean{CAF.Suficient.zeroNoU}). The proof just given requires no construction of a model of $\ZFC$.
+
+For the converse we must show that the discrete objects of a model $\cC$ of $\Fiii$ satisfy $\Pp$, $\Dd$ and $\Nn$. For their theory, Blanc and Donnadieu prove that the discrete objects form a well-pointed topos \cite[Ch.~IV]{blancdonnadieu} with a natural numbers object \cite[Ch.~VI]{blancdonnadieu}. The following propositions give the analogous results for $\Fiii$. Unlike their theory, $\Fiii$ does not assume that $\dd$ is a generator, so separation by points requires a separate argument (Proposition~\ref{pr:puntsfiii}). Observe that $\cC$ is a model of $\Gamma_0$, so we may use Lemmas~\ref{le:planes} and~\ref{le:lectura}.
+
+\begin{lema}\label{le:limcolim}
+Let $\cC$ be a model of $\Fiii$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item A finite limit of discrete objects computed in $\cC$ is discrete and is a limit in $\cD(\cC)$. The same holds for finite colimits.
+\item Let $\mathbb B$ be a coproduct of $\uu$ and $\uu$ with injections $\bot$ and $\top$. For every object $X$, $X\times\mathbb B$ is a coproduct of $X$ and $X$ with injections $\iota_\bot=\langle X,\,!;\bot\rangle$ and $\iota_\top=\langle X,\,!;\top\rangle$. In particular, $\mathbb B\times\mathbb B$ and $\mathbb B\times\mathbb B\times\mathbb B$ are coproducts of four and eight copies of $\uu$, respectively, and their injections are the pairs and triples formed from $\bot$ and $\top$.
+\end{enumerate}
+\end{lema}
+\begin{proof}
+(a) The object $\uu$ is discrete. An arrow from $\dd$ to a product of discrete objects has constant components, meaning that they factor through $\uu$, and hence is constant. If $m:E\to X$ is an equalizer and $X$ is discrete, then for $h:\dd\to E$ we have $h;m=\,!;0;h;m$ and hence $h=\,!;0;h$ since $m$ is monic. Now let $Q$ be the colimit of a finite diagram of discrete objects with structure maps $j_i:D_i\to Q$, and let $r:O_Q\to Q$ belong to a system of data for $Q$. Since the $D_i$ are discrete, $j_i=j'_i;r$ for unique arrows $j'_i$, which form a cocone by uniqueness. There is a $k:Q\to O_Q$ with $j_i;k=j'_i$. Then $j_i;k;r=j_i$ for all $i$, so $k;r=Q$. Also $r;k;r=r$, so by uniqueness $r;k=O_Q$. Thus $Q\cong O_Q$ is discrete. The universal properties hold among all objects and hence among discrete objects.
+
+(b) By (X), taking the product with $X$ has a right adjoint and hence preserves coproducts.
+\end{proof}
+
+Let $\mathrm{maj}:\mathbb B\times\mathbb B\times\mathbb B\to\mathbb B$ be the arrow taking each triple formed from $\bot$ and $\top$ to the value occurring most often. For every object $Z$ and all $n,n':Z\to\mathbb B$,
+\begin{equation}\label{eq:maj}
+ \mathrm{maj}(n,n,n')=n,\qquad\mathrm{maj}(n,n',n')=n',\qquad\mathrm{maj}(n,n',n)=n .
+\end{equation}
+Indeed, each side is $\langle n,n'\rangle$ followed by a fixed arrow from $\mathbb B\times\mathbb B$ to $\mathbb B$, and the two fixed arrows in each equality agree on the four injections. We assume neither that $\bot$ and $\top$ are distinct nor that they exhaust the points of $\mathbb B$.
+
+\begin{proposicio}[Separation by points in $\Fiii$]\label{pr:puntsfiii}
+In a model $\cC$ of $\Fiii$, two parallel arrows between discrete objects that agree on points are equal.
+\end{proposicio}
+\begin{proof}
+\emph{Arrows into $\mathbb B$.} Let $X$ be discrete and let $n,n':X\to\mathbb B$ agree on points. Let $R\hookrightarrow X\times\mathbb B$ be the equalizer of $\langle\pi_1;n,\pi_2,\pi_1;n'\rangle;\mathrm{maj}$ and $\pi_2$. In terms of generalized elements of arbitrary domain,
+\[
+ R=\{(x,p)\in X\times\mathbb B:\ \mathrm{maj}(n(x),p,n'(x))=p\}.
+\]
+Let $\delta:R\to X$ be the restriction of the first projection. Then $R$ is discrete. If $(x,p)$ is a point of $R$, then $n(x)=n'(x)$ and by~\eqref{eq:maj} we have $p=n(x)$. Thus $\delta$ is injective on points. Since $\cD(\cC)$ has finite limits, Lemma~\ref{le:mono} applies and $\delta$ is monic in $\cD(\cC)$. By~\eqref{eq:maj}, both $\langle X,n\rangle$ and $\langle X,n'\rangle$ factor through $R$, giving two sections of $\delta$. They are equal, so $n=n'$.
+
+\emph{The general case.} Let $u,v:X\to Y$ agree on points and let $m:E\to X$ be their equalizer. Let $q:X\times\mathbb B\to Q$ be the coequalizer of $m;\iota_\bot$ and $m;\iota_\top$. The objects $E$, $X\times\mathbb B$ and $Q$ are discrete, and $q$ is also the coequalizer in $\cD(\cC)$ (Lemma~\ref{le:limcolim}(a)). Thus $q$ is epic in $\cD(\cC)$, as required by $\AC\de$, so there is an $s:Q\to X\times\mathbb B$ with $s;q=Q$. Let $\pi_1$ be the projection onto $X$. Since $\iota_\bot;\pi_1=\iota_\top;\pi_1=X$, there is a $\nabla:Q\to X$ with $q;\nabla=\pi_1$. For $b$ equal to $\bot$ or $\top$, put $j_b=\iota_b;q$. Then $j_b;\nabla=X$ and $j_b;s;\pi_1=j_b;s;q;\nabla=X$. Thus $j_b;s=\langle X,n_b\rangle$ for some $n_b:X\to\mathbb B$.
+
+Every point $x$ of $X$ factors through $m$, so $x;j_\bot=x;j_\top$ and $n_\bot(x)=n_\top(x)$. By the first case, $n_\bot=n_\top$. Thus $j_\bot;s=j_\top;s$ and, composing with $q$, we get $j_\bot=j_\top$. By Lemma~\ref{le:limcolim}(b) there is a $w:X\times\mathbb B\to Y$ with $\iota_\bot;w=u$ and $\iota_\top;w=v$. Since $m;u=m;v$, there is an $h:Q\to Y$ with $q;h=w$. Finally, $u=j_\bot;h=j_\top;h=v$.
+\end{proof}
+
+Here choice applied to a quotient decides an equality. This is the idea behind Diaconescu's proof \cite[pp.~176--178]{diaconescu}.
+
+\begin{lema}\label{le:puntsD}
+Let $\cC$ be a model of $\Fiii$. The initial object $O$ has no points, and parts \textup{(a)}, \textup{(b)}, \textup{(c)} and \textup{(d)} of Lemma~\ref{le:punts} hold in $\cD(\cC)$. Moreover, $\bot\ne\top$ and $\mathbb B$ has no other points.
+\end{lema}
+\begin{proof}
+Let $z$ be the unique arrow $O\to\uu$. The arrows $z;0$ and $z;1$ are equal since their domain is $O$. If $p:\uu\to O$ were a point, $p;z$ would be the identity and we would have $0=p;z;0=p;z;1=1$, contrary to (O).
+
+The category $\cD(\cC)$ has finite limits, an initial object and a terminal object (Lemma~\ref{le:limcolim}). Points separate arrows in it (Proposition~\ref{pr:puntsfiii}), and it satisfies $\AC$ and $\SR$ (Lemma~\ref{le:relativitzacio}). The proof of (a) uses only separation and $\AC$. For (b), if $X$ has no points, $O\to X$ is bijective on points and hence an isomorphism by (a). The proof of (c) uses only (a), $\SR$, pullbacks and the existence of a terminal object and an initial object without points. That of (d) also uses products.
+
+Let $m:B\to\mathbb B$ be the subobject whose points are $\bot$ and $\top$. There is a $k:\mathbb B\to B$ with $\bot;k;m=\bot$ and $\top;k;m=\top$. Thus $k;m$ is the identity on $\mathbb B$ and every point of $\mathbb B$ belongs to $B$. The arrow $\mathbb B\to\dd$ sending $\bot$ to $0$ and $\top$ to $1$ shows, by (O), that $\bot\ne\top$.
+\end{proof}
+
+\begin{proposicio}\label{pr:partsfiii}
+Every model of $\Fiii$ satisfies $\Dd\de$ and $\Pp\de$.
+\end{proposicio}
+\begin{proof}
+For $\Dd\de$, every terminal object of $\cD(\cC)$ is isomorphic to $\uu$, and $O$ has no points.
+
+For $\Pp\de$, the category $\cD(\cC)$ has finite limits. It also has exponentials. Let $X$ and $Y$ be discrete, let $F$ be their exponential in $\cC$ and let $r:O_F\to F$ belong to a system of data for $F$. For a discrete object $W$, the arrows $W\to O_F$ correspond to the arrows $W\to F$, which in turn correspond to the arrows $W\times X\to Y$. Thus $O_F$, with the evaluation $O_F\times X\to F\times X\to Y$ obtained from $r$, is the exponential in $\cD(\cC)$. There is also a subobject classifier. Let $m:S\to Z$ be monic. By Lemma~\ref{le:puntsD} there is a unique $\chi:Z\to\mathbb B$ taking the value $\top$ on points of $S$ and $\bot$ on the others. The inverse image of $\top$ under $\chi$ has the same points as $S$ and is therefore equal to it as a subobject. Any other $\chi'$ with this property takes the value $\top$ precisely on points of $S$. Since $\mathbb B$ has only two points, it agrees with $\chi$ on points, so $\chi'=\chi$. A category with finite limits, exponentials and a subobject classifier is a topos \cite[pp.~161--162]{mm}, and Proposition~\ref{pr:topos} applies.
+\end{proof}
+
+\begin{proposicio}\label{pr:natsfiii}
+Every model of $\Fiii$ satisfies $\Nn\de$.
+\end{proposicio}
+\begin{proof}
+The idea of obtaining the natural numbers from the coequalizer of the two endpoints of $\dd$ is due to Lawvere \cite[p.~6]{lawvere66}. Blanc and Preller obtain a Peano system in $\mathrm{BT}'$, which includes the category description principle $\mathrm{CDT}'$ \cite[Theorem~4, pp.~17--18]{blancpreller}. Coequalizing the two constant endofunctors of $\dd$ is equivalent to coequalizing its endpoints, since the unique arrow $\dd\to\uu$ has a section. Blanc and Donnadieu carry out the construction in their theory \cite[Ch.~VI, pp.~165--168, especially p.~167]{blancdonnadieu}. Here we take the least subobject of loops containing the identity and closed under composition with the generator. To construct recursion with values in $A$ we use the internal endomorphism monoid of $A$. We may assume that the terminal object in the statement is $\uu$.
+
+\emph{Construction.} Let $q:\dd\to Q$ be the coequalizer of $0$ and $1$, and let $d$ be a system of data for $Q$. We do not require $Q$ to be discrete. By Lemma~\ref{le:lectura}(a), $q$ corresponds to a point $g$ of $R_Q$, and $0;q=1;q$ says that $g;d_0$ and $g;d_1$ are the same point $o$ of $O_Q$. Let $\ell:L\to R_Q$ be the subobject consisting of the points $x$ with $x;d_0=x;d_1=o$. Both $g$ and the identity $\varepsilon=o;e$ factor through $\ell$. Write $g_L,\varepsilon_L:\uu\to L$ for the unique points satisfying $g_L;\ell=g$ and $\varepsilon_L;\ell=\varepsilon$. Two points $x$ and $y$ of $L$ determine a point of $P_Q$ by C2, and by C3 their composite, first $x$ and then $y$, is a point of $L$, written $x\cdot y$. By Lemma~\ref{le:punts}(d), applicable by Lemma~\ref{le:puntsD}, there is an arrow $s_L:L\to L$ with $s_L(x)=x\cdot g_L$.
+
+Let $m:N\to L$ be the subobject of points belonging to every subobject of $L$ that contains $\varepsilon_L$ and is closed under $s_L$. The condition is typed, and $N$ has both properties. Thus there are a point $z:\uu\to N$ and an arrow $s_N:N\to N$ with
+\[
+ z;m=\varepsilon_L,\qquad s_N;m=m;s_L .
+\]
+We show that $(N,z,s_N)$ is a natural numbers object in $\cD(\cC)$. Let $A$ be discrete, let $a$ be a point of $A$ and let $t:A\to A$.
+
+\emph{A monoid.} Let $E_A$ be the exponential from $A$ to $A$ in $\cD(\cC)$. Its points correspond to arrows $A\to A$. Let $\mu:E_A\times E_A\to E_A$ be the transpose of iterated evaluation, so that $\mu(x,y)(b)=y(x(b))$, and let the unit be the transpose of the identity on $A$. With $O=\uu$, $R=E_A$, $P=E_A\times E_A$, this unit and $\mu$ we have a sketch. Condition C2 holds because the product of discrete objects is a product in $\cC$. Conditions C1, C3 and C4 are equalities of arrows between discrete objects and can be checked on points. The triples in C5 with arbitrary domain factor through $E_A\times E_A\times E_A$, where the law can be checked on points. By $\Eiii$ there is an object $Y$ with a system of data $d'$ and an isomorphism from $\sk(d')$ to this sketch with component $\varphi_R:R_{d'}\to E_A$. Let $k$ be the point of $R_{d'}$ corresponding to $t$, and let $h:\dd\to Y$ be the arrow corresponding to $k$.
+
+\emph{Existence.} The object $Y$ has just one point since $O_{d'}\cong\uu$. Thus $0;h=1;h$, so there is a $w:Q\to Y$ with $q;w=h$. Let $w_*=(w_0,w_1)$ be the homomorphism it induces. By Lemma~\ref{le:lectura}(b), $g;w_1=k$. Put
+\[
+ \eta=\ell;w_1;\varphi_R:L\to E_A .
+\]
+The map $\eta$ sends $g_L$ to $t$. Since $w_*$ and the sketch isomorphism are compatible with $e$ and $c$, the map $\eta$ sends $\varepsilon_L$ to the identity on $A$ and preserves composition. In particular, $\eta(s_L(x))=\mu(\eta(x),t)$ for every point $x$ of $L$. Let $u:N\to A$ be the arrow obtained by evaluating $\eta(m(x))$ at $a$. Then $z;u=a$ and, on points,
+\[
+ u(s_N(x))=\eta(s_L(m(x)))(a)=t\bigl(\eta(m(x))(a)\bigr)=t(u(x)).
+\]
+By separation, $s_N;u=u;t$.
+
+\emph{Uniqueness.} Suppose $u'$ satisfies the same equations and let $i:E\to N$ be the equalizer of $u$ and $u'$. The composite $i;m$ is a subobject of $L$. It contains $\varepsilon_L$ since $z;u=a=z;u'$, and is closed under $s_L$ since, if $u(x)=u'(x)$, then $u(s_N(x))=t(u(x))=u'(s_N(x))$. By the definition of $N$, every point of $N$ belongs to $E$. By separation, $u=u'$.
+\end{proof}
+
+In McLarty's models, the coequalizer of the two endpoints of $\dd$ depends on the ambient category \cite[§10, p.~1258]{mclartycat}. In the full subcategory defined by $u^n=1$ for every endomorphism $u$, with $n\ge1$ fixed, it is $\mathbb Z/n\mathbb Z$. The case $n=1$ gives the terminal object. When the only requirement is that all endomorphisms be invertible, it is $\mathbb Z$. McLarty also states that postulating a nontrivial topos as an object of the theory yields the additive monoid of natural numbers \cite[§11, p.~1259]{mclartycat}. In Proposition~\ref{pr:natsfiii} we derive the recursion property in the discrete objects of $\Fiii$ from the least subobject of loops. In the two-dimensional setting, Hughes and Miranda deduce that the base $\mathcal E$ has a natural numbers object if $\Cat(\mathcal E)$ is cartesian closed and has finite $2$-colimits \cite[Corollary~6.3, p.~18 of the arXiv version]{hmcolimits}.
+
+\begin{teorema}\label{th:fiii}
+The theories $\Fiii$ and $\Sigma_3$ have the same models. Hence $T_3=\mathrm{Cn}(\Fiii)$.
+\end{teorema}
+\begin{proof}
+One direction is Proposition~\ref{pr:s3fiii}. For the other, let $\cC$ be a model of $\Fiii$. Then $(\mathrm U_1)$ is F3. The four category laws and $\Ei$, $\Eii$, $\Eiii$, $\AC\de$ and $\SR\de$ are axioms of $\Fiii$. Finally, $\Pp\de$, $\Dd\de$ and $\Nn\de$ follow from Propositions~\ref{pr:partsfiii} and~\ref{pr:natsfiii}.
+\end{proof}
+
+The two presentations distribute the work differently. In $\Sigma_3$ the relativized blocks come from $\Sigma_2$, and products, exponentials and finite colimits in the ambient category are theorems. In $\Fiii$ the direction is reversed. Power objects and infinity for the discrete objects follow from exponentials and colimits. Theorem~\ref{th:indep3} alone does not establish independence of the axioms of the second presentation.
+
+\begin{proposicio}[The role of $\Eiii$ in $\Fiii$]\label{pr:e3fiii}
+Let $\mathcal B$ be the list in Definition~\ref{def:fiii} with $\Eiii$ omitted.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item There is a model of $\mathcal B$ in which $\Eiii$ and $\Nn\de$ fail. Hence $\mathcal B\nvdash\Eiii$ and $\mathcal B\nvdash\Nn\de$.
+\item If $\ZFC$ has a model, there is a model of $\mathcal B$ in which $\Eiii$ fails and $\Nn\de$ holds. Hence, under this assumption, $\mathcal B\cup\{\neg\Eiii\}$ does not decide $\Nn\de$.
+\end{enumerate}
+\end{proposicio}
+In particular, $\Eiii$ is also independent in $\Fiii$, and on removing it the remaining axioms no longer suffice for the conclusion of Proposition~\ref{pr:natsfiii}.
+
+\begin{proof}[Proof of \textup{(a)}]
+Blanc and Preller \cite[§2, pp.~14--16]{blancpreller} take a skeleton of the category we shall use. Consider the subcategory McLarty calls $\mathrm{FinSub}$ \cite[§10, p.~1258]{mclartycat}, consisting of the finite categories in which every endomorphism is an identity, with all functors between them. To obtain a structure whose individuals form a set we use hereditarily finite codes, with the usual constants. The subcategory is infinite since it contains discrete categories of every finite size. Its discrete objects form a category equivalent to $\cC_\omega$. Thus by Lemmas~\ref{le:mides} and~\ref{le:relativitzacio} and Theorem~\ref{th:inveq}, the blocks $\AC\de$ and $\SR\de$ hold and $\Nn\de$ fails. Indeed, if a candidate natural numbers object has $m$ elements, recursion on a cycle of $m+1$ elements would require a surjection from the first set onto the second.
+
+Every object admits canonical data. Its objects, arrows and composable pairs form finite sets, and products of a discrete category with $\dd$ or $\tr$ belong to $\mathrm{FinSub}$. The canonical data satisfy C1--C5 in the category of all finite categories. In $\mathrm{FinSub}$, C2 is preserved since the pullback is discrete and finite and the subcategory is full. The equalities in C1, C3 and C4 persist. For C5, any $x,y,z:Z\to R$ in $\mathrm{FinSub}$ satisfying the composability conditions also satisfy them in the ambient category. Equality of the two composites is therefore preserved. By the universal properties in Definition~\ref{def:dades} any other system of data is isomorphic to the canonical one compatibly with the face maps, identities and composition. A homomorphism between the canonical sketches is precisely a functor, and the subcategory is full. This gives $\Ei$ and $\Eii$. By contrast, the one-object category with monoid $\{1,e\}$, where $e^2=e\ne1$, gives a sketch of finite discrete categories that no object of $\mathrm{FinSub}$ can realize. Thus $\Eiii$ fails.
+
+The constants, finite limits, initial object and binary coproducts are the usual ones. So are the exponentials, since functor categories are finite and every component of a natural endomorphism is an identity. Coequalizers require a separate argument. The base category of finite sets has no natural numbers object, and in the category of all internal categories in finite sets the coequalizer of the two endpoints of $\dd$ does not exist \cite[Example~1.1]{hmcolimits}.
+
+Let $F,G:A\to B$ be two functors in $\mathrm{FinSub}$. In the underlying graph of $B$ identify the objects $F(a)$ and $G(a)$ for each $a$, retaining the arrows as edges with their new endpoints. Form the category of finite paths, including empty paths. Take the quotient by the least congruence that respects identities and composition in $B$, identifies $F(f)$ with $G(f)$ for every arrow $f$ of $A$ and identifies every closed path with the empty path at the same vertex. This quotient identifies no further objects, and every endomorphism in it is an identity.
+
+The graph is finite. Whenever a path visits a vertex twice, we can delete the intervening closed subpath without changing the class. Thus every class has a representative with no repeated vertices, and there are only finitely many such representatives. The resulting category is finite. Relabeling its objects and arrows by finite ordinals and transporting the operations gives an object of $\mathrm{FinSub}$ isomorphic to the quotient. The canonical functor from $B$ coequalizes $F$ and $G$. Every functor from $B$ to an object of $\mathrm{FinSub}$ that coequalizes them sends each path to the composite of the images of its edges and each closed path to an identity. It therefore respects all the relations and factors uniquely, since the edges generate the paths. This completes the verification of $\mathcal B$.
+\end{proof}
+
+Lean certifies the result of this verification. Consider the full substructure on those categories internal to finite sets in which every endomorphism is an identity. It satisfies all axioms of $\mathcal B$, and both $\Eiii$ and $\Nn\de$ fail (\Lean{CatS.FinSub.finSubB}). The blocks $\Pp\de$ and $\Dd\de$ also hold (\Lean{CatS.FinSub.finSub}). The condition on endomorphisms is expressed in $L_3$ by requiring every arrow $h:\dd\to X$ with $0;h=1;h$ to factor through $\uu$. The unrealizable sketch is that of the monoid $\{1,e\}$. The certificates for exponentials (X) and finite colimits (CF) are \Lean{CatS.FinSub.expFinSub} and \Lean{CatS.FinSub.cfFinSub}, respectively. For coequalizers the formal proof uses the same congruence. If an edge occurs twice, it deletes the closed subpath from the start of the first occurrence to the start of the second. This gives representatives with no repeated edges, which suffices for finiteness.
+
+\begin{proof}[Proof of \textup{(b)}]
+Let $M$ be a model of $\ZFC$. Take inside $\Cat(M)$ all categories in which every endomorphism is an identity, dropping the finiteness restriction. This is the full-subcategory version of Isbell's model \cite{isbell} inside $\Cat(M)$. Isbell takes a skeleton. The same argument inside $M$ gives $\mathcal B$ and refutes $\Eiii$. For coequalizers, the finite paths and the quotient by the congruence form sets in $M$. No bound on the length of representatives is needed here. This time the discrete objects form a category equivalent to $\Set(M)$ and satisfy $\Sigma_2$ by Theorem~\ref{th:setm} and invariance under equivalence. In particular, $\Nn\de$ holds. The last assertion follows from this model and the one in (a).
+\end{proof}
+
+In both examples the coequalizer of the endpoints of $\dd$ is $\uu$, since every functor identifying them sends the generating arrow to an identity. For the first example this fact is certified (\Lean{CatS.FinSub.coigExtremsF}). Blanc and Preller show that the relativized natural numbers axiom fails in their model \cite[§2, pp.~14--16]{blancpreller}. McLarty \cite[§10, p.~1258]{mclartycat} calls the finite variant $\mathrm{FinSub}$ and reports that the terminal coequalizer motivated Isbell's model without the finiteness restriction. Here we verify the full list $\mathcal B$, including (X), (CF) and the replacement schema, in both variants. Both fail $\Eiii$, whereas only the second satisfies $\Nn\de$.
+
+The construction of the second example from an arbitrary model of $\ZFC$ is not certified. Lean formalizes the construction over the small sets of its type theory and takes an elementary substructure for $L_3$ with the eight constants. The result is a model of $\mathcal B$ in which $\Eiii$ fails and $\Pp\de$, $\Dd\de$ and $\Nn\de$ hold (\Lean{Isbell.isbell}). The coequalizer of the endpoints of $\dd$ is again $\uu$ (\Lean{Isbell.Revisio.coigIsbell}). Thus $\mathcal B\cup\{\neg\Eiii\}$ has one model in which $\Nn\de$ fails and another in which it holds (\Lean{Isbell.noDecideixN}). This Lean statement requires no consistency assumption in the sense of Section~\ref{sec:certificacio}. By soundness of the calculus, this theory proves neither $\Nn\de$ nor its negation.
+
+The second example satisfies every block of $\Sigma_3$ except $\Eiii$. Thus it gives another countermodel for the $\Eiii$ row of Theorem~\ref{th:indep3} under the same assumption as the preorders of Lemma~\ref{le:e3}. The elementary substructure obtained in Lean is also such a countermodel (\Lean{Isbell.Revisio.isbellSenseE3}). The first example is not, since both $\Eiii$ and $\Nn\de$ fail in it. We make no claim that the list in Definition~\ref{def:fiii} is independent. We have considered only $\Eiii$ in that list.
+
+
+\appendix
+\section{Literal formulas}\label{ap:literal}
+
+\subsection{Language and abbreviations of \texorpdfstring{$L_2$}{L2}}
+We follow the conventions of Section~\ref{sec:marc}. Recall that $\Com(f,g,h)$ stands for $h=f;g$ and that
+\begin{gather*}
+ \Ob(a):\ \Dom(a,a)\land\Cod(a,a),\qquad f:a\to b\,:\ \Dom(f,a)\land\Cod(f,b),\\
+ [x;f=y;g]_{A,B}:\ \forall p,q{:}A\to B\ (\Com(x,f,p)\land\Com(y,g,q)\Rightarrow p=q).
+\end{gather*}
+Quantified uppercase letters without a type carry the guard $\Ob$. The formula $\exists!$ expresses existence and uniqueness. We also use the following abbreviations.
+\begin{align*}
+ \Ter(S):\ &\forall X\ \exists!f\ (f:X\to S),\\
+ \CM(m_1,m_2;S,X,Y):\ &\forall Z\ \forall h,h'{:}Z\to S\ \bigl([h;m_1=h';m_1]_{Z,X}\land[h;m_2=h';m_2]_{Z,Y}\Rightarrow h=h'\bigr),\\
+ \Mono(m;S,X):\ &\forall Z\ \forall h,h'{:}Z\to S\ \bigl([h;m=h';m]_{Z,X}\Rightarrow h=h'\bigr),\\
+ \Epi(q;A,B):\ &\forall Y\ \forall u,v{:}B\to Y\ \bigl(\exists h{:}A\to Y\,(\Com(q,u,h)\land\Com(q,v,h))\Rightarrow u=v\bigr).
+\end{align*}
+
+\subsection{\texorpdfstring{The ten blocks of $\Sigma_2$}{The ten blocks of Sigma 2}}\label{ap:sigma2}
+\begin{description}[leftmargin=12mm,labelwidth=10mm]
+\item[$A_1$] $\forall f\,\exists!a\,\Dom(f,a)$ and $\forall f\,\exists!b\,\Cod(f,b)$.
+\item[$A_2$] $\forall f,g\,\bigl(\exists a\,(\Cod(f,a)\land\Dom(g,a))\Leftrightarrow\exists h\,\Com(f,g,h)\bigr)$.
+\item[$A_5$] $\forall f,a\,(\Dom(f,a)\Rightarrow\Com(a,f,f))$ and $\forall f,b\,(\Cod(f,b)\Rightarrow\Com(f,b,f))$.
+\item[$\Kb$] $\Com(f,g,p)\land\Com(p,h,w)\Rightarrow\exists q\,\bigl(\Com(g,h,q)\land\Com(f,q,w)\land\forall z\,(\Com(f,q,z)\Rightarrow z=w)\bigr)$.
+\item[$\Uu$] $\exists S\ \Ter(S)$.
+\item[$\Pp$] $\forall X\ \exists P\ \exists E\ \exists e_1{:}E\to X\ \exists e_2{:}E\to P\ \bigl(\CM(e_1,e_2;E,X,P)\land\forall Y\,((a)\land(b))\bigr)$, where
+\begin{itemize}
+\item[(a)] $\forall S\ \forall m_1{:}S\to X\ \forall m_2{:}S\to Y\ \bigl(\CM(m_1,m_2;S,X,Y)\Rightarrow\exists!c{:}Y\to P\ \chi(m_1,m_2,c)\bigr)$,
+\item[(b)] $\forall c{:}Y\to P\ \exists S\ \exists m_1{:}S\to X\ \exists m_2{:}S\to Y\ \bigl(\CM(m_1,m_2;S,X,Y)\land\chi(m_1,m_2,c)\bigr)$,
+\end{itemize}
+and $\chi(m_1,m_2,c)$ is $\forall Z\ \forall u{:}Z\to X\ \forall v{:}Z\to Y$
+\[
+ \begin{gathered}\exists h{:}Z\to S\,(\Com(h,m_1,u)\land\Com(h,m_2,v))\\\Leftrightarrow \exists h{:}Z\to E\,(\Com(h,e_1,u)\land[h;e_2=v;c]_{Z,P}).\end{gathered}
+\]
+\item[$\Dd$] $\forall S\,\bigl(\Ter(S)\Rightarrow\exists X\ \neg\exists x\ (x:S\to X)\bigr)$.
+\item[$\Nn$] $\forall S\,\bigl(\Ter(S)\Rightarrow\exists N\ \exists z{:}S\to N\ \exists s{:}N\to N\ \forall A\ \forall a{:}S\to A\ \forall t{:}A\to A$\\
+ $\exists!u{:}N\to A\ (\Com(z,u,a)\land[s;u=u;t]_{N,A})\bigr)$.
+\item[$\AC$] $\forall A,B\ \forall q{:}A\to B\ \bigl(\Epi(q;A,B)\Rightarrow\exists s{:}B\to A\ \Com(s,q,B)\bigr)$.
+\item[$\SR$] The schema of the next subsection.
+\end{description}
+
+\subsection{The structural replacement schema}\label{ap:sr}
+Typed formulas are those of Definition~\ref{def:tipada}.
+
+A \emph{signature} is a finite list of components of the forms $(X)$, $(X,X)$, $(X,C)$ and $(C,X)$, where $X$ is the structure variable and $C$ is a fixed object, namely the index object $I$, the terminal object $S$ or a parameter. A \emph{structure} $\mathcal X$ on $X$ specifies, for every component $j$, an object $D_j$ and an arrow $r_{j,l}$ from $D_j$ to each target $C_{j,l}$. A target $C_{j,l}$ is \emph{variable} if it is $X$ and \emph{fixed} otherwise. For $u:A\to B$ write $\mathrm{Iso}(u;A,B)$ for $\exists v{:}B\to A\ (\Com(u,v,A)\land\Com(v,u,B))$.
+\begin{description}[leftmargin=6mm,labelwidth=0mm]
+\item[$\mathrm{BF}(\mathcal X)$] For every $j$ the arrows $r_{j,l}$ are jointly monic, meaning $\CM$ if the component has two targets and $\Mono$ if it has one.
+\item[$\mathrm{Compat}(u;\mathcal X,\mathcal X')$] For $u:X\to X'$ we require $\mathrm{Iso}(u;X,X')$ and, for each $j$, an arrow $w:D_j\to D'_j$ with $\mathrm{Iso}(w;D_j,D'_j)$ such that for every $l$ we have $[w;r'_{j,l}=r_{j,l};u]_{D_j,X'}$ if $C_{j,l}$ is variable and $\Com(w,r'_{j,l},r_{j,l})$ if it is fixed. The same arrow $w$ serves for all targets of the component.
+\item[$\mathrm{Fib}(p,i;e)$] Given $p:W\to I$, $i:S\to I$ and $e:X\to W$, there is a $q:X\to S$ with $[e;p=q;i]_{X,I}$ such that for every object $Z$ and all $a:Z\to W$ and $b:Z\to S$ with $[a;p=b;i]_{Z,I}$, there is a unique $h:Z\to X$ with $\Com(h,e,a)$ and $\Com(h,q,b)$. Thus $(e,q)$ is a pullback of $(p,i)$.
+\item[$\mathrm{Res}(e;\mathcal X,\mathcal W)$] Given $\mathcal X$ on $X$, $\mathcal W$ on $W$ and $e:X\to W$, for each $j$, every object $Z$ and all $v_l:Z\to C_{j,l}$, there is an $h:Z\to D_j$ with $\Com(h,r_{j,l},v_l)$ for every $l$ if and only if there is an $h':Z\to D^{\mathcal W}_j$ such that for every $l$ we have $[h';r^{\mathcal W}_{j,l}=v_l;e]_{Z,W}$ if $C_{j,l}$ is variable and $\Com(h',r^{\mathcal W}_{j,l},v_l)$ if it is fixed. Thus the tuple $(v_l)_l$ factors through $(r_{j,l})_l$ if and only if the tuple transported along $e$ factors through $(r^{\mathcal W}_{j,l})_l$.
+\end{description}
+For fixed targets we use the atom $\Com$ in place of an equality of composites involving the identity on $C_{j,l}$. In a category the two forms are equivalent. The composite $w;r'_{j,l}$ exists and is unique, and $r_{j,l};C_{j,l}$ is $r_{j,l}$, so $[w;r'_{j,l}=r_{j,l};C_{j,l}]_{D_j,C_{j,l}}$ is equivalent to $\Com(w,r'_{j,l},r_{j,l})$. The same applies to $\mathrm{Res}$. In a structure that fails to satisfy the category laws they can differ, since the equality of composites holds vacuously when one of the composites does not exist. For example, take the three individuals $d$, $c$ and $r$ with $d$ and $c$ objects, $r:d\to c$, and only the composites $\Com(d,d,d)$ and $\Com(c,c,c)$. Then $[d;r=r;c]_{d,c}$ holds and $\Com(d,r,r)$ fails. The formulation adopted here is that of the Lean generator (Appendix~\ref{ap:lean}) and is a typed formula.
+
+For each signature and each typed formula $\varphi(i,\mathcal X)$ in the context consisting of $I$, $S$, a finite list $\Pi$ of parameters, $i:S\to I$ and $\mathcal X$, the instance is
+\[
+ \forall I\ \forall S\ \forall\Pi\ \bigl(\Ter(S)\Rightarrow(\mathrm H_1\land\mathrm H_2\Rightarrow\mathrm K)\bigr),
+\]
+where $i$ ranges over arrows $S\to I$ and
+\begin{description}[leftmargin=10mm,labelwidth=8mm]
+\item[$\mathrm H_1$] $\forall i\ \exists\mathcal X\ (\mathrm{BF}(\mathcal X)\land\varphi(i,\mathcal X))$;
+\item[$\mathrm H_2$] $\forall i\ \forall\mathcal X,\mathcal X'\ \bigl(\mathrm{BF}(\mathcal X)\land\mathrm{BF}(\mathcal X')\land\varphi(i,\mathcal X)\land\varphi(i,\mathcal X')\Rightarrow\exists!u{:}X\to X'\ \mathrm{Compat}(u;\mathcal X,\mathcal X')\bigr)$;
+\item[$\mathrm K$] $\exists\mathcal W\ \exists p{:}W\to I\ \bigl(\mathrm{BF}(\mathcal W)\land\forall i\ \exists\mathcal X\ \exists e{:}X\to W$\\
+ $(\mathrm{BF}(\mathcal X)\land\mathrm{Fib}(p,i;e)\land\mathrm{Res}(e;\mathcal X,\mathcal W)\land\varphi(i,\mathcal X))\bigr)$.
+\end{description}
+
+\subsection{\texorpdfstring{The thirteen blocks of $\Sigma_3$}{The thirteen blocks of Sigma 3}}\label{ap:sigma3}
+The language $L_3$ is $L_2$ with the constants $\uu,\dd,\tr,0,1,\alpha,\beta,\gamma$. An object $X$ is \emph{discrete} if
+\[
+ \Disc(X):\ \forall h{:}\dd\to X\ \exists u{:}\dd\to\uu\ \exists x{:}\uu\to X\ \Com(u,x,h).
+\]
+For a typed sentence $\sigma$ of $L_2$, the \emph{relativization to discrete objects} $\sigma\de$ is obtained by adding $\Disc(A)$ to the guard of each object quantifier.
+\begin{description}[leftmargin=26mm,labelwidth=24mm]
+\item[$A_1$, $A_2$, $A_5$, $\Kb$] As in $\Sigma_2$.
+\item[$(\mathrm U_1)$] $\Ter(\uu)$.
+\item[$\Pp\de,\Dd\de,\Nn\de,\AC\de$] The relativizations of the blocks in $\Sigma_2$.
+\item[$\SR\de$] The relativizations of all instances of $\SR$.
+\item[$\Ei$] Every object admits a system of data.
+\item[$\Eii$] If $d$ and $d'$ are systems of data for $A$ and $B$, every homomorphism between their sketches is induced by a unique arrow $A\to B$.
+\item[$\Eiii$] Every sketch is isomorphic to that of a system of data for some object.
+\end{description}
+The following formulas specify $\Ei$, $\Eii$ and $\Eiii$. We use $\mathrm{Dades}$ for the representing data, $\mathrm{Lliga}$ for compatibility with the face maps and $\mathrm{Indueix}$ to say that an arrow induces a homomorphism. In these formulas, a clause of the form “for every object $Y$ with $\mathrm{Prd}(Y;i,j;X,J)$” quantifies universally over $Y$, $i$ and $j$.
+
+Here $[\,\cdot\,]_{A,B}$ denotes the equality of composites defined above, and $\exists!$ is expanded in terms of existence and uniqueness. The formula $\mathrm{Prd}(Y;i,j;X,J)$ asserts that $i:Y\to X$ and $j:Y\to J$ and that for every object $Z$ and all $f:Z\to X$, $g:Z\to J$ there is a unique $h:Z\to Y$ with $\Com(h,i,f)$ and $\Com(h,j,g)$. A sketch is $s=(O,R,P,d_0,d_1,e,p_1,p_2,c)$ and a system of data is $d=(s,r,Q,\pi,\varrho,a,Q',\pi',\varrho',t)$. Tuples abbreviate lists of individual variables. The formulas $\Disc$ and $\mathrm{Prd}$ carry only the object guards in their definitions. The remaining guards are those written in $\mathrm{Dades}$, in $\mathrm{Sk}$ and in the quantifiers.
+
+\begin{description}[leftmargin=6mm,labelwidth=0mm]
+\item[$\mathrm{Cat}(s)$] We require $d_0,d_1:R\to O$, $e:O\to R$ and $p_1,p_2,c:P\to R$, together with the following conditions.
+\begin{enumerate}[label=C\arabic*.,leftmargin=9mm]
+\item $\Com(e,d_0,O)$ and $\Com(e,d_1,O)$.
+\item $[p_1;d_1=p_2;d_0]_{P,O}$, and for every object $Z$ and all $x,y:Z\to R$ with $[x;d_1=y;d_0]_{Z,O}$ there is a unique $w:Z\to P$ with $\Com(w,p_1,x)$ and $\Com(w,p_2,y)$.
+\item $[c;d_0=p_1;d_0]_{P,O}$ and $[c;d_1=p_2;d_1]_{P,O}$.
+\item For every $w:R\to P$, if $\Com(w,p_2,R)$ and $[w;p_1=d_0;e]_{R,R}$, then $\Com(w,c,R)$, and if $\Com(w,p_1,R)$ and $[w;p_2=d_1;e]_{R,R}$, then $\Com(w,c,R)$.
+\item For every object $Z$ and all $x,y,z,k,l:Z\to R$ and $a,b,u,v:Z\to P$ with $a=\langle x,y\rangle$, $\Com(a,c,k)$, $b=\langle y,z\rangle$, $\Com(b,c,l)$, $u=\langle k,z\rangle$ and $v=\langle x,l\rangle$, we have $[u;c=v;c]_{Z,R}$. Here $a=\langle x,y\rangle$ abbreviates $\Com(a,p_1,x)\land\Com(a,p_2,y)$.
+\end{enumerate}
+\item[$\mathrm{Sk}(s)$] $O$, $R$ and $P$ are objects, and $\Disc(O)$, $\Disc(R)$ and $\mathrm{Cat}(s)$ hold.
+\item[$\mathrm{Fam}(A;V,Q,\pi,\varrho,a;J)$] We require $\Disc(V)$, $\mathrm{Prd}(Q;\pi,\varrho;V,J)$ and $a:Q\to A$, and for every discrete object $X$, every object $Y$ with $\mathrm{Prd}(Y;i,j;X,J)$ and every $h:Y\to A$ there is a unique $k:X\to V$ for which there exists an $m:Y\to Q$ with $[m;\pi=i;k]_{Y,V}$, $\Com(m,\varrho,j)$ and $\Com(m,a,h)$.
+\item[$\mathrm{Ext}(x,f)$] There exist $u:R\to\uu$, $z:R\to\dd$ and $\sigma:R\to Q$ with $\Com(u,x,z)$, $\Com(\sigma,\pi,R)$, $\Com(\sigma,\varrho,z)$ and $[\sigma;a=f;r]_{R,A}$.
+\item[$\mathrm{Lliga}(x,f)$] For every object $Y$ with $\mathrm{Prd}(Y;i,j;P,\dd)$ there exist $m:Y\to Q'$ and $k:Y\to Q$ satisfying all five conditions below. We have $\Com(m,\pi',i)$. There exists a $q:Y\to\tr$ with $\Com(m,\varrho',q)$ and $\Com(j,x,q)$. We also have $[k;\pi=i;f]_{Y,R}$, $\Com(k,\varrho,j)$ and $[m;t=k;a]_{Y,A}$. The second condition is exactly the existence of the common composite $q$. The equality of composites $[m;\varrho'=j;x]_{Y,\tr}$ is not imposed in addition. Under the category laws and the types of Definition~\ref{def:tipada} the two conditions are equivalent, but in an arbitrary structure they are not.
+\item[$\mathrm{Dades}(A,d)$] The individuals $O$, $R$, $P$, $Q$ and $Q'$ are objects. We have $r:O\to A$ and $\Disc(O)$. For every discrete object $X$ and every $f:X\to A$ there is a unique $k:X\to O$ with $\Com(k,r,f)$. We require $\mathrm{Fam}(A;R,Q,\pi,\varrho,a;\dd)$, $\mathrm{Ext}(0,d_0)$ and $\mathrm{Ext}(1,d_1)$. For every object $Y$ with $\mathrm{Prd}(Y;i,j;O,\dd)$ there exists an $m:Y\to Q$ with $[m;\pi=i;e]_{Y,R}$, $\Com(m,\varrho,j)$ and $[m;a=i;r]_{Y,A}$. Finally we require $\mathrm{Cat}(s)$, $\mathrm{Fam}(A;P,Q',\pi',\varrho',t;\tr)$ and the three conditions $\mathrm{Lliga}(\alpha,p_1)$, $\mathrm{Lliga}(\beta,p_2)$ and $\mathrm{Lliga}(\gamma,c)$.
+\item[$\mathrm{Hom}(s,s';x,y)$] We require $x:O\to O'$, $y:R\to R'$, $[y;d_0'=d_0;x]_{R,O'}$, $[y;d_1'=d_1;x]_{R,O'}$ and $[e;y=x;e']_{O,R'}$, and for every $w:P\to P'$ with $[w;p_1'=p_1;y]_{P,R'}$ and $[w;p_2'=p_2;y]_{P,R'}$ we require $[w;c'=c;y]_{P,R'}$.
+\item[$\mathrm{Indueix}(d,d';x,y,f)$] With $d'$ a system of data for $B$, we require $[r;f=x;r']_{O,B}$, and for every $m:Q\to Q_{d'}$ with $[m;\pi_{d'}=\pi;y]_{Q,R'}$ and $\Com(m,\varrho_{d'},\varrho)$ we require $[a;f=m;a_{d'}]_{Q,B}$.
+\end{description}
+
+\noindent Thus the three blocks are as follows.
+\begin{description}[leftmargin=14mm,labelwidth=12mm]
+\raggedright
+\item[$\Ei$] For every object $A$ there exists a tuple $d$ with $\mathrm{Dades}(A,d)$.
+\item[$\Eii$] For all objects $A$ and $B$ and all $d$, $d'$, $x$, $y$, if $\mathrm{Dades}(A,d)$, $\mathrm{Dades}(B,d')$ and $\mathrm{Hom}(s_d,s_{d'};x,y)$, there is a unique $f:A\to B$ with $\mathrm{Indueix}(d,d';x,y,f)$.
+\item[$\Eiii$] For every $s$, if $\mathrm{Sk}(s)$, there exist an object $A$, $d$, $x$, $y$, $x'$ and $y'$ with $\mathrm{Dades}(A,d)$, $\mathrm{Hom}(s,s_d;x,y)$, $x':O_d\to O$, $y':R_d\to R$, $\Com(x,x',O)$, $\Com(x',x,O_d)$, $\Com(y,y',R)$ and $\Com(y',y,R_d)$.
+\end{description}
+
+
+\section{Concordance with Lean}\label{ap:lean}
+
+The table lists the statements with certificates, the corresponding declarations and the scope of each certificate. Section~\ref{sec:certificacio} explains what certification means. We omit the prefix \Lean{Fonaments} from names except for names beginning with \Lean{Isbell} or \Lean{Gran}, which are given in full. The package contains 203 Lean source files. The build compiles 202 modules and runs \Lean{CatSdeps.lean} separately to report which fields of \Lean{CatS.Extensiva} occur, directly or indirectly, in 34 selected declarations. We used Lean 4.37.1 without external libraries. The supplementary file \Lean{RevisioEtapa4.lean}, distributed separately without modifying the package, adds eight declarations. The file \Lean{FinSub.lean} and the archive \Lean{Exemples-FIII.zip} contain the certificates for the two examples of Proposition~\ref{pr:e3fiii}. In the archive, \Lean{Concordanca-exemples.lean} queries the statements and axioms of fourteen declarations for the examples, including auxiliary results. These are distinct from the 69 declarations in the joint query and depend at most on the same three axioms. The joint query is in \Lean{Concordanca-final.lean}. For each of the 69 declarations listed in \Lean{Concordanca-final.lean}, both \Lean{\#check} and \Lean{\#print axioms} were run. The resulting axiom dependencies are confined to \Lean{propext}, \Lean{Classical.choice} and \Lean{Quot.sound}. The generator definitions mentioned below were checked against the text by reading the code. The declaration \Lean{CatS.Complet.tancatA1} cited in Remark~\ref{ob:certificats3} is outside the list of 69. Its axioms, the same three, appear on line 459 of \Lean{verificacio-cats.txt}. For $\mathrm{Dades}$, $\mathrm{Lliga}$ and $\mathrm{Indueix}$ we follow the notation of Appendix~\ref{ap:sigma3}.
+
+We distinguish three kinds of correspondence between a declaration and a statement.
+\begin{itemize}
+\item \emph{Full} means that the declaration or list of declarations gives the same statement, a more general form of it or a version with fewer assumptions.
+\item \emph{Partial} means that only the indicated part is covered.
+\item \emph{Auxiliary} marks a step in the formal proof that does not certify the written proof.
+\end{itemize}
+The certified independence results are semantic. They assert the existence of models. By “without consistency assumptions” we mean that there are no such assumptions in the statement. The models are constructed in Lean's type theory, a strong metatheory. This gives no proof of the consistency of $\ZFC$ within $\ZFC$.
+
+The instances of $\SR$ are those of \Lean{SR.directa}, defined using \Lean{SR.variant false}. The abbreviations $\mathrm{BF}$, $\mathrm{Fib}$ and $\mathrm{Res}$ of Appendix~\ref{ap:sr} correspond to \Lean{SR.bf}, \Lean{SR.fibra} and \Lean{SR.res}. The formula $\mathrm{Compat}$ corresponds to the conjunction of \Lean{SR.iso} applied to $u$ and \Lean{SR.tr} applied to the signature and to $u$. The conjunction is defined locally as \Lean{transport} in \Lean{SR.variant}. Fixed targets in $\mathrm{Compat}$ and on the right-hand side of $\mathrm{Res}$ use the atom $\Com$. The correspondence between the text and the generator has been checked by inspection and has no formal certificate. In the table, “full” describes coverage of the semantic statement as encoded. Transcription of the text and identity of the witnesses are separate questions.
+
+\begingroup\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{15mm}>{\raggedright\arraybackslash}p{60mm}>{\raggedright\arraybackslash}p{75mm}@{}}
+\toprule
+Result & Declaration & Scope\\
+\midrule
+\endhead
+\multicolumn{3}{@{}l}{\emph{Common framework}}\\
+\ref{pr:categoria} & \Lean{Kleene.unicaSentenciaLiteral} & Partial. Given $A_1$, $A_2$ and $A_5$, the block $\Kb$ is equivalent to the usual axioms for the endpoints of a composite and associativity\\
+\ref{th:inviso}, \ref{th:inveq} & \Lean{invariancia}, \Lean{invarianciaEquivalencia} & Full for $L_2$. For $L_3$ the constants are read as context variables, a manual step\\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Foundations in terms of maps}}\\
+\S\ref{sec:estructural} & \Lean{SR.directaTipada} & Full. Every instance of $\SR$ is a typed sentence\\
+\ref{pr:topos} & \Lean{Topos.toposLiteral} & Full for a structure already known to be a category\\
+\ref{le:visibles} & \Lean{sentenciaVisible}, \Lean{Modificacio.sentenciaConservada} & Full\\
+\ref{th:setm} & \Lean{Revisio4.consistencia\_no\_buida}, from \Lean{Deu.base} & Partial. $\Sigma_2$ has a nonempty model. Construction from each model of $\ZFC$ is not covered\\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Foundations in terms of categories and functors}}\\
+\ref{le:tipus} & \Lean{Revisio4.tipus\_blocs}, from \Lean{CAF.tipatgeE3} & Full\\
+\ref{th:separacio3} & \Lean{Tretze.separacio} & Full\\
+\ref{th:cat} & \Lean{CatS.Model.terceraCat} & The eight blocks other than the five relativized ones, namely the category laws, $(\mathrm U_1)$, $\Ei$, $\Eii$ and $\Eiii$\\
+& \Lean{CatS.Model.blocs} & The five block equivalences. They are instances of \Lean{CatS.Model.bloc}, which covers every typed sentence, and are collected in \Lean{CatS.Model.sigmaCat\_iff}\\
+ & \Lean{CatS.equivalenciaDisc} & Under (S1)--(S3), $\disc$ is an equivalence. Given \Lean{CatS.Extensiva}, \Lean{CatS.Retorn.exacta} proves that $\disc$ is an equivalence if and only if \Lean{CatS.SeparaCat} holds\\
+& \Lean{Revisio4.teorema59}, \Lean{Revisio4.extensiva\_de}, \Lean{Revisio4.copot\_suc} & Together, full. In \Lean{CatS.Extensiva} the coproducts $n\cdot T$ are already chosen. The bridging lemmas obtain them inductively from (S1)--(S2), using choice in the metatheory and the form of disjointness explained in Section~\ref{sec:internes}, namely that the vertex of every cone over the two coproduct injections is initial. The derivation of that form from (S2), using the pullbacks in (S1), is manual. Condition (S3) gives \Lean{CatS.SeparaCat} via \Lean{CatS.separaCat}\\
+\ref{th:catm} & \Lean{Tretze.consistencia} & Partial. $\Sigma_3$ has a model\\
+\ref{th:indep3} & \Lean{Tretze.independencia} & Full, without consistency assumptions\\
+& \Lean{Tretze.sepA1}, \Lean{.sepA2}, \Lean{.sepA5}, \Lean{.sepK}, \Lean{.sepF3}, \Lean{.sepP}, \Lean{.sepD0}, \Lean{.sepN}, \Lean{.sepAC}, \Lean{.sepSR}, \Lean{.sepE1}, \Lean{.sepE2}, \Lean{.sepE3Prim} & One countermodel per block, the last using preorders\\
+\ref{pr:clausules} & \Lean{Tretze.clausules} & Full, without consistency assumptions\\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Interpretations, round trips and presentations}}\\
+\ref{th:cats} & \Lean{CatS.Retorn.exacta}, \Lean{CatS.Retorn.transfereix} & Partial. The round trip for $\cS$ and transfer of typed sentences under (S1)--(S3). Verification of these assumptions for models of $\Sigma_2$ is manual\\
+\ref{pr:s3fiii} & \Lean{CAF.Suficient.redundanciaFons}, \Lean{CAF.Suficient.zeroNoU} & Partial. F2, F4, F5 and F6 follow from $\Gamma$, and (O) with $\Dd\de$. The auxiliary result \Lean{Tretze.nouDe} derives the hypothesis of these declarations from the blocks of $\Gamma$\\
+\ref{pr:e3fiii}(a) & \Lean{CatS.FinSub.finSubB}, \Lean{.finSub}, \Lean{.expFinSub}, \Lean{.cfFinSub}, \Lean{.coigExtremsF} & Full for the existence of the model. In $\mathrm{FinSub}$, $\mathcal B$ holds, including (X) and (CF), while $\Eiii$ and $\Nn\de$ fail. The coequalizer of the endpoints of $\dd$ is $\uu$. Nonderivability follows by soundness\\
+\ref{pr:e3fiii}(b) & \Lean{Isbell.isbell}, \Lean{Isbell.Revisio.coigIsbell}, \Lean{Isbell.Revisio.isbellSenseE3} & Full for the existence of the second witness, with no consistency assumption in the Lean statement. After descent, $\mathcal B$, $\Pp\de$, $\Dd\de$ and $\Nn\de$ hold. The coequalizer of the endpoints is $\uu$. Of the blocks of $\Sigma_3$, only $\Eiii$ fails. The construction inside $\Cat(M)$ for every $M\models\ZFC$ is manual\\
+Both cases & \Lean{Isbell.noDecideixN}, \Lean{Isbell.Revisio.separacio} & Full as a semantic statement, without consistency assumptions. The theory $\mathcal B\cup\{\neg\Eiii\}$ has a model in which relativized N fails and another in which it holds\\
+& \Lean{Gran.CatS.FinSub.isbellGran}, \Lean{Isbell.elemental} & Auxiliary results for the model before descent and elementary descent with the eight constants\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+For the $\Eiii$ row, \Lean{Isbell.Revisio.isbellSenseE3} uses \Lean{ControlIsbell.Sense} (full name). The file \Lean{PontTretze.lean} separately proves its equivalence with \Lean{Tretze.Sense} for each block.
+
+The main results without certificates include Corollary~\ref{co:etcs} and separation by points in $\Sigma_2$, the round trip in Theorem~\ref{th:retornC}, the equivalence in Theorem~\ref{th:fiii} and, in Proposition~\ref{pr:e3fiii}(b), the construction inside $\Cat(M)$ for every model $M$ of $\ZFC$.
+
+\emph{Materials and reproducibility.} The supplement contains the original package with 203 source files and the build scripts, three supplementary files, the control file \Lean{Tots.lean} and the archive \Lean{Exemples-FIII.zip}. The six distributed files have the following SHA-256 digests.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\Lean{CatS-etapes.zip} & {\footnotesize\ttfamily 0a1dcf6bf8c9d8da509bcf54f914879184ab8345bd85d9e1c9ae44388af3da62}\\
+\Lean{RevisioEtapa4.lean} & {\footnotesize\ttfamily ef18a6379b34ae78f951cfb5e59cda2029f8f8d2e229f5839a6542ce53ed44dd}\\
+\Lean{Concordanca-final.lean} & {\footnotesize\ttfamily f2e80c652a6a71744779f7871867a8a155e8d9b784b3444a2a77ede28165c724}\\
+\Lean{FinSub.lean} & {\footnotesize\ttfamily 569f9e4b392ee781ac21a317a1346fa5becf0d2ee36c7c6f0b64eb968e56804b}\\
+\Lean{Tots.lean} & {\footnotesize\ttfamily 16917f8837810d485c42fb967c78c17feb7a25e6665b8fcfc31966eecd06dcc6}\\
+\Lean{Exemples-FIII.zip} & {\footnotesize\ttfamily 82ad81e5b81876d2773400a5fcef6fbd781b1e93605df29fa64167770b22cb6b}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The requirements are Lean 4.37.1 with \Lean{leanchecker}, Python~3 and Linux tools including \Lean{sha256sum}. Save the first five files in one directory. Extract \Lean{Exemples-FIII.zip} into the working directory. From that directory run the following command, replacing \Lean{DIRECTORI} with the path to the five files.
+\begin{center}
+\Lean{sh Exemples-FIII/verifica-tot.sh DIRECTORI}
+\end{center}
+The script starts in a fresh directory with no compiled modules. It compiles the 202 modules of the package, \Lean{RevisioEtapa4.lean} and \Lean{Tots.lean}, which imports them all, and queries the 69 declarations. It then compiles the modules of the two examples and queries their declarations. The script regenerates 64 modules and compares them with the distributed versions. It adapts declarations from 54 modules of the package and 10 modules of \Lean{FinSub} to work in a higher universe. The command \Lean{leanchecker -{}-fresh} rechecks \Lean{Tots} and \Lean{Isbell} and all their imports with the kernel. These are separate processes because a module of the package and a generated module declare the same name, \Lean{Gran.posa}. The full script was run with Lean 4.37.1 on Linux x86\_64 and exited with code 0. One must also check that the twelve logs agree. If any differ, the script prints \Lean{Reviseu} (“please check”) without interrupting execution. The outputs of the package build, the supplementary file and the joint query agree byte for byte with the reference logs in the supplement. The original package is unchanged. The six files are in the \Lean{Lean} directory of the supplement to this edition.
+
+\emph{Use of artificial intelligence tools.} The author directed the preparation of this article. ChatGPT (OpenAI) and Claude (Anthropic) assisted with drafting, searching for and checking prior work, writing the Lean code, reviewing the proofs and translating the article into English. The author takes responsibility for the text, proofs, citations and correspondence between statements and certificates. The scope of formal verification is specified in the table in this appendix.
+
+\small\begin{thebibliography}{99}\small\setlength{\itemsep}{3.4pt}\setlength{\parsep}{0pt}
+\bibitem{blanc} G.~Blanc, “Équivalence naturelle et formules logiques en théorie des catégories,” \emph{Archiv für mathematische Logik und Grundlagenforschung} 19 (1978), 131--137.
+\bibitem{blancdonnadieu} G.~Blanc and M.-R.~Donnadieu, “Axiomatisation de la catégorie des catégories,” \emph{Cahiers de topologie et géométrie différentielle} 17 (1976), 135--170.
+\bibitem{blancpreller} G.~Blanc and A.~Preller, “Lawvere's basic theory of the category of categories,” \emph{The Journal of Symbolic Logic} 40 (1975), 14--18.
+\bibitem{diaconescu} R.~Diaconescu, “Axiom of choice and complementation,” \emph{Proceedings of the American Mathematical Society} 51 (1975), 176--178.
+\bibitem{freyd} P.~Freyd, “Properties invariant within equivalence types of categories,” in \emph{Algebra, Topology, and Category Theory}, ed. A.~Heller and M.~Tierney, Academic Press, New York, 1976, 55--61.
+\bibitem{hughesmiranda} C.~Hughes and A.~Miranda, “The elementary theory of the 2-category of small categories,” \emph{Theory and Applications of Categories} 43, no.~8 (2025), 196--242.
+\bibitem{hmcolimits} C.~Hughes and A.~Miranda, “Colimits of internal categories,” \emph{Bulletin of the Belgian Mathematical Society -- Simon Stevin} 33, no.~3 (2026), 351--385. \href{https://doi.org/10.36045/j.bbms.251105}{doi:10.36045/j.bbms.251105}. We follow the numbering in \href{https://arxiv.org/abs/2501.17769v5}{arXiv:2501.17769v5}.
+\bibitem{isbell} J.~R.~Isbell, review of \cite{lawvere66}, \emph{Mathematical Reviews} 34 (1967), no.~7332.
+\bibitem{lawvere66} F.~W.~Lawvere, “The category of categories as a foundation for mathematics,” in \emph{Proceedings of the Conference on Categorical Algebra (La Jolla, 1965)}, Springer, New York, 1966, 1--20.
+\bibitem{lawvere} F.~W.~Lawvere, “An elementary theory of the category of sets (long version) with commentary,” \emph{Reprints in Theory and Applications of Categories} 11 (2005), 1--35.
+\bibitem{mm} S.~Mac~Lane and I.~Moerdijk, \emph{Sheaves in Geometry and Logic. A First Introduction to Topos Theory}, Springer, New York, 1992.
+\bibitem{mclartycat} C.~McLarty, “Axiomatizing a category of categories,” \emph{The Journal of Symbolic Logic} 56 (1991), 1243--1260.
+\bibitem{perello} M.~A.~Perelló, \emph{Tres fonamentacions: Conjunts, aplicacions i functors}, version 0.1, working draft, December 2026. Revision consulted dated 27 December 2026.
+\bibitem{shulman} M.~Shulman, “Comparing material and structural set theories,” \emph{Annals of Pure and Applied Logic} 170 (2019), 465--504.
+\end{thebibliography}
+\end{document}

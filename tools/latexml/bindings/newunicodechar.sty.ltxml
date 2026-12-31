@@ -1,0 +1,7 @@
+# LaTeXML binding: leave Unicode characters (such as the Catalan middle dot) as they are.
+package LaTeXML::Package::Pool;
+use strict;
+use warnings;
+use LaTeXML::Package;
+DefMacro('\newunicodechar{}{}', '');
+1;
