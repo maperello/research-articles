@@ -46,3 +46,10 @@ The six original Lean files are distributed unchanged. Some comments still use t
 | Concordanca-final.lean, Appendix C | Appendix B |
 
 The joint query also includes declarations not used in Article I. `Exemples-FIII.zip` completes the certificates of (X) and (CF) for the first example.
+
+## License
+
+Copyright 2026 Miquel A. Perelló.
+
+- **Text.** The article, in all formats and languages, and the cross-reference guide are licensed under [Creative Commons Attribution 4.0 International](https://github.com/maperello/research-articles/blob/main/LICENSE) (CC BY 4.0). You may share and adapt it, provided that you give credit, link to the license and indicate any changes.
+- **Code.** The files in the `Lean` folder, including the contents of the archives, are licensed under the [Apache License 2.0](https://github.com/maperello/research-articles/blob/main/article-I/Lean/LICENSE).
