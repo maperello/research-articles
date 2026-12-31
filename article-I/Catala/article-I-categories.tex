@@ -1,0 +1,1422 @@
+% !TeX program = xelatex
+% UTF-8
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,enumitem,booktabs,longtable,array,microtype}
+\IfFileExists{catalan.ldf}{\usepackage[catalan]{babel}}{\usepackage[provide=*,catalan]{babel}}
+\usepackage[hidelinks]{hyperref}
+\LoadMicrotypeFile{LatinModernRoman}
+\usepackage{newunicodechar}
+\newunicodechar{·}{\texorpdfstring{\kern-.13em\textperiodcentered\kern-.13em}{·}}
+\setlist{itemsep=2pt,topsep=3pt}
+\emergencystretch=2em
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{lema}[teorema]{Lema}
+\newtheorem{proposicio}[teorema]{Proposició}
+\newtheorem{corollari}[teorema]{Corol·lari}
+\newtheorem{principal}{Teorema}
+\renewcommand{\theprincipal}{\Alph{principal}}
+\theoremstyle{definition}
+\newtheorem{definicio}[teorema]{Definició}
+\newtheorem{observacio}[teorema]{Observació}
+\newcommand{\ZFC}{\mathrm{ZFC}}\newcommand{\ZF}{\mathrm{ZF}}
+\newcommand{\Dom}{\mathrm{Dom}}\newcommand{\Cod}{\mathrm{Cod}}\newcommand{\Com}{\mathrm{Com}}
+\newcommand{\Ob}{\mathrm{Ob}}\newcommand{\Disc}{\mathrm{Disc}}\newcommand{\Ter}{\mathrm{Term}}
+\newcommand{\CM}{\mathrm{CM}}\newcommand{\Epi}{\mathrm{Epi}}\newcommand{\Mono}{\mathrm{Mono}}
+\newcommand{\Set}{\mathrm{Set}}\newcommand{\Cat}{\mathrm{Cat}}\newcommand{\Vm}{\mathrm V}
+\newcommand{\cS}{\mathcal S}\newcommand{\cC}{\mathcal C}\newcommand{\cD}{\mathcal D}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\uu}{\mathbf 1}\newcommand{\dd}{\mathbf 2}\newcommand{\tr}{\mathbf 3}
+\newcommand{\Kb}{\mathrm K_!}
+\newcommand{\Uu}{(\mathrm U)}\newcommand{\Pp}{(\mathrm P)}\newcommand{\Dd}{(\mathrm D)}
+\newcommand{\Nn}{(\mathrm N)}\newcommand{\AC}{(\mathrm{AC})}\newcommand{\SR}{(\mathrm{SR})}
+\newcommand{\Ei}{(\mathrm{E1})}\newcommand{\Eii}{(\mathrm{E2})}\newcommand{\Eiii}{(\mathrm{E3})}
+\newcommand{\de}{^{\delta}}\newcommand{\sk}{\mathrm{sk}}\newcommand{\disc}{\mathrm{disc}}\newcommand{\Mar}{\mathrm{Mar}}\newcommand{\SRm}{(\mathrm{SR}^{-})\de}\newcommand{\eqc}{\approx}\newcommand{\pc}{\mathrel{\hat\in}}\newcommand{\rin}{\mathrel{\dot\in}}\newcommand{\ETCS}{\mathrm{ETCS}}
+\newcommand{\Fiii}{\mathcal F_{\mathrm{III}}}
+\newcommand{\buit}{\mathrm{Buit}}\newcommand{\disj}{\mathrm{Disj}}
+\newcommand{\eps}{\mathrel{\varepsilon}}
+\newcommand{\Lean}[1]{\texttt{\small #1}}
+\title{La categoria de les categories en primer ordre\\[.32em]\large Independència de tretze blocs i reconstrucció amb vuit constants}
+\author{Miquel A. Perelló}
+\date{\normalsize Data de publicació\enspace$\cdot$\enspace 31 de desembre de 2026}
+\hypersetup{pdftitle={La categoria de les categories en primer ordre},pdfauthor={Miquel A. Perelló},pdfsubject={Independència de tretze blocs i reconstrucció amb vuit constants},pdflang={ca}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Estudiem una teoria de primer ordre dels functors amb la composició com a relació primitiva i vuit constants que designen les categories $\mathbf 1$, $\mathbf 2$ i $\mathbf 3$ i cinc cares. Els tretze blocs d'axiomes comprenen les lleis de categoria, l'axioma del terminal, tres blocs de reconstrucció i cinc blocs de la teoria elemental de la categoria dels conjunts amb substitució estructural, relativitzats a les discretes. Si $\mathrm{ZFC}$ és consistent, cap bloc no es dedueix dels altres dotze. Reconstruïm cada model com la categoria de les categories internes de les seves discretes, llevat d'una equivalència que respecta les tres categories designades i les cinc cares mitjançant una mateixa família compatible d'isomorfismes. Provem que una segona presentació, que demana límits finits, exponencials i colímits finits a la categoria ambient, té els mateixos models. En el sentit recíproc, deduïm la separació per punts amb una operació de majoria i construïm un objecte de nombres naturals a partir d'una part mínima de llaços. En aquesta segona presentació, l'axioma de realització dels esbossos és independent dels altres. Sense aquest axioma, els altres no impliquen que les discretes tinguin un objecte de nombres naturals. Lean certifica l'existència dels contramodels dels tretze blocs, sense hipòtesis de consistència als enunciats, i una part dels altres resultats.
+\end{abstract}
+\tableofcontents
+\section{Introducció}
+
+\subsection{El problema}
+
+Lawvere va proposar de fonamentar la matemàtica en la noció de functor entre categories \cite{lawvere66}. Isbell \cite{isbell} va assenyalar una dificultat de la seva axiomatització, que Blanc i Preller \cite{blancpreller} van analitzar: els axiomes no garantien que tota descripció d'una categoria pels objectes, les fletxes i la composició es realitzés en una categoria de la teoria. Aquest article estudia una teoria de primer ordre dels functors, $T_3$, que tracta aquesta qüestió amb tres blocs d'axiomes. En prova tres coses: que, si $\ZFC$ és consistent, els seus tretze blocs són independents, que tot model es reconstrueix a partir de les seves categories discretes sense perdre les constants, i que té els mateixos teoremes que una presentació que demana construccions a tota la categoria ambient.
+
+\subsection{La teoria}
+
+El llenguatge $L_3$ té les relacions de domini, codomini i composició, i vuit constants: les categories $\uu$, $\dd$ i $\tr$ i les cinc cares $0,1:\uu\to\dd$ i $\alpha,\beta,\gamma:\dd\to\tr$. Els individus es llegeixen com a functors, i els objectes, com a categories. La teoria $T_3$ té per axiomes la llista $\Sigma_3$, de tretze blocs (definició~\ref{def:sigma3}):
+\begin{itemize}
+\item les lleis de categoria, en quatre blocs, i el terminal $(\mathrm U_1)$;
+\item $\Ei$, $\Eii$ i $\Eiii$, que diuen com es reconstrueix una categoria a partir de les discretes. Tota categoria té dades d'objectes, de fletxes i de parelles componibles; cada homomorfisme entre els esbossos d'aquestes dades prové d'un únic functor, i tot esbós de discretes és isomorf al d'alguna categoria. Aquí un \emph{esbós} és una tupla formada per un objecte d'objectes, un de fletxes i un de parelles componibles, amb les aplicacions d'estructura d'una categoria interna (definició~\ref{def:dades});
+\item $\Pp\de$, $\Dd\de$, $\Nn\de$, $\AC\de$ i $\SR\de$, que són cinc blocs de la llista $\Sigma_2$ de les aplicacions, llegits en les discretes.
+\end{itemize}
+Un \emph{bloc} és un axioma, una conjunció de clàusules o un esquema, tractat com una unitat. La llista $\Sigma_2$ té deu blocs en el llenguatge de les aplicacions i equival a la teoria elemental de la categoria dels conjunts, $\ETCS$, amb un esquema de substitució (corol·lari~\ref{co:etcs}). L'apartat~\ref{sec:estructural} en recull el que fa falta.
+
+\subsection{Els resultats}
+
+\begin{principal}\label{pa:indep3}
+Suposem que $\ZFC$ és consistent. A la llista $\Sigma_3$, cap bloc no es dedueix dels altres dotze.
+\end{principal}
+
+És el teorema~\ref{th:indep3}, que diu quina hipòtesi és suficient en cada cas. Els contramodels d'$\Ei$ i d'$\Eii$ són categories amb fletxes marcades, i el d'$\Eiii$, la categoria dels preordres. La proposició~\ref{pr:clausules} separa, a més, les clàusules de dos dels blocs.
+
+\begin{principal}\label{pa:retorn}
+Si $\cS$ és un model de $\Sigma_2$, la categoria $\Cat(\cS)$ de les categories internes de $\cS$ és un model de $\Sigma_3$, i les seves discretes formen una categoria equivalent a $\cS$. Si $\cC$ és un model de $\Sigma_3$, les seves discretes formen un model $\cD(\cC)$ de $\Sigma_2$, i hi ha una equivalència de $\cC$ en $\Cat(\cD(\cC))$ que respecta les vuit constants llevat d'isomorfisme.
+\end{principal}
+
+Són els teoremes~\ref{th:cats} i~\ref{th:retornC} i la proposició~\ref{pr:discretes}. El segon és el resultat que depèn realment de les vuit constants: demana tres isomorfismes d'objectes compatibles amb les cinc cares. Pel camí provem que els punts separen les fletxes de les discretes a partir d'una part de $\Sigma_3$ que no té ni l'elecció ni la substitució (teorema~\ref{th:separacio3}).
+
+\begin{principal}\label{pa:fiii}
+Sigui $\Fiii$ la presentació de la definició~\ref{def:fiii}, que demana límits finits, exponencials i colímits finits a la categoria ambient. Les teories de $\Sigma_3$ i de $\Fiii$ tenen els mateixos teoremes. A $\Fiii$, l'axioma $\Eiii$ no es dedueix dels altres, i sense ell els altres no demostren $\Nn\de$.
+\end{principal}
+
+La primera afirmació és el teorema~\ref{th:fiii} i la segona és la proposició~\ref{pr:e3fiii}(a). El contramodel té infinits objectes. Són les categories finites codificades a $V_\omega$ en què tot endomorfisme és una identitat. Les fletxes són tots els functors entre aquestes categories. Lean certifica aquest contramodel.
+
+\subsection{Antecedents}
+
+\emph{Les categories i els functors.} Lawvere enuncia que els teoremes de la teoria elemental de la categoria dels conjunts valen relativitzats a les discretes \cite[p.~11]{lawvere66}, i en dona una versió per a models \cite[p.~16]{lawvere66}. Blanc i Preller mostren que cap dels dos enunciats no és un teorema de la teoria bàsica de Lawvere. També assenyalen que hi falla l'afirmació sobre la realització de descripcions \cite[p.~15]{lawvere66}. En descriuen un model on totes les categories són finites i el monoide proposat com a nombres naturals coincideix amb l'objecte terminal \cite[p.~14--16]{blancpreller}. La proposició~\ref{pr:discretes} estableix l'anàleg per a $\Sigma_3$, i és un enunciat diferent de la reconstrucció amb les vuit constants. Blanc i Donnadieu \cite{blancdonnadieu} resolen la dificultat assenyalada per Isbell amb un axioma que construeix les categories i els functors a partir d'esbossos de discretes. Proven que les discretes formen un topos ben apuntat \cite[cap.~IV]{blancdonnadieu} i que tenen un objecte de nombres naturals, que obtenen del coigualador dels dos extrems de $\dd$ \cite[cap.~VI]{blancdonnadieu}. La seva teoria demana límits i colímits finits i exponencials a tota la categoria, i que $\dd$ sigui generador; no té cap esquema de substitució. Els blocs $\Ei$, $\Eii$ i $\Eiii$ venen del seu axioma dels esbossos \cite[axioma~2-9, p.~143--144]{blancdonnadieu}. McLarty \cite{mclartycat} dona una altra axiomatització, amb resultats d'independència per als seus axiomes, que no són els de $\Sigma_3$. Prova que, amb un axioma d'infinit, és equiconsistent amb la teoria dels topos ben apuntats amb naturals i separació \cite[§8, p.~1253]{mclartycat}. Obté la separació per punts de les discretes del fet que $\dd$ és generador. Estudia l'existència dels conjunts d'objectes i de fletxes, fa correspondre els functors amb els functors interns quan hi ha conjunts de fletxes, i mostra que la realització de les categories internes petites pot fallar \cite[§5--6]{mclartycat}. McLarty ja distingeix, doncs, les tres qüestions que corresponen a $\Ei$, $\Eii$ i $\Eiii$. El que aquí hi afegim és la formulació de cadascuna com un bloc d'axiomes, i la independència de cada bloc dins de la llista de tretze. Hughes i Miranda \cite{hughesmiranda} caracteritzen les 2-categories de categories petites d'un model d'$\ETCS$. Proven que una categoria $\mathcal E$ és un model d'$\ETCS$ si i només si la 2-categoria $\Cat(\mathcal E)$ ho és de la seva teoria, i que tot model d'aquesta és 2-equivalent a la de les categories internes de les seves discretes \cite[teorema~9.3, p.~226--227]{hughesmiranda}. La definició de Hughes i Miranda és bidimensional, i no especifica una tupla de vuit constants com la de $L_3$ ni inclou l'esquema de substitució de les discretes. Els autors anuncien una extensió amb un classificador d'opfibracions discretes que satisfà una forma categorificada del reemplaçament \cite[p.~197, 232 i~240, entrada «HM»]{hughesmiranda}. La presentació $\Sigma_3$ incorpora explícitament un esquema de substitució en les discretes.
+
+El quadre següent situa els resultats d'aquest article sobre $\Sigma_3$ respecte d'aquests antecedents. No pressuposa que l'axioma 2-9 equivalgui literalment a $\Ei$, $\Eii$ i $\Eiii$: les teories de base són diferents.
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}p{.37\linewidth}>{\raggedright\arraybackslash}p{.38\linewidth}@{}}
+\toprule
+Punt & Antecedent & Aquest article\\
+\midrule
+Esbossos & \cite[axioma~2-9]{blancdonnadieu}: pas de les categories i els functors als esbossos, i realització dels homomorfismes llevat d'isomorfismes de comparació. \cite[§6]{mclartycat}: conjunts d'objectes, functors interns i límits de la realització. & $\Ei$, $\Eii$ i $\Eiii$ com a tres blocs, amb dades definides per propietats universals; se'n prova la independència a partir d'un model de $\ZFC$ (lemes~\ref{le:e1e2} i~\ref{le:e3}).\\
+\addlinespace
+Discretes & \cite[cap.~IV]{blancdonnadieu}: topos ben apuntat, en una teoria amb elecció on $\dd$ és generador. & Separació per punts sobre $\Gamma$ sense elecció ni substitució (teorema~\ref{th:separacio3}). A $\Fiii$, la prova usa la majoria i $\AC\de$ (proposició~\ref{pr:puntsfiii}).\\
+\addlinespace
+Naturals & Coigualador dels extrems de $\dd$ a \cite[teorema~4]{blancpreller} i \cite[cap.~VI]{blancdonnadieu}. & Part mínima de llaços i monoide d'endomorfismes (proposició~\ref{pr:natsfiii}).\\
+\addlinespace
+De la base a les categories & \cite[teorema~9.3(1)]{hughesmiranda}: d'$\ETCS$ a la 2-categoria de les categories internes. & A partir de (S1)--(S3), amb la transferència dels cinc blocs per separat (teorema~\ref{th:cat}); amb substitució (teorema~\ref{th:cats}).\\
+\addlinespace
+De les categories a la base & \cite[proposició~3.1 i teorema~9.3(2)]{hughesmiranda}: reconstrucció per 2-equivalència, amb la caracterització de Bourke. & Reconstrucció en una teoria de primer ordre dels functors, amb tres isomorfismes compatibles amb les cinc cares designades (teorema~\ref{th:retornC}).\\
+\addlinespace
+Independència & \cite[§9--10]{mclartycat}: preordres, quadrats distingits i models subestàndard, per a una altra axiomàtica. & Independència dels tretze blocs si $\ZFC$ és consistent (teorema~\ref{th:indep3}).\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La comparació se circumscriu a les presentacions esmentades. En un mateix llenguatge de primer ordre separem l'existència de dades, l'aixecament amb dades fixades i la realització, i comprovem la independència de cada bloc dins la llista de tretze. La reconstrucció conserva tot el diagrama de les constants. Pel que fa a $\ZFC$, el teorema~\ref{th:catm} construeix un model de $\Sigma_3$ a partir de cada model de $\ZFC$. La implicació inversa de consistència queda fora d'aquest article.
+
+\subsection{Les proves i els certificats}
+
+La metateoria és $\ZFC$, i les proves són semàntiques: passen per construccions de models i pel teorema de completesa. La matriu que acompanya el teorema~\ref{th:indep3} indica la hipòtesi emprada en cada construcció. Lean certifica l'existència d'un contramodel per a cadascun dels tretze blocs i una part dels altres resultats. En particular, certifica dos models on valen tots els axiomes de $\Fiii$ llevat d'$\Eiii$, que hi falla. En un hi val $\Nn\de$ i en l'altre hi falla. L'apartat~\ref{sec:certificacio} diu què vol dir això, i l'apèndix~\ref{ap:lean} en dona la llista. El retorn amb constants i l'equivalència de les dues presentacions no tenen certificat.
+
+\subsection{L'organització del text}
+
+L'apartat~\ref{sec:marc} fixa el llenguatge, les fórmules tipades, la invariància i la relativització. L'apartat~\ref{sec:estructural} recull la llista $\Sigma_2$, els seus models i les estructures que serveixen de contramodels. L'apartat~\ref{sec:categories} presenta $\Sigma_3$, n'estudia les discretes, construeix models amb categories internes i prova la independència. L'apartat~\ref{sec:retorn} prova el retorn amb constants, i l'apartat~\ref{sec:fiii}, l'equivalència amb la segona presentació. L'apèndix~\ref{ap:literal} dona les fórmules literals, i l'apèndix~\ref{ap:lean}, la concordança amb Lean.
+
+\emph{Dependències.} El retorn amb constants (teorema~\ref{th:retornC}) fa servir $\Ei$, $\Eii$ i $\Eiii$, els lemes~\ref{le:lectura} i~\ref{le:esbint} i la representació~\eqref{eq:rep} del teorema~\ref{th:cat}. L'equivalència amb $\Fiii$ (teorema~\ref{th:fiii}) en depèn per la proposició~\ref{pr:s3fiii}. La independència (teorema~\ref{th:indep3}) no intervé en cap d'aquestes dues proves. Fora d'aquesta introducció, cap prova no remet a un enunciat posterior; les remissions a l'apèndix~\ref{ap:literal} són a les fórmules.
+
+\section{Marc lògic i metateòric}\label{sec:marc}
+
+\subsection{Lògica, teories i models}
+
+Treballem amb lògica clàssica de primer ordre amb igualtat, i els dominis de les estructures són no buits. Els llenguatges són
+\[
+ L_1=\{\in\},\qquad L_2=\{\Dom,\Cod,\Com\},\qquad L_3=L_2\cup\{\uu,\dd,\tr,0,1,\alpha,\beta,\gamma\},
+\]
+amb $\in$, $\Dom$ i $\Cod$ binaris i $\Com$ ternari. Un esquema és el conjunt de les seves instàncies. Quan escrivim un axioma amb variables lliures, també els paràmetres d'un esquema, les entenem quantificades universalment. Per a un conjunt $\Sigma$ de sentències, $\mathrm{Cn}(\Sigma)$ és el conjunt de les que se'n dedueixen.
+
+La metateoria és $\ZFC$. Pel teorema de completesa, $\Sigma\vdash\sigma$ si i només si $\sigma$ val a tots els models de $\Sigma$. Gairebé totes les proves de l'article són semàntiques i fan servir aquesta equivalència. No construïm transformacions de derivacions, ni estudiem quina metateoria mínima caldria.
+
+Un model de $\ZFC$ és un conjunt $M$ de la metateoria amb una relació $\in^M$. No suposem que $\in^M$ sigui la pertinença, ni que $M$ sigui ben fundat vist des de fora, ni que els seus nombres naturals siguin els de la metateoria. Quan diem que raonem \emph{dins de $M$}, els conjunts, les funcions, els rangs, els cardinals i $\omega$ s'entenen en el sentit de $M$.
+
+\subsection{Categories com a estructures de primer ordre}
+
+A $L_2$ hi ha una sola mena d'individus, que pensem com a fletxes. Els objectes són les identitats:
+\[
+ \Ob(a):\ \Dom(a,a)\land\Cod(a,a),\qquad f:a\to b\,:\ \Dom(f,a)\land\Cod(f,b).
+\]
+$\Com(f,g,h)$ es llegeix $h=f;g$, «$f$ seguida de $g$». Considerem quatre axiomes:
+\begin{description}[leftmargin=12mm,labelwidth=10mm]
+\item[$A_1$] $\forall f\,\exists!a\,\Dom(f,a)$ i $\forall f\,\exists!b\,\Cod(f,b)$.
+\item[$A_2$] $\forall f,g\,\bigl(\exists a\,(\Cod(f,a)\land\Dom(g,a))\Leftrightarrow\exists h\,\Com(f,g,h)\bigr)$.
+\item[$A_5$] $\forall f,a\,(\Dom(f,a)\Rightarrow\Com(a,f,f))$ i $\forall f,b\,(\Cod(f,b)\Rightarrow\Com(f,b,f))$.
+\item[$\Kb$] $\Com(f,g,p)\land\Com(p,h,w)\Rightarrow\exists q\,\bigl(\Com(g,h,q)\land\Com(f,q,w)\land\forall z\,(\Com(f,q,z)\Rightarrow z=w)\bigr)$.
+\end{description}
+
+\begin{proposicio}\label{pr:categoria}
+Una estructura per a $L_2$ compleix $A_1$, $A_2$, $A_5$ i $\Kb$ si i només si és una categoria: els dominis i els codominis són objectes; la composta $f;g$ existeix exactament quan $\Cod\,f=\Dom\,g$, i llavors és única i té els extrems que toca; les identitats són neutres; i la composició és associativa.
+\end{proposicio}
+\begin{proof}
+En una categoria els quatre blocs són immediats. Recíprocament, per $A_1$ escrivim $\Dom\,f$ i $\Cod\,f$ com a funcions.
+
+\emph{Els extrems són objectes.} Sigui $a=\Dom\,f$. Per $A_5$, $\Com(a,f,f)$, i per $A_2$, $\Cod\,a=\Dom\,f=a$. Sigui $b=\Cod\,g$. Per $A_5$, $\Com(g,b,g)$, i per $A_2$, $\Dom\,b=\Cod\,g=b$. Així $\Cod(\Dom\,f)=\Dom\,f$ i $\Dom(\Cod\,g)=\Cod\,g$ per a tots $f$ i $g$. Com que $a=\Cod\,a$, també $\Dom\,a=\Dom(\Cod\,a)=\Cod\,a=a$, i $a$ és un objecte. El cas de $b$ és simètric.
+
+\emph{Unitats.} Sigui $a=\Dom\,p$. Apliquem $\Kb$ a $\Com(a,a,a)$ i $\Com(a,p,p)$: hi ha $q$ amb $\Com(a,p,q)$ i $\Com(a,q,p)$, i $p$ és l'únic $z$ amb $\Com(a,q,z)$. Per $A_2$, $\Dom\,q=\Cod\,a=a$, i per $A_5$, $\Com(a,q,q)$. Per tant $q=p$, i $p$ és l'únic $z$ amb $\Com(a,p,z)$. Sigui ara $b=\Cod\,p$, i apliquem $\Kb$ a $\Com(p,b,p)$ i $\Com(p,b,p)$: hi ha $q$ amb $\Com(b,b,q)$, i $p$ és l'únic $z$ amb $\Com(p,q,z)$. Pel cas anterior, $q=b$. Per tant $p$ és l'únic $z$ amb $\Com(p,b,z)$.
+
+\emph{Unicitat i extrems.} Suposem $\Com(f,g,p)$ i sigui $c=\Cod\,p$. Apliquem $\Kb$ a $\Com(f,g,p)$ i $\Com(p,c,p)$: hi ha $q$ amb $\Com(g,c,q)$, i $p$ és l'únic $z$ amb $\Com(f,q,z)$. Per $A_2$, $\Cod\,g=\Dom\,c=c$, i pel pas anterior, $q=g$. Per tant $p$ és l'única composta de $f$ i $g$, i $\Cod\,p=\Cod\,g$. Sigui $a=\Dom\,f$. De $\Com(a,f,f)$ i $\Com(f,g,p)$, $\Kb$ dona $q$ amb $\Com(f,g,q)$ i $\Com(a,q,p)$. Per la unicitat, $q=p$, i per $A_2$, $\Dom\,p=\Cod\,a=a$.
+
+\emph{Associativitat.} Si $(f;g);h$ existeix, $\Kb$ diu que $g;h$ i $f;(g;h)$ existeixen i que $f;(g;h)=(f;g);h$. Si existeix $f;(g;h)$, pels extrems també existeix $(f;g);h$.
+\end{proof}
+
+\subsection{Fórmules tipades}
+
+Un \emph{context} és una llista finita de declaracions: $A:\Ob$, o bé $f:A\to B$ amb $A$ i $B$ variables d'objecte declarades abans. Cada variable hi té una sola declaració. Una variable d'objecte $A$ compta també com a fletxa $A\to A$, la identitat.
+
+\begin{definicio}\label{def:tipada}
+Les fórmules de $L_2$ \emph{tipades} en un context $\Delta$ són les que s'obtenen amb les regles següents.
+\begin{enumerate}[label=(T\arabic*)]
+\item $x=y$, si $x$ i $y$ tenen a $\Delta$ el mateix tipus $A\to B$, amb les mateixes variables $A$ i $B$.
+\item $\Com(x,y,z)$, si a $\Delta$ hi ha $x:A\to B$, $y:B\to C$ i $z:A\to C$.
+\item Les combinacions de fórmules tipades en $\Delta$ amb connectius.
+\item $\exists A\,(\Ob(A)\land\varphi)$ i $\forall A\,(\Ob(A)\Rightarrow\varphi)$, si $\varphi$ és tipada en $\Delta,\ A:\Ob$.
+\item $\exists f\,(f:A\to B\land\varphi)$ i $\forall f\,(f:A\to B\Rightarrow\varphi)$, si $\varphi$ és tipada en $\Delta,\ f:A\to B$.
+\end{enumerate}
+A (T4) i (T5) la variable lligada és nova. Una \emph{sentència tipada} és una fórmula tipada en el context buit. Per a $L_3$, les vuit constants es tracten com a noms distingits. Una fórmula tipada de $L_3$ és una fórmula tipada en un context on aquests noms són declarats amb els tipus
+\[
+ \uu,\dd,\tr:\Ob,\qquad 0,1:\uu\to\dd,\qquad \alpha,\beta,\gamma:\dd\to\tr .
+\]
+\end{definicio}
+
+En una fórmula tipada, $\Dom$ i $\Cod$ només surten a les guardes. L'expressió $A=B$, entre dues variables d'objecte diferents, no és tipada. Prohibir la igualtat d'objectes no seria suficient: $\exists f\,(\Dom(f,A)\land\Dom(f,B))$ no conté cap igualtat i, en una categoria, equival a $A=B$.
+
+Una \emph{assignació} d'un context $\Delta$ a una categoria $\cC$ dona a cada variable un objecte o una fletxa del tipus declarat. Dues assignacions $\rho$ i $\rho'$ són \emph{isomorfes} si hi ha isomorfismes $\iota_A:\rho(A)\to\rho'(A)$, un per a cada variable d'objecte, tals que $\rho(f);\iota_B=\iota_A;\rho'(f)$ per a cada $f:A\to B$ de $\Delta$.
+
+\begin{teorema}[Invariància per isomorfisme]\label{th:inviso}
+Si $\varphi$ és tipada en $\Delta$ i $\rho$ i $\rho'$ són isomorfes, $\cC\models\varphi[\rho]$ si i només si $\cC\models\varphi[\rho']$.
+\end{teorema}
+\begin{proof}
+Per inducció. Conjugar pels isomorfismes, $x\mapsto\iota_A^{-1};x;\iota_B$, és una bijecció entre les fletxes $\rho(A)\to\rho(B)$ i les $\rho'(A)\to\rho'(B)$, conserva la composició i envia $\rho(x)$ a $\rho'(x)$. Això prova (T1) i (T2), i (T3) és immediat. A (T4), un mateix objecte fa de testimoni per a les dues assignacions, amb la identitat com a isomorfisme nou. A (T5), si $x$ és un testimoni per a $\rho$, el conjugat de $x$ ho és per a $\rho'$, i les assignacions ampliades són isomorfes. El sentit contrari és simètric. Els quantificadors universals es redueixen als existencials per negació.
+\end{proof}
+
+Un \emph{functor} és una aplicació entre els individus de dues categories que conserva $\Dom$, $\Cod$ i $\Com$. És una \emph{equivalència} si és bijectiu entre les fletxes $A\to B$ i les $F(A)\to F(B)$, per a tots els objectes $A$ i $B$, i si tot objecte de l'arribada és isomorf a algun $F(A)$. Dues categories són \emph{equivalents} si hi ha una equivalència de l'una en l'altra. Amb l'elecció de la metateoria, la relació és simètrica.
+
+\begin{teorema}[Invariància per equivalència]\label{th:inveq}
+Sigui $F:\cC\to\cD$ una equivalència, $\varphi$ una fórmula tipada en $\Delta$ i $\rho$ una assignació de $\Delta$ a $\cC$. Llavors $\cC\models\varphi[\rho]$ si i només si $\cD\models\varphi[F\rho]$. En particular, dues categories equivalents satisfan les mateixes sentències tipades.
+\end{teorema}
+\begin{proof}
+Per inducció. (T1) i (T2) valen perquè $F$ conserva la composició i és injectiu entre fletxes amb els mateixos extrems. (T5) val perquè és exhaustiu sobre aquestes fletxes. A (T4), si $X$ és un testimoni a $\cC$, $F(X)$ ho és a $\cD$. Recíprocament, sigui $Y$ un testimoni a $\cD$, i $F(X)\cong Y$. La variable quantificada és l'última declarada i cap fletxa del context en depèn. Per tant, l'assignació que hi posa $Y$ és isomorfa a la que hi posa $F(X)$. Pel teorema~\ref{th:inviso}, $F(X)$ també és un testimoni, i per hipòtesi d'inducció ho és $X$.
+\end{proof}
+
+Aquests dos teoremes són coneguts. Shulman els enuncia per al seu llenguatge \cite[lemes 3.4 i 3.5]{shulman}. El recíproc diu que tota fórmula invariant per equivalències equival a una de tipada. L'enuncien Blanc \cite{blanc} i, per a sentències, Freyd \cite{freyd}, tots dos amb un esquema de prova. Aquí no el fem servir.
+
+\begin{observacio}\label{ob:tipus-constants}
+Els teoremes valen per a $L_3$ quan els isomorfismes i els functors respecten les constants. Que les constants tinguin els tipus declarats és una propietat de cada model, i s'ha de comprovar.
+\end{observacio}
+
+\subsection{Relativització}
+
+Sigui $\cC$ una estructura per a $L_3$. Diem que un objecte $X$ és \emph{discret} si
+\[
+ \Disc(X):\ \forall h{:}\dd\to X\ \exists u{:}\dd\to\uu\ \exists x{:}\uu\to X\ \Com(u,x,h).
+\]
+Per a una fórmula tipada $\varphi$ de $L_2$, $\varphi\de$ s'obté afegint $\Disc(A)$ a la guarda de cada quantificador d'objecte. Els quantificadors de dins de $\Disc$ no es tornen a relativitzar. Si $\cC$ és una categoria, $\cD(\cC)$ és la subcategoria plena dels objectes discrets.
+
+\begin{lema}[Relativització]\label{le:relativitzacio}
+Sigui $\cC$ una estructura per a $L_3$ que és una categoria i té algun objecte discret, i sigui $\varphi$ una fórmula de $L_2$ tipada en un context $\Delta$. Per a tota assignació $\rho$ de $\Delta$ que doni objectes discrets a les variables d'objecte,
+\[
+ \cC\models\varphi\de[\rho]\iff\cD(\cC)\models\varphi[\rho].
+\]
+En particular, per a una sentència tipada $\sigma$, $\cC\models\sigma\de$ si i només si $\cD(\cC)\models\sigma$.
+\end{lema}
+\begin{proof}
+Per inducció. A (T1) i (T2), la igualtat i la composició de fletxes de $\cD(\cC)$ són les de $\cC$. (T3) és immediat. A (T4), els objectes de $\cC$ que compleixen la guarda ampliada són exactament els de $\cD(\cC)$, perquè $\Disc$ es llegeix a $\cC$. A (T5), els extrems són discrets, i entre dos objectes discrets hi ha les mateixes fletxes a $\cC$ i a $\cD(\cC)$.
+\end{proof}
+
+La prova no fa servir cap altra propietat de les constants, ni tan sols que tinguin els tipus previstos.
+
+\begin{observacio}\label{ob:dom-restringit}
+En els contramodels, $\cC$ pot no ser una categoria. Per a una sentència tipada $\sigma$ i una estructura $\cC$ qualsevol per a $L_3$, $\cC\models\sigma\de$ si i només si $\sigma$ val a l'estructura $\cC\de$ que té els mateixos individus, les mateixes relacions $\Cod$ i $\Com$, i com a primera relació $\Dom(f,a)\land\Disc(a)$. En efecte, la guarda $\Ob(A)$, llegida a $\cC\de$, és $\Ob(A)\land\Disc(A)$, i la guarda $f:A\to B$ no canvia, perquè $A$ ja és discret quan s'hi arriba. Aquesta és la lectura que fan servir els certificats.
+\end{observacio}
+
+
+\subsection{Independència per blocs}
+
+\begin{definicio}\label{def:independencia}
+Sigui $\Sigma$ una llista finita de \emph{blocs}, cada un dels quals és una sentència, una conjunció de sentències o un esquema. Un bloc $B$ és \emph{independent} a $\Sigma$ si alguna sentència de $B$ no es dedueix de la reunió dels altres blocs. La llista $\Sigma$ és \emph{independent} si ho són tots els seus blocs.
+\end{definicio}
+
+Per correcció i completesa, $B$ és independent si i només si hi ha una estructura on valen tots els altres blocs i falla alguna sentència de $B$. En diem un \emph{contramodel} per a $B$. Tres precisions:
+\begin{itemize}
+\item La independència és d'una \emph{presentació}, i no de la teoria. Depèn de com s'agrupen i es formulen els blocs.
+\item Quan $B$ és una conjunció, la independència de $B$ no diu res de la de cada clàusula. Quan és un esquema, tampoc no diu que calguin totes les instàncies.
+\item En el contramodel han de valer \emph{tots} els altres blocs. No hi ha cap fons exempt. En particular, els contramodels per a $A_1$, $A_2$, $A_5$ i $\Kb$ no són categories, i els altres blocs s'hi llegeixen literalment, amb les seves guardes.
+\end{itemize}
+
+\emph{Hipòtesis de consistència.} Un contramodel es pot construir a la metateoria sense cap més hipòtesi, o a partir d'un model donat d'alguna teoria. En el segon cas, l'existència d'aquest model és una hipòtesi de l'enunciat. És una hipòtesi suficient; només direm que és necessària quan ho demostrem.
+
+\subsection{Què vol dir «certificat»}\label{sec:certificacio}
+
+Una part dels resultats té un certificat a Lean~4, versió 4.37.1. L'apèndix~\ref{ap:lean} diu quins enunciats en tenen, i amb quina declaració es corresponen. Aquest és l'abast de la marca.
+\begin{itemize}
+\item Les fórmules de $L_2$ són un tipus de dades, i la satisfacció en una estructura es defineix per recursió. Una sentència relativitzada es llegeix a l'estructura $\cC\de$ de l'observació~\ref{ob:dom-restringit}.
+\item En Lean els individus d'una estructura formen un tipus de \Lean{Type}, que pot ser buit. Els contramodels de $\Sigma_2$ són no buits perquè en cadascun falla un bloc (\Lean{Revisio4.contra2\_no\_buit}). També és no buit el model certificat de $\Sigma_2$ (\Lean{Revisio4.consistencia\_no\_buida}, a partir de \Lean{Deu.base}). Les estructures de $\Sigma_3$ interpreten les constants i, per tant, tampoc no són buides.
+\item Una independència certificada diu que hi ha una estructura on valen els altres blocs i falla el bloc considerat. És una afirmació semàntica. El pas a la no-deduïbilitat és la correcció del càlcul, que no s'ha formalitzat.
+\item La metateoria d'un certificat no és $\ZFC$, sinó la teoria de tipus de Lean. Els únics axiomes auxiliars que surten a l'ordre \Lean{\#print axioms} dels teoremes certificats són \Lean{propext}, \Lean{Quot.sound} i \Lean{Classical.choice}; no són una llista dels principis de la teoria de tipus. Per això un certificat pot no demanar una hipòtesi que la prova escrita sí que demana.
+\item Un certificat parcial cobreix només la part de l'enunciat que s'indica.
+\end{itemize}
+Les proves escrites dels resultats numerats no es recolzen en els certificats.
+
+
+\section{La fonamentació per les aplicacions}\label{sec:estructural}
+
+Aquest apartat estudia una llista $\Sigma_2$ de deu blocs en el llenguatge $L_2$. En recollim el que fa falta per a la llista $\Sigma_3$, que en llegeix cinc blocs en les categories discretes. Primer en descrivim els models i la comparem amb la teoria elemental de la categoria dels conjunts, $\ETCS$. Després construïm models amb conjunts, i les estructures que serviran de contramodels a l'apartat~\ref{sec:categories}.
+
+\subsection{Els deu blocs}
+
+Les formes literals són a l'apèndix~\ref{ap:sigma2}. Aquesta n'és la lectura en una categoria. Un \emph{punt} d'$X$ és una fletxa $S\to X$, amb $S$ terminal. Escrivim $!_X$ per a l'única fletxa $X\to S$, i $A$ per a la identitat d'$A$.
+
+\begin{definicio}\label{def:sigma2}
+$\Sigma_2$ consta dels blocs següents.
+\begin{description}[leftmargin=3.6em,labelwidth=3em,labelsep=.6em]
+\item[$A_1$] Tota fletxa té un únic domini i un únic codomini.
+\item[$A_2$] $f$ i $g$ tenen alguna composta si i només si $\Cod\,f=\Dom\,g$.
+\item[$A_5$] Les identitats són neutres.
+\item[$\Kb$] Si $p$ és una composta de $f$ i $g$ i $w$ és una composta de $p$ i $h$, aleshores $g$ i $h$ tenen una composta $q$ tal que $w$ és l'única composta de $f$ i $q$.
+\item[$\Uu$] Hi ha un objecte terminal.
+\item[$\Pp$] Tot objecte $X$ té un objecte de parts: un objecte $P$ i una relació $E$ entre $X$ i $P$ tals que tota relació entre $X$ i un objecte $Y$ prové d'una única fletxa $Y\to P$, i tota fletxa $Y\to P$ prové d'una relació.
+\item[$\Dd$] Per a tot terminal $S$ hi ha un objecte $X$ sense cap fletxa $S\to X$.
+\item[$\Nn$] Per a tot terminal $S$ hi ha un objecte de nombres naturals: $z:S\to N$ i $s:N\to N$ universals per a la definició per recursió.
+\item[$\AC$] Tot epimorfisme té secció.
+\item[$\SR$] Substitució estructural: si a cada punt $i$ d'$I$ li correspon una estructura $\mathcal X_i$ amb $\varphi(i,\mathcal X_i)$, determinada llevat d'un únic isomorfisme, hi ha una família $p:W\to I$, amb estructura, que té per fibres estructures amb aquesta propietat. És un esquema, amb una instància per a cada signatura i cada fórmula tipada $\varphi$.
+\end{description}
+\end{definicio}
+
+Escrivim $T_2=\mathrm{Cn}(\Sigma_2)$.
+
+Una \emph{relació} entre $X$ i $Y$ és una parella $m=(m_1,m_2)$ de fletxes $m_1:D\to X$ i $m_2:D\to Y$ conjuntament mònica. Així $\Pp$ no parla de productes. Per a $u:Z\to X$ i $v:Z\to Y$, escrivim $(u,v)\rin m$ si hi ha $h:Z\to D$ amb $h;m_1=u$ i $h;m_2=v$. Aquesta $h$ és única. Amb la notació de l'apèndix, $c:Y\to P$ és el \emph{codi} de $m$ si
+\begin{equation}\label{eq:codi}
+ (u,v)\rin m\iff(u,\,v;c)\rin E\qquad\text{per a tots }Z,\ u:Z\to X,\ v:Z\to Y,
+\end{equation}
+on $E$ vol dir la relació $(e_1,e_2)$. El bloc $\Pp$ diu que tota relació entre $X$ i $Y$ té un únic codi i que tota fletxa $Y\to P$ n'és un.
+
+Els blocs $\Uu$, $\Pp$, $\Dd$, $\Nn$ i $\AC$ són sentències tipades, com es veu a les formes literals. També ho és cada instància de $\SR$: totes les peces de l'apèndix~\ref{ap:sr} porten guardes, i $\varphi$ és tipada. Lean ho certifica. Per la proposició~\ref{pr:categoria} i el teorema~\ref{th:inveq}, tenim la propietat següent.
+
+\begin{corollari}\label{co:sigma2-equiv}
+Si $\cC$ és un model de $\Sigma_2$ i $\cD$ és una categoria equivalent a $\cC$, $\cD$ és un model de $\Sigma_2$.
+\end{corollari}
+
+Els quatre primers blocs no són tipats: parlen de tots els individus, sense guardes.
+
+\subsection{\texorpdfstring{Els models de $\Sigma_2$}{Els models de Sigma 2}}
+
+Un \emph{topos elemental} és una categoria amb límits finits i, per a cada $X$, un objecte $P_X$ amb una bijecció entre les parts de $X\times Y$, llevat d'isomorfisme, i les fletxes $Y\to P_X$, natural en $Y$ \cite[IV.1, (3), p.~162]{mm}.
+
+\begin{proposicio}\label{pr:topos}
+Una categoria satisfà $\Uu$ i $\Pp$ si i només si és un topos elemental.
+\end{proposicio}
+\begin{proof}
+Suposem $\Uu$ i $\Pp$, i sigui $S$ un terminal.
+
+\emph{Productes.} Siguin $X$ i $Y$ objectes, i $P$ i $E$ com a $\Pp$ per a $X$. La parella $(X,!_X)$ és una relació entre $X$ i $S$, i $(u,!_Z)\rin(X,!_X)$ per a tota $u:Z\to X$. Si $c_0:S\to P$ n'és el codi, $(u,\,!_Z;c_0)\rin E$ per a tota $u:Z\to X$. La fletxa $!_Y;c_0:Y\to P$ és el codi d'una relació $m$ entre $X$ i $Y$. Donades $u:Z\to X$ i $v:Z\to Y$, tenim $v;!_Y;c_0=\,!_Z;c_0$, i per~\eqref{eq:codi}, $(u,v)\rin m$. Hi ha, doncs, una única $h$ amb $h;m_1=u$ i $h;m_2=v$, i $m$ és un producte de $X$ i $Y$.
+
+\emph{Classificador.} Apliquem $\Pp$ a $X=S$, i siguin $\Omega$ i $E$ l'objecte i la relació que en resulten. Una relació entre $S$ i $Y$ és el mateix que un mono $n:D\to Y$, i la primera component de les parelles no diu res. Escrivim $v\rin n$ si $v$ es factoritza per $n$. Sigui $t:E\to\Omega$ el mono $e_2$. Cada mono $n$ cap a $Y$ té un únic codi $c:Y\to\Omega$, amb $v\rin n\iff v;c\rin t$, i tota fletxa $Y\to\Omega$ n'és un. L'objecte $E$ és terminal. En efecte, donat $Z$, el codi $c$ del mono $Z$ compleix $c\rin t$, i això dona una fletxa $Z\to E$. Si $k,k':Z\to E$, les fletxes $k;t$ i $k';t$ són totes dues el codi del mono $Z$, perquè $v;k;t\rin t$ i $v;k';t\rin t$ per a tota $v$. Per tant $k;t=k';t$, i $k=k'$. Podem prendre, doncs, $E=S$ i $t:S\to\Omega$, i llavors
+\begin{equation}\label{eq:car}
+ v\rin n\iff v;c=\,!_Z;t .
+\end{equation}
+
+\emph{Equalitzadors.} Siguin $f,g:A\to B$. La diagonal $\Delta:B\to B\times B$ és mònica, i $\langle b,b'\rangle\rin\Delta$ si i només si $b=b'$. Sigui $c$ el seu codi, i sigui $n$ un mono amb codi $\langle f,g\rangle;c:A\to\Omega$. Llavors $v\rin n$ equival a $\langle v;f,v;g\rangle\rin\Delta$, és a dir, a $v;f=v;g$. Així $n$ és un equalitzador. Amb terminal, productes i equalitzadors hi ha tots els límits finits.
+
+\emph{Parts.} Una part de $X\times Y$ és una relació entre $X$ i $Y$, i dues relacions són isomorfes si i només si tenen les mateixes parelles $(u,v)$. Per tant, el codi dona la bijecció. És natural: la imatge inversa de $m$ per $k:Y'\to Y$ té per parelles les $(u,v)$ amb $(u,v;k)\rin m$, i el seu codi és $k;c$.
+
+Recíprocament, un topos té terminal. Donat $X$, sigui $E$ la part de $X\times P_X$ que correspon a la identitat de $P_X$. Per naturalitat, la part que correspon a $c:Y\to P_X$ és la que compleix~\eqref{eq:codi}, i la bijecció és el contingut de $\Pp$.
+\end{proof}
+
+En un topos hi ha un objecte inicial $O$ \cite[IV.5, corol·lari~4, p.~182]{mm}, i és estricte: tota fletxa $A\to O$ és un isomorfisme \cite[IV.7, proposició~4, p.~194]{mm}. Tota fletxa és la composta d'un epi i un mono \cite[IV.6, proposició~1, p.~185]{mm}. Si, a més, tot epi té secció, tota part té complement \cite[p.~178]{diaconescu}.
+
+\begin{lema}\label{le:dzero}
+Un topos satisfà $\Dd$ si i només si no hi ha cap fletxa $S\to O$, amb $S$ terminal.
+\end{lema}
+\begin{proof}
+Si no n'hi ha cap, $O$ no té punts. Si n'hi ha una, composta amb $O\to X$ dona un punt de cada $X$.
+\end{proof}
+
+La sentència següent diu que els punts distingeixen les fletxes:
+\[
+ (\mathrm W):\quad\forall S\ \bigl(\Ter(S)\Rightarrow\forall A,B\ \forall f,g{:}A\to B\ (\forall x{:}S\to A\ [x;f=x;g]_{S,B}\Rightarrow f=g)\bigr).
+\]
+
+\begin{teorema}[Separació per punts]\label{th:punts}
+$\Sigma_2$ demostra $(\mathrm W)$.
+\end{teorema}
+\begin{proof}
+Treballem en un model de $\Sigma_2$, que és un topos per la proposició~\ref{pr:topos}. Fixem un terminal $S$.
+
+\emph{Les parts de $S$.} Sigui $n:U\to S$ mònica. Provem que $U$ és inicial o $n$ és un isomorfisme. Apliquem $\SR$ amb índex $I=\Omega$, el paràmetre $t:S\to\Omega$ de~\eqref{eq:car} i la signatura buida, de manera que una estructura és només un objecte. La fórmula $\varphi(i,X)$ diu que $X$ és inicial si $i=t$, i que és terminal si $i\ne t$. És tipada. Es compleixen $\mathrm H_1$ i $\mathrm H_2$, perquè hi ha objectes inicials i terminals i entre dos inicials, o dos terminals, hi ha un únic isomorfisme. Sigui $p:W\to\Omega$ la família que en resulta. La seva fibra en $t$ és inicial, i en qualsevol altre punt és terminal.
+
+Sigui $c:S\to\Omega$ el codi de $n$. Per~\eqref{eq:car} amb $v=n$, i com que $!_U=n$, tenim $n;c=n;t$. Si $c=t$, $S\rin n$, i $n$ té una inversa per un costat; com que és mònica, és un isomorfisme. Si $c\ne t$, la fibra de $p$ en $c$ és terminal i dona $y:S\to W$ amb $y;p=c$. Llavors $n;y;p=n;c=n;t$, i la parella $(n;y,\,n)$ es factoritza per la fibra de $p$ en $t$. Hi ha, doncs, una fletxa de $U$ en un objecte inicial, i $U$ és inicial.
+
+\emph{Tot objecte no inicial té un punt.} Sigui $X$ no inicial, i factoritzem $!_X$ com un epi $X\to U$ i un mono $U\to S$. Si $U$ fos inicial, $X$ també ho seria. Per tant $U\to S$ és un isomorfisme i $!_X$ és epi. Per $\AC$ té secció, que és un punt d'$X$.
+
+\emph{Conclusió.} Siguin $f,g:A\to B$ diferents, i $D$ un complement del seu equalitzador $D'$, que no és tot $A$. Si $D$ fos inicial, $D'$ seria tot $A$. Per tant $D$ té un punt, que dona un punt $x$ d'$A$. Si fos $x;f=x;g$, $x$ també es factoritzaria per $D'$, i hi hauria un punt de la intersecció de $D$ i $D'$, que és inicial. Això contradiu el lema~\ref{le:dzero}. Per tant $x;f\ne x;g$.
+\end{proof}
+
+Considerem $\ETCS$ formulada a $L_2$ com la teoria dels topos ben apuntats amb objecte de nombres naturals i elecció \cite{lawvere}, \cite[p.~268]{mm}. Per \emph{ben apuntat} entenem que val $(\mathrm W)$ i que $O$ no és terminal \cite[p.~275]{mm}. Mac~Lane i Moerdijk inclouen la booleanitat en la seva presentació. Amb aquesta convenció de no-degeneració, la booleanitat es dedueix del fet que el topos és ben apuntat \cite[VI.1, proposició~7, p.~276]{mm}.
+
+\begin{corollari}\label{co:etcs}
+Els models de $\Sigma_2$ són exactament els models d'$\ETCS$ que satisfan $\SR$.
+\end{corollari}
+\begin{proof}
+Per les proposicions~\ref{pr:categoria} i~\ref{pr:topos}, el lema~\ref{le:dzero} i el teorema~\ref{th:punts}. En un topos, si $O$ no és terminal no hi ha cap fletxa $S\to O$, perquè $O$ és estricte.
+\end{proof}
+
+Per tant, $T_2$ és $\ETCS$ amb $\SR$.
+
+
+\subsection{\texorpdfstring{Raonar amb punts en un model de $\Sigma_2$}{Raonar amb punts en un model de Sigma 2}}
+
+En aquest subapartat, $\cS$ és un model de $\Sigma_2$ i $T$ n'és un terminal fixat. Pel corol·lari~\ref{co:etcs}, és un topos on els punts separen les fletxes. Per a un punt $x:T\to X$ i $f:X\to Y$ escrivim $f(x)$ per al punt $x;f$ de $Y$. Diem que $x$ és d'una part $m:A\to X$ si $x\rin m$.
+
+\begin{lema}\label{le:punts}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Una fletxa és mònica si i només si és injectiva sobre els punts, epi si i només si és exhaustiva sobre els punts, i un isomorfisme si i només si és bijectiva sobre els punts.
+\item Un objecte sense punts és inicial.
+\item Per a cada fórmula tipada $\psi(x)$ amb paràmetres, on $x$ és un punt de $X$, hi ha una part de $X$ que té per punts exactament els que compleixen $\psi$. Dues parts de $X$ amb els mateixos punts són iguals com a subobjectes.
+\item Sigui $\rho(x,y)$ una fórmula tipada amb paràmetres. Si per a cada punt $x$ de $X$ hi ha un únic punt $y$ de $Y$ amb $\rho(x,y)$, hi ha una única $f:X\to Y$ amb $\rho(x,f(x))$ per a tot punt $x$.
+\item Les sumes binàries són disjuntes i estables per canvi de base. Tot punt d'$A+B$ ve d'un punt d'$A$ o d'un de $B$, i no de tots dos.
+\item Si $E$ és una part de $X\times X$ que defineix una relació d'equivalència sobre els punts, hi ha un objecte $Q$ i una fletxa $q:X\to Q$ exhaustiva sobre els punts amb $q(x)=q(y)$ si i només si $(x,y)$ és d'$E$.
+\end{enumerate}
+\end{lema}
+\begin{proof}
+(a) Com que els punts separen les fletxes, si $f$ és injectiva sobre els punts és mònica, i si és exhaustiva és epi. Una fletxa mònica és injectiva sobre els punts. Si $f$ és epi té una secció $s$, per $\AC$, i $y=f(s(y))$ per a tot punt $y$. Si és bijectiva, és epi i mònica; una secció $s$ compleix $f;s;f=f$, i $f;s$ és la identitat.
+
+(b) Sigui $X$ sense punts, i $O$ l'objecte inicial. La fletxa $O\to X$ és mònica, perquè $O$ és estricte. És bijectiva sobre els punts, perquè ni $O$ ni $X$ no en tenen (lema~\ref{le:dzero}).
+
+(c) Apliquem $\SR$ amb índex $X$, la signatura buida i la fórmula que diu, d'un objecte $Y$, que és terminal si $\psi(x)$ i inicial si no. Es compleixen $\mathrm H_1$ i $\mathrm H_2$. La família $W\to X$ que en resulta té com a màxim un punt sobre cada $x$, i en té un exactament quan val $\psi(x)$. Per (a) és mònica, i és la part buscada. Si $m$ i $m'$ tenen els mateixos punts, la imatge inversa de $m'$ per $m$ és bijectiva sobre els punts. Per (a) és un isomorfisme, i $m$ és continguda en $m'$. Simètricament, $m'$ és continguda en $m$.
+
+(d) Per (c) hi ha la part de $X\times Y$ dels parells que compleixen $\rho$. La seva projecció sobre $X$ és bijectiva sobre els punts, i per (a) té inversa. L'altra projecció dona $f$. La unicitat és la separació per punts.
+
+(e) En un topos hi ha colímits finits \cite[IV.5, corol·lari~4, p.~182]{mm}. Les injeccions d'una suma són mòniques, amb intersecció inicial \cite[IV.10, corol·lari~5, p.~212]{mm}, i el canvi de base té adjunt per la dreta \cite[IV.7, teorema~2, p.~193]{mm}, i per tant conserva les sumes. Sigui $x$ un punt d'$A+B$. Per l'estabilitat, $T$ és la suma de les imatges inverses $U$ i $V$ de les dues injeccions. Si cap de les dues no tingués punts, totes dues serien inicials, per (b), i $T$ també, contra el lema~\ref{le:dzero}. Un punt d'$U$ diu que $x$ ve d'$A$, i un de $V$, que ve de $B$. Si vingués de tots dos, la intersecció de les injeccions tindria un punt.
+
+(f) Sigui $c:X\to P_X$ el codi d'$E$ com a relació entre $X$ i $X$. Sobre els punts, $c(x)=c(y)$ si i només si les classes de $x$ i de $y$ són iguals, és a dir, si $(x,y)$ és d'$E$. Factoritzem $c$ com un epi $q$ i un mono, i apliquem (a).
+\end{proof}
+
+A partir d'ara descrivim les parts pels seus punts, amb la notació $\{x:\psi(x)\}$, i en fem unions finites, interseccions finites i complements.
+
+
+\subsection{Models fets de conjunts}\label{sec:models-conjunts}
+
+Sigui $\mathcal U$ un conjunt de conjunts amb aquestes dues propietats: algun element de $\mathcal U$ té almenys dos elements, i tot conjunt que s'injecta en un element de $\mathcal U$ és bijectable amb un element de $\mathcal U$. Sigui $\cC_{\mathcal U}$ la categoria que té per objectes els elements de $\mathcal U$ i per fletxes totes les funcions. Els individus són les ternes $(X,Y,f)$, i un objecte $X$ és la terna de la seva identitat.
+
+\begin{lema}\label{le:diccionari}
+A $\cC_{\mathcal U}$, un objecte és terminal si i només si té un sol element. Els punts d'$X$ corresponen als elements d'$X$, i dues fletxes paral·leles són iguals si ho són sobre els punts. Una parella $(m_1,m_2)$ de domini $D$ és conjuntament mònica si i només si $d\mapsto(m_1(d),m_2(d))$ és injectiva. Una fletxa és epi si i només si és exhaustiva.
+\end{lema}
+\begin{proof}
+Hi ha objectes amb zero, un i dos elements. Si $T$ té un element, és clarament terminal. Si $T$ és terminal i $S$ té un element, hi ha exactament una fletxa $S\to T$, i $T$ té un element. Les dues afirmacions següents són immediates. Si la funció cap a les parelles és injectiva, $(m_1,m_2)$ és conjuntament mònica. El recíproc es veu amb dues fletxes $S\to D$. Una funció exhaustiva és epi. Si $b$ no és a la imatge de $q:A\to B$, dues funcions de $B$ en un objecte de dos elements que només difereixen en $b$ tenen la mateixa composta amb $q$.
+\end{proof}
+
+\begin{lema}\label{le:mides}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A $\cC_{\mathcal U}$ valen $A_1$, $A_2$, $A_5$, $\Kb$, $\Uu$, $\Dd$ i $\AC$.
+\item $\Pp$ hi val si i només si, per a tot $X\in\mathcal U$, $\Pow(X)$ és bijectable amb un element de $\mathcal U$.
+\item $\Nn$ hi val si $\mathcal U$ té algun element infinit, i hi falla si $\mathcal U=\omega$.
+\item $\SR$ hi val si, per a tot $I\in\mathcal U$ i tota família $(X_i)_{i\in I}$ d'elements de $\mathcal U$, la unió disjunta $\bigsqcup_iX_i$ és bijectable amb un element de $\mathcal U$.
+\end{enumerate}
+En conseqüència, a $\cC_\omega$ falla només $\Nn$, a $\cC_{\omega\cup\{\omega\}}$ falla només $\Pp$, i a $\cC_{V_{\omega+\omega}}$ valen tots els blocs llevat, potser, de $\SR$.
+\end{lema}
+\begin{proof}
+(i) És una categoria. Per a $\Dd$ serveix l'objecte buit, i per a $\AC$, l'elecció de la metateoria.
+
+(ii) Suposem que, per a tot $X\in\mathcal U$, $\Pow(X)$ és bijectable amb un element de $\mathcal U$. Si $X,Y\in\mathcal U$, tot $D\subseteq X\times Y$ és bijectable amb un element de $\mathcal U$. En efecte, sigui $Z_0$ el de cardinal més gran dels dos; $X\times Y$ s'injecta en $Z_0\times Z_0$, i aquest en $\Pow(\Pow(Z_0))$, amb els parells de Kuratowski. Per la hipòtesi, aplicada a $Z_0$ i després a un element de $\mathcal U$ bijectable amb $\Pow(Z_0)$, $\Pow(\Pow(Z_0))$ és bijectable amb un element de $\mathcal U$. Fixem ara $X\in\mathcal U$, i sigui $P\in\mathcal U$ bijectable amb $\Pow(X)$; identifiquem-los. Sigui $E=\{(x,U):x\in U\subseteq X\}$, amb les projeccions. Una relació $m$ entre $X$ i $Y$ té una imatge $R\subseteq X\times Y$, i $(u,v)\rin m$ si i només si $(u(z),v(z))\in R$ per a tot $z\in Z$. Per tant $c:Y\to P$ n'és el codi si $c(y)=\{x:(x,y)\in R\}$ per a tot $y$, i només si, com es veu prenent per $Z$ un objecte d'un element. Recíprocament, tota $c$ és el codi de la relació $\{(x,y):x\in c(y)\}$.
+
+Suposem ara que val $\Pp$, i sigui $S$ un terminal. Les relacions entre $X$ i $S$, llevat d'isomorfisme, són les parts d'$X$. El codi hi dona una bijecció amb els punts de $P$. Per tant $P$ és bijectable amb $\Pow(X)$.
+
+(iii) Si hi ha un element infinit, $\omega$ s'hi injecta i és bijectable amb un element $N$ de $\mathcal U$. Hi transportem el zero i el successor, i $\Nn$ és la definició per recursió. Sigui ara $\mathcal U=\omega$, i suposem que $N$ és un objecte de nombres naturals, amb $m$ elements. Siguin $A=m+1$, $t$ una permutació cíclica d'$A$ i $a$ un punt d'$A$. La imatge de la fletxa $u:N\to A$ que dona $\Nn$ conté $a$ i és estable per $t$. És, doncs, tot $A$, que té més elements que $N$.
+
+(iv) Fixem una instància, amb índex $I$, i suposem $\mathrm H_1$. No caldrà $\mathrm H_2$. Per a cada $i\in I$ triem una estructura $\mathcal X_i$ amb $\mathrm{BF}(\mathcal X_i)$ i $\varphi(i,\mathcal X_i)$, sobre un objecte $X_i$ i amb objectes $D_{j,i}$. Siguin $W$ i $D^W_j$ objectes bijectables amb $\bigsqcup_iX_i$ i amb $\bigsqcup_iD_{j,i}$. Hi ha una projecció $p:W\to I$ i fletxes $r^W_{j,l}$ que reuneixen les $r_{j,l}$ de les diferents $\mathcal X_i$, cap a $W$ o cap a l'objecte fix corresponent. Cada component té almenys una coordenada variable, que determina l'índex $i$. Per tant les fletxes de $D^W_j$ són conjuntament mòniques. La inclusió $e_i:X_i\to W$ fa de $X_i$ la fibra de $p$ en $i$. Finalment, una tupla de fletxes $v_l$ de domini $Z$ es factoritza per $D_{j,i}$ si i només si, per a tot $z\in Z$, la tupla $(v_l(z))_l$ és a la imatge de $D_{j,i}$; això val també si $Z$ és buit. Com que la coordenada variable és de $X_i$, això equival a dir que la tupla composta amb $e_i$ es factoritza per $D^W_j$. És la condició $\mathrm{Res}$, i val $\mathrm K$.
+
+\emph{Conseqüència.} Els tres conjunts compleixen les dues propietats inicials. Per a $\mathcal U=\omega$, les parts d'un conjunt finit i les unions finites de conjunts finits són finites. Per a $\mathcal U=\omega\cup\{\omega\}$, les unions numerables de conjunts numerables són numerables, i $\Pow(\omega)$ no ho és. Si $X\in V_{\omega+\omega}$, també $\Pow(X)\in V_{\omega+\omega}$. A més, $\omega\in V_{\omega+\omega}$.
+\end{proof}
+
+Ara construïm un model de $\Sigma_2$. Si $M$ és un model de $\ZFC$, sigui $\Set(M)$ l'estructura que té per individus les ternes $(X,Y,f)$ de $M$ en què $f$ és, a $M$, una funció de $X$ en $Y$, amb $\Dom$, $\Cod$ i $\Com$ com a $\cC_{\mathcal U}$.
+
+\begin{teorema}\label{th:setm}
+Si $M$ és un model de $\ZFC$, $\Set(M)$ és un model de $\Sigma_2$. En particular, si $\ZFC$ és consistent, $\Sigma_2$ també ho és.
+\end{teorema}
+\begin{proof}
+Raonem dins de $M$, amb la classe de tots els conjunts en el paper de $\mathcal U$. Les proves del lema~\ref{le:diccionari} i de les parts (i), (ii) i (iii) del lema~\ref{le:mides} només parlen d'uns quants conjunts alhora i fan servir axiomes de $\ZFC$. Per tant valen a $M$, i donen tots els blocs llevat de $\SR$: les parts d'un conjunt són un conjunt, $\omega$ és infinit i val l'elecció.
+
+Fixem una instància de $\SR$, amb els seus paràmetres i un índex $I$, i suposem $\mathrm H_1$. La satisfacció a $\Set(M)$ d'una fórmula fixada de $L_2$ s'expressa a $M$ amb una fórmula de $L_1$, que s'obté restringint els quantificadors a les ternes i substituint $\Dom$, $\Cod$ i $\Com$ per les seves definicions. Per tant, la condició «$\mathcal X$ és una estructura amb $\mathrm{BF}(\mathcal X)$ i $\varphi(i,\mathcal X)$» és definible a $M$. Per a cada $i\in I$ hi ha alguna $\mathcal X$ que la compleix. La col·lecció de $M$ dona un conjunt que en conté almenys una per a cada $i$. Per separació i reemplaçament hi ha a $M$ la família que assigna a cada $i$ el conjunt, no buit, de les que hi ha dins d'aquell conjunt. L'elecció de $M$ en tria una per a cada $i$, i dona una família $(\mathcal X_i)_{i\in I}$ que és un conjunt de $M$. Una tria feta fora de $M$ no serviria, perquè la família podria no ser de $M$. La resta de la prova del lema~\ref{le:mides}(iv) val dins de $M$, perquè les unions disjuntes $\bigsqcup_iX_i$ i $\bigsqcup_iD_{j,i}$ són conjunts de $M$.
+
+L'última afirmació surt del teorema de completesa.
+\end{proof}
+
+\subsection{Els contramodels}
+
+\subsubsection*{Dues categories petites}
+
+\begin{lema}\label{le:petites}
+La categoria amb dos objectes i sense cap més fletxa que les identitats satisfà tots els blocs llevat de $\Uu$. La categoria d'un sol individu els satisfà tots llevat de $\Dd$.
+\end{lema}
+\begin{proof}
+En la primera no hi ha terminal, i $\Dd$, $\Nn$ i totes les instàncies de $\SR$ hi valen per vacuïtat. Per a $\Pp$, donat $X$ prenem $P=E=X$ i $e_1=e_2=X$. Entre $X$ i $X$ hi ha una sola relació i una sola fletxa, que n'és el codi. Si $Y\ne X$, no hi ha cap relació entre $X$ i $Y$ ni cap fletxa $Y\to P$. Els únics epis són les identitats, i val $\AC$.
+
+En la segona, tot existeix i tot és únic. A $\SR$, $\mathrm H_1$ diu que l'única estructura compleix $\varphi$, i ella mateixa és la família que demana $\mathrm K$. Falla $\Dd$, perquè l'únic objecte té un punt.
+\end{proof}
+
+\subsubsection*{La substitució}
+
+\begin{lema}\label{le:torre}
+A $\cC_{V_{\omega+\omega}}$ falla $\SR$.
+\end{lema}
+\begin{proof}
+Prenem per índex $I=\omega$, que és un objecte, i per paràmetre la funció successor $s:I\to I$. La signatura té tres components, $(X,X)$, $(X,I)$ i $(X,I)$. Una estructura ben formada és, doncs, un objecte $X$ amb tres relacions $R\subseteq X\times X$ i $\lambda,\beta\subseteq X\times I$. Llegim $x\mathrel Ry$ com «$x$ és membre de $y$» i $x\mathrel\lambda k$ com «$x$ té nivell $k$». Sigui $\varphi(i,\mathcal X)$ la conjunció d'aquestes condicions, en què $x$ i $y$ són punts d'$X$ i $k$ és un punt d'$I$:
+\begin{enumerate}[label=(t\arabic*)]
+\item tot $x$ té un únic nivell;
+\item $\beta$ és el graf d'una bijecció entre els $x$ de nivell $i$ i els punts d'$I$;
+\item si $x\mathrel Ry$ i $y$ té nivell $k$, $x$ té nivell $s(k)$ i $k\ne i$;
+\item dos elements del mateix nivell $k\ne i$ amb els mateixos membres són iguals;
+\item si algun element té nivell $s(k)$, per a tot objecte $Z$ i tota $m:Z\to X$ que envia els punts de $Z$ a elements de nivell $s(k)$, hi ha $y$ de nivell $k$ que té per membres exactament les imatges dels punts de $Z$.
+\end{enumerate}
+És una fórmula tipada: les igualtats són entre punts d'un mateix objecte. Tota part d'$X$ és la imatge d'alguna $m:Z\to X$. Per tant (t5) parla de totes les parts del nivell $s(k)$.
+
+\emph{Les solucions.} Sigui $\mathcal X$ una solució per a $i=n$. No hi ha cap element de nivell $k>n$. Si n'hi hagués, (t5) en donaria de nivell $k-1$, i així successivament fins a un $x$ de nivell $n+1$; (t5) aplicada a $\{x\}$ donaria un $y$ de nivell $n$ amb $x\mathrel Ry$, contra (t3). El nivell $n$ és una còpia d'$\omega$ per (t2). Si $k<n$ i el nivell $k+1$ no és buit, (t3), (t4) i (t5) diuen que el nivell $k$ és en bijecció amb les parts del nivell $k+1$, i tampoc no és buit. Per tant, el nivell $k$ és en bijecció amb $\Pow^{n-k}(\omega)$, i el nivell $0$, amb $\Pow^n(\omega)$.
+
+\emph{Hipòtesis.} $\mathrm H_1$: la unió disjunta dels conjunts $\Pow^{n-k}(\omega)$, per a $k\le n$, amb la pertinença entre nivells consecutius, els nivells i la identitat d'$\omega$ al nivell $n$, és una solució, i és de $V_{\omega+\omega}$. $\mathrm H_2$: entre dues solucions per al mateix $n$, un isomorfisme compatible ha de conservar els nivells. Al nivell $n$ el determina $\beta$, i si és determinat al nivell $k+1$ ho és al nivell $k$, perquè cada element ho és pels seus membres. La mateixa recursió en dona un.
+
+\emph{Falla $\mathrm K$.} Suposem que hi ha $p:W\to I$ com a $\mathrm K$. Com que $W\in V_{\omega+\omega}$, hi ha un natural $k$ amb $W\subseteq V_{\omega+k}$, i $|W|\le|V_{\omega+k}|=\beth_k$. La fibra de $p$ en $k+1$ s'injecta en $W$ i porta una solució per a $i=k+1$. Conté, doncs, un conjunt bijectable amb $\Pow^{k+1}(\omega)$, de cardinal $\beth_{k+1}$. Això és impossible.
+\end{proof}
+
+\subsubsection*{L'elecció}
+
+\begin{lema}\label{le:involucions}
+Sigui $M$ un model de $\ZFC$. La categoria dels conjunts de $M$ amb una involució, amb les funcions de $M$ que commuten amb les involucions, satisfà tots els blocs llevat de $\AC$, que hi falla.
+\end{lema}
+\begin{proof}
+Raonem dins de $M$. Un objecte és una parella $(X,\sigma)$ amb $\sigma\sigma=\mathrm{id}$. Un terminal és un conjunt d'un element, i els punts de $(X,\sigma)$ són els elements fixos per $\sigma$. Sigui $G$ el conjunt de dos elements amb l'intercanvi. Per a cada $x\in X$ hi ha una única fletxa $G\to X$ que envia el primer element de $G$ a $x$. Així, $G$ fa el paper que tenien els punts al lema~\ref{le:diccionari}. En particular, $(m_1,m_2)$ és conjuntament mònica si i només si $d\mapsto(m_1(d),m_2(d))$ és injectiva.
+
+Les lleis de categoria i $\Uu$ són clares. Per a $\Dd$ serveix el conjunt buit. Per a $\Nn$, prenem $\omega$ amb la identitat: si $a$ és un punt d'$A$ i $t:A\to A$, els valors $t^n(a)$ són fixos, i la funció definida per recursió és una fletxa. Per a $\Pp$, prenem $P=\Pow(X)$ amb la involució $U\mapsto\sigma[U]$, i $E=\{(x,U):x\in U\}$. La imatge d'una relació entre $(X,\sigma)$ i $(Y,\tau)$ és una part $R\subseteq X\times Y$ estable, i $c(y)=\{x:(x,y)\in R\}$ compleix $c(\tau y)=\sigma[c(y)]$. És l'únic codi, com es veu prenent $Z=G$ a~\eqref{eq:codi}. Tota fletxa $c:Y\to P$ és el codi de la part estable $\{(x,y):x\in c(y)\}$.
+
+Per a $\SR$, la prova és la del lema~\ref{le:mides}(iv), amb dos canvis. Els índexs són els elements fixos $i$ d'$I$, que formen un conjunt de $M$. La tria de les $\mathcal X_i$ es fa dins de $M$, com a la prova del teorema~\ref{th:setm}: per a cada instància, la satisfacció de $\mathrm{BF}\land\varphi$ en aquesta categoria és definible a $M$ per una fórmula. Les unions disjuntes tenen la involució que actua a cada sumand, i totes les funcions de la prova hi commuten; $p$ també, perquè cada $i$ és fix. La factorització de $(v_l)_l$ es continua comprovant element a element, perquè la funció que en resulta commuta amb les involucions: les dues compostes possibles amb elles tenen les mateixes coordenades, i les coordenades determinen l'element. $\mathrm K$ només demana condicions sobre les fibres dels punts.
+
+Falla $\AC$. La fletxa de $G$ en el terminal és exhaustiva i, per tant, epi. Una secció seria un punt de $G$, i no n'hi ha cap.
+\end{proof}
+
+\subsubsection*{Els quatre blocs no tipats}
+
+Els altres quatre contramodels modifiquen un model de $\Sigma_2$ en un lloc que les sentències tipades no veuen. Un individu $x$ d'una estructura per a $L_2$ és \emph{visible} si hi ha objectes $a$ i $b$ amb $x:a\to b$.
+
+\begin{lema}\label{le:visibles}
+Sigui $\sigma$ una sentència tipada de $L_2$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\sigma$ té el mateix valor en una estructura amb algun objecte i en la seva restricció als individus visibles.
+\item $\sigma$ té el mateix valor en dues estructures amb els mateixos individus, les mateixes relacions $\Dom$ i $\Cod$, i $\Com(x,y,z)$ igual sempre que hi ha objectes $a$, $b$ i $c$ amb $x:a\to b$, $y:b\to c$ i $z:a\to c$.
+\end{enumerate}
+\end{lema}
+\begin{proof}
+Per inducció sobre les fórmules tipades en un context, amb assignacions que donen objectes a les variables d'objecte i fletxes del tipus declarat a les altres. Tot objecte $a$ és visible, perquè $a:a\to a$, i les guardes de (T4) i (T5) només deixen passar individus visibles. A (T2) només es consulten ternes del tipus indicat.
+\end{proof}
+
+El lema no suposa cap axioma. S'aplica als blocs $\Uu$, $\Pp$, $\Dd$, $\Nn$, $\AC$ i $\SR$.
+
+\begin{lema}\label{le:a1a5}
+Sigui $M$ un model de $\Sigma_2$. Per a cada objecte $C$ afegim un individu nou $j_C$, amb $\Cod(j_C,C)$, i les ternes $\Com(j_C,g,j_D)$ per a cada fletxa $g:C\to D$ de $M$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Si no donem cap domini als individus nous, l'estructura satisfà tots els blocs llevat d'$A_1$.
+\item Si fixem un objecte $C_*$ i donem a tots els individus nous el domini $j_{C_*}$, l'estructura satisfà tots els blocs llevat d'$A_5$.
+\end{enumerate}
+\end{lema}
+\begin{proof}
+Cap individu nou no és visible: a (i) no té domini, i a (ii) el seu domini no és un objecte, perquè $j_{C_*}$ té codomini $C_*$. Els individus visibles són, doncs, els de $M$, i els blocs tipats valen pel lema~\ref{le:visibles}.
+
+$\Kb$. Siguin $\Com(f,g,p)$ i $\Com(p,h,w)$. Si la primera terna és de $M$, $p$ és de $M$ i la segona també ho és. $\Kb$ a $M$ dona $q$, i $f$ no té compostes noves. Si la primera és $\Com(j_C,g,j_D)$, la segona és $\Com(j_D,h,j_F)$ amb $h:D\to F$. Serveix $q=g;h$, perquè $\Com(j_C,q,z)$ només val per a $z=j_F$.
+
+$A_2$. Un individu nou no és mai el segon factor d'una terna, i cap individu no té per codomini el domini d'un de nou. La parella $(j_C,g)$ té composta exactament quan $\Dom\,g=C$.
+
+$A_1$ i $A_5$. La condició sobre els codominis val, amb $\Com(j_C,C,j_C)$. A (i), $j_C$ no té domini: falla $A_1$, i la part d'$A_5$ sobre els dominis no diu res de $j_C$. A (ii) val $A_1$, i falla $A_5$, perquè no hi ha cap terna $\Com(j_{C_*},j_C,z)$.
+\end{proof}
+
+\begin{lema}\label{le:a2}
+Sigui $M$ un model de $\Sigma_2$ i $C_*$ un objecte. Per a cada objecte $C$ afegim un individu nou $k_C$, amb domini $C$ i codomini $e=k_{C_*}$, i les ternes
+\[
+ \Com(g,k_C,k_D)\ \text{ per a cada }g:D\to C\text{ de }M,\qquad \Com(k_C,e,k_C).
+\]
+L'estructura satisfà tots els blocs llevat d'$A_2$.
+\end{lema}
+\begin{proof}
+L'individu $e$ té domini $C_*$ i no és un objecte. Per tant cap individu nou no és visible, i s'aplica el lema~\ref{le:visibles}. Valen $A_1$ i $A_5$, aquest per les ternes $\Com(C,k_C,k_C)$ i $\Com(k_C,e,k_C)$. Falla $A_2$: $k_C$ i $e$ tenen composta, però $\Cod\,k_C=e$ i $\Dom\,e=C_*$.
+
+$\Kb$. Suposem que en l'estructura ampliada es compleixen $\Com(f,g,p)$ i $\Com(p,h,w)$ i que almenys una de les dues ternes és nova. Si la primera és de $M$, $h=k_C$ i $w=k_A$, amb $A=\Dom\,f$. Serveix $q=k_B$, amb $B=\Dom\,g$. Si la primera és $\Com(f,k_C,k_A)$, la segona és $\Com(k_A,e,k_A)$, i serveix $q=k_C$. Si la primera és $\Com(k_C,e,k_C)$, la segona també, i serveix $q=e$, per la terna $\Com(e,e,e)$. En tots tres casos la composta de $f$ i $q$ és única.
+\end{proof}
+
+\begin{lema}\label{le:kb}
+Sigui $M$ un model de $\Sigma_2$, $T$ un terminal i $X$ un objecte sense punts. L'estructura que s'obté afegint a $M$ la sola terna $\Com(T,T,X)$ satisfà tots els blocs llevat de $\Kb$.
+\end{lema}
+\begin{proof}
+$T$ té un punt, i per tant $T\ne X$. $\Dom$ i $\Cod$ no canvien, i val $A_1$. La parella $(T,T)$ ja tenia composta, i val $A_2$. No hem tret cap terna, i val $A_5$. La terna nova no té el tipus del lema~\ref{le:visibles}(ii), que demanaria $X:T\to T$, i $\Dom\,X=X\ne T$. Valen, doncs, els blocs tipats. Falla $\Kb$ per a $\Com(T,T,X)$ i $\Com(X,X,X)$: caldria una composta de $T$ i $X$, i no n'hi ha cap, per $A_2$.
+\end{proof}
+
+
+\section{La fonamentació per categories i functors}\label{sec:categories}
+
+Aquest apartat estudia una llista $\Sigma_3$ de tretze blocs en el llenguatge $L_3$. Els individus s'hi llegeixen com a functors, i els objectes, com a categories. Primer n'estudiem les categories discretes. Després construïm models amb categories internes, i un contramodel per a cada bloc.
+
+\subsection{Els tretze blocs}
+
+Les formes literals són a l'apèndix~\ref{ap:sigma3}. Aquesta n'és la lectura en una categoria $\cC$ en què les constants tenen els tipus de la definició~\ref{def:tipada} i $\uu$ és terminal. Quan $\uu$ no ho és, com al lema~\ref{le:u1}, cal anar a la forma literal: allà $\mathrm{Ext}$ demana que hi hagi alguna fletxa cap a $\uu$ amb la propietat indicada, i no fa servir que sigui única. Els objectes discrets són els de l'apartat~\ref{sec:marc}, i en diem \emph{discretes}. Per a $f:X\to Y$ i un objecte $J$, escrivim $f\times J:X\times J\to Y\times J$.
+
+\begin{definicio}\label{def:dades}
+Unes \emph{dades} d'un objecte $A$ consten de:
+\begin{itemize}
+\item una discreta $O$ i $r:O\to A$ universal entre les fletxes de les discretes en $A$: tota fletxa $X\to A$, amb $X$ discreta, és $k;r$ per a una única $k:X\to O$;
+\item una discreta $R$, un producte $R\times\dd$ i $a:R\times\dd\to A$ universal: per a tota discreta $X$, tot producte $X\times\dd$ i tota $h:X\times\dd\to A$, hi ha una única $k:X\to R$ amb $h=(k\times\dd);a$;
+\item una discreta $P$, un producte $P\times\tr$ i $t:P\times\tr\to A$ universal en el mateix sentit;
+\item fletxes $d_0,d_1:R\to O$, $e:O\to R$ i $p_1,p_2,c:P\to R$ que corresponen, per aquestes propietats, a restringir $a$ al llarg de $0$ i d'$1$, a la fletxa $O\times\dd\to O\to A$, i a restringir $t$ al llarg d'$\alpha$, $\beta$ i $\gamma$.
+\end{itemize}
+Es demana que $\sk(d)=(O,R,P,d_0,d_1,e,p_1,p_2,c)$ compleixi les lleis d'una categoria interna:
+\begin{enumerate}[label=C\arabic*.]
+\item $e;d_0$ i $e;d_1$ són la identitat;
+\item $P$, amb $p_1$ i $p_2$, és el producte fibrat de $d_1$ i $d_0$;
+\item $c;d_0=p_1;d_0$ i $c;d_1=p_2;d_1$;
+\item les identitats són neutres;
+\item la composició és associativa.
+\end{enumerate}
+Un \emph{esbós} és una tupla $(O,R,P,d_0,d_1,e,p_1,p_2,c)$, amb $O$ i $R$ discretes, que compleix C1--C5. Un \emph{homomorfisme} d'esbossos és una parella $H_0:O\to O'$, $H_1:R\to R'$ que commuta amb totes les fletxes. Una fletxa $f:A\to B$ \emph{indueix} $(H_0,H_1)$ entre $\sk(d)$ i $\sk(d')$ si $r;f=H_0;r'$ i $a;f=(H_1\times\dd);a'$.
+\end{definicio}
+
+C2 i C5 es demanen per a fletxes des de qualsevol objecte, discret o no.
+
+\begin{definicio}\label{def:sigma3}
+$\Sigma_3$ consta dels blocs següents.
+\begin{description}[leftmargin=9em,labelwidth=8.4em,labelsep=.6em]
+\item[$A_1$, $A_2$, $A_5$, $\Kb$] Les lleis de categoria.
+\item[$(\mathrm U_1)$] $\uu$ és terminal.
+\item[$\Pp\de$, $\Dd\de$, $\Nn\de$, $\AC\de$, $\SR\de$] Els blocs de $\Sigma_2$, relativitzats a les discretes.
+\item[$\Ei$] Tot objecte té unes dades.
+\item[$\Eii$] Si $d$ i $d'$ són dades d'$A$ i de $B$, tot homomorfisme $\sk(d)\to\sk(d')$ és induït per una única fletxa $A\to B$.
+\item[$\Eiii$] Tot esbós és isomorf a $\sk(d)$, per a unes dades $d$ d'algun objecte.
+\end{description}
+\end{definicio}
+
+Escrivim $T_3=\mathrm{Cn}(\Sigma_3)$. L'esquema $\SR\de$ compta com un sol bloc, i $A_1$ i $A_5$ són conjuncions de dues clàusules. Que les constants tinguin els tipus declarats no és un axioma.
+
+Els tres blocs $\Ei$, $\Eii$ i $\Eiii$ venen de l'axioma 2-9 de Blanc i Donnadieu \cite[p.~143--144]{blancdonnadieu}, que té dues parts. La primera diu que la tupla associada a una categoria $A$, que en aquella teoria és una construcció a partir de les parts discretes dels exponencials $A^{\uu}$, $A^{\dd}$ i $A^{\tr}$, és un esbós, i que tot functor indueix un homomorfisme entre els esbossos. La segona part combina la realització dels dos esbossos amb l'aixecament de l'homomorfisme mitjançant isomorfismes de comparació. En el llenguatge de $\Sigma_3$ no hi ha cap símbol per a la part discreta d'un objecte, i no es pressuposa l'existència de productes ni d'exponencials. El bloc $\Ei$ demana dades definides per propietats universals relatives a les discretes. A $\Eii$ es fixen les dades dels dos extrems abans d'exigir la unicitat de la fletxa. A $\Eiii$ es demana separadament la realització de cada esbós. A \cite{blancdonnadieu}, el producte fibrat d'un esbós es demana relativament a les discretes; aquí C2 i C5 es demanen per a tots els objectes, i els lemes~\ref{le:planes}(e) i~\ref{le:esbint} proven que, en un model de $\Sigma_3$, les dues formes coincideixen. No afirmem que la conjunció dels tres blocs equivalgui a l'axioma 2-9, perquè les teories de base són diferents.
+
+McLarty separa les mateixes tres qüestions per a la seva axiomàtica \cite[§6, p.~1250--1252]{mclartycat}. Un \emph{conjunt d'objectes} d'una categoria $A$ hi és un monomorfisme $S\to A$, amb $S$ discreta, pel qual es factoritza tot functor d'una discreta en $A$; la monicitat fa única aquesta factorització, de manera que s'obté la primera propietat universal de la definició~\ref{def:dades}. McLarty diu que creu que els seus axiomes no en garanteixen l'existència, i no ho prova. Entre categories que tenen conjunt de fletxes, el seu teorema~26 fa correspondre els functors amb els functors interns entre les categories internes petites associades, com fa $\Eii$. I mostra que no tota categoria interna petita correspon a una categoria \cite[p.~1243, 1251 i~1258]{mclartycat}, que és la qüestió d'$\Eiii$.
+
+\begin{lema}[Els tipus de les constants]\label{le:tipus}
+En tot model d'$A_1$, $A_2$, $A_5$, $\Kb$, $\Ei$ i $\Eiii$, les constants $\uu$, $\dd$ i $\tr$ són objectes, $0,1:\uu\to\dd$ i $\alpha,\beta,\gamma:\dd\to\tr$.
+\end{lema}
+\begin{proof}
+Fem servir les formes literals. En una categoria, si val $\Com(x,y,z)$ i coneixem els extrems de $x$ i de $z$, coneixem els de $y$.
+
+L'estructura té algun individu. El domini d'aquest individu és un objecte i, per $\Ei$, té unes dades $d$. $\mathrm{Ext}(0,d_0)$ dona $u:R\to\uu$ i $z:R\to\dd$ amb $\Com(u,0,z)$. Per tant $\uu$ i $\dd$ són objectes i $0:\uu\to\dd$. Igualment, $1:\uu\to\dd$. $\mathrm{Fam}(A;P,\dots;\tr)$ conté una fletxa cap a $\tr$, que és, doncs, un objecte.
+
+Provem que hi ha un producte de $P$ i $\dd$. La tupla $(P,P,P,\mathrm{id},\dots,\mathrm{id})$ és un esbós, perquè $P$ és discreta i totes les lleis són immediates. Per $\Eiii$ és isomorf a $\sk(d')$, per a unes dades $d'$, que contenen un producte de $R_{d'}$ i $\dd$. Com que $R_{d'}\cong P$, n'hi ha un de $P$ i $\dd$, amb projecció $j$ sobre $\dd$. $\mathrm{Lliga}(\alpha,p_1)$, aplicada a aquest producte, dona $q$ cap a $\tr$ amb $\Com(j,\alpha,q)$, i per tant $\alpha:\dd\to\tr$. Per a $\beta$ i $\gamma$ és igual. Aquí és essencial que $\mathrm{Lliga}$ afirmi que la composta existeix.
+\end{proof}
+
+Quan les constants tenen aquests tipus, els nou blocs que no són lleis de categoria equivalen a sentències tipades de $L_3$. Per a $(\mathrm U_1)$ és clar. Per als cinc relativitzats, la guarda afegida $\Disc$ també és tipada. Per a $\Ei$, $\Eii$ i $\Eiii$ cal desplegar les abreviacions de les formes literals i reordenar els quantificadors i les guardes, amb els objectes davant de les fletxes. Cada variable d'objecte hi porta la guarda $\Ob$, i cada variable de fletxa, el seu tipus: en les universals és un antecedent, i en les existencials, un membre d'una conjunció. Els àtoms són igualtats i compostes ben tipades. És una equivalència per lògica de primer ordre, que no fa servir cap llei de categoria i no suprimeix cap guarda. Per tant val també en estructures que no són categories.
+
+\subsection{Les discretes d'un model}
+
+\begin{proposicio}\label{pr:discretes}
+Si $\cC$ compleix els deu blocs de $\Sigma_3$ diferents de $\Ei$, $\Eii$ i $\Eiii$, $\cD(\cC)$ és un model de $\Sigma_2$.
+\end{proposicio}
+\begin{proof}
+$\cC$ és una categoria, per la proposició~\ref{pr:categoria}. L'objecte $\uu$ és discret, perquè tota $h:\dd\to\uu$ és $h;\uu$. Per tant $\cD(\cC)$ té algun objecte, i com a subcategoria plena és una categoria. Valen els quatre primers blocs, i també $\Uu$, perquè $\uu$ és terminal a $\cC$. Els altres cinc valen pel lema~\ref{le:relativitzacio}.
+\end{proof}
+
+A partir d'aquí, fins al final del subapartat, treballem amb menys axiomes. Siguin
+\[
+ \Gamma_0=\{A_1,A_2,A_5,\Kb,(\mathrm U_1),\Ei,\Eii,\Eiii\},\qquad \Gamma=\Gamma_0\cup\{\Pp\de\}.
+\]
+En un model de $\Gamma_0$, per a una discreta $X$, l'\emph{esbós constant} de $X$ és $(X,X,X,\mathrm{id},\dots,\mathrm{id})$.
+
+\begin{lema}\label{le:planes}
+En un model de $\Gamma_0$, siguin $A$ un objecte i $d$ unes dades d'$A$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Si $Z$ i $X$ són discretes, tota fletxa $Z\times\dd\to X$ passa per la projecció $Z\times\dd\to Z$. A més, $X$ té unes dades amb esbós isomorf al constant de $X$.
+\item Si $A$ és discret, $d_0=d_1$.
+\item Si tot punt $\rho:\uu\to R$ compleix $\rho;d_0;e=\rho$, $A$ és discret.
+\item Si $X$ és discreta, $f\mapsto r;f$ és una bijecció entre les fletxes $f:A\to X$ i les $h:O\to X$ amb $d_0;h=d_1;h$.
+\item Un límit finit de discretes calculat a $\cD(\cC)$ també ho és a $\cC$.
+\end{enumerate}
+\end{lema}
+\begin{proof}
+(a) Primer, tota discreta $Z$ té productes $Z\times\dd$ i $Z\times\tr$. En efecte, per $\Eiii$ hi ha unes dades d'esbós isomorf al constant de $Z$; contenen productes $R\times\dd$ i $P\times\tr$ amb $R\cong Z$ i $P\cong Z$, i es transporten per aquests isomorfismes.
+
+Sigui ara $B$ un objecte amb unes dades d'esbós isomorf al constant de $X$. En aquestes dades $e_B$ és un isomorfisme amb invers $d_0=d_1$, i $O_B\cong X$. La condició sobre $e$ diu que $(e\times\dd);a$ és la projecció $O_B\times\dd\to O_B$ seguida de $r$. Com que $e$ és un isomorfisme, $a$ és la projecció $\pi:R_B\times\dd\to R_B$ seguida de $d_0;r$. Tota $h:Z\times\dd\to B$ és $(k\times\dd);a$ per a alguna $k:Z\to R_B$, i per tant passa per la projecció sobre $Z$. Amb $Z=\uu$, i com que $\uu\times\dd\cong\dd$ per $(\mathrm U_1)$, en surt que $B$ és discret. Llavors $r:O_B\to B$ és un isomorfisme, per la seva propietat universal, i $B\cong X$. Les dades es transporten per aquest isomorfisme.
+
+(b) Per (a), $a=\pi;w$ per a alguna $w:R\to A$. Restringint al llarg de $0$ i d'$1$, $d_0;r=w=d_1;r$, i $d_0=d_1$ per la propietat de $r$.
+
+(c) Una fletxa $h:\dd\to A$ correspon a un punt $\rho$ de $R$. Si $\rho=o;e$, la condició sobre la identitat dona $h=!_{\dd};o;r$, on $!_{\dd}:\dd\to\uu$ és l'única fletxa.
+
+(d) Transportant les dades de (a) pels seus isomorfismes, podem suposar que l'esbós de $X$ és el constant, que $r_X$ és la identitat de $X$ i que $a_X$ és la projecció $X\times\dd\to X$. Sigui $f:A\to X$. Per (a), $a;f=\pi;w$ per a alguna $w:R\to X$. Restringint, $d_0;r;f=w=d_1;r;f$. Per tant $h=r;f$ compleix la condició, amb $w=d_0;h$, i $f$ indueix la parella $(h,w)$, que és un homomorfisme per la comprovació del paràgraf següent. Per la unicitat d'$\Eii$, $h$ determina $f$. Recíprocament, sigui $h$ amb $d_0;h=d_1;h$. Posem $w=d_0;h$. La parella $(h,w)$ és un homomorfisme. Commuta amb $d_0$ i $d_1$ per hipòtesi, i amb $e$ per C1. Sobre les parelles componibles, $p_1;w=p_1;d_1;h=p_2;d_0;h=p_2;w$, per la hipòtesi sobre $h$ i C2, i $c;w=p_1;d_0;h=p_1;w$, per C3. Per tant commuta amb la composició: l'acció sobre $P$ és $p_1;w$. Per $\Eii$ la indueix alguna $f$, i $r;f=h$, perquè $r_X$ és la identitat.
+
+(e) Sigui $L$, amb projeccions $\lambda_i:L\to X_i$, un límit a $\cD(\cC)$, i sigui $(f_i:A\to X_i)$ un con amb $A$ qualsevol. Les $r;f_i$ formen un con de domini $O$, i donen una única $h:O\to L$ amb $h;\lambda_i=r;f_i$. Per (d), aplicat a cada $X_i$, $d_0;r;f_i=d_1;r;f_i$. Per tant $d_0;h$ i $d_1;h$ tenen les mateixes compostes amb les $\lambda_i$ i, com que $R$ és discreta, són iguals. Per (d), aplicat a $L$, hi ha una única $f:A\to L$ amb $r;f=h$. Com que $r;f;\lambda_i=r;f_i$, (d), aplicat a cada $X_i$, dona $f;\lambda_i=f_i$. Si $f'$ també factoritza el con, $r;f'=h$, i $f'=f$.
+\end{proof}
+
+\begin{lema}\label{le:mono}
+Sigui $\cC$ un model de $\Gamma_0$ tal que $\cD(\cC)$ té límits finits. Una fletxa entre discretes que és injectiva sobre els punts és mònica a $\cD(\cC)$.
+\end{lema}
+\begin{proof}
+Sigui $f:X\to Y$ injectiva sobre els punts, i sigui $k_0,k_1:K\to X$ el seu parell nucli a $\cD(\cC)$. Posem $O=X$, $R=K$, $d_0=k_0$, $d_1=k_1$. La identitat és la diagonal, $P$ és $K\times_XK$ amb les seves projeccions, i la composta ve de la propietat universal de $K$. Pel lema~\ref{le:planes}(e), aquests productes fibrats també ho són a $\cC$. Valen C1, C2 i C3, i C4 i C5 són igualtats entre fletxes cap a $K$, que valen perquè $(k_0,k_1)$ és conjuntament mònica. Tenim, doncs, un esbós. Per $\Eiii$ és isomorf al d'unes dades d'algun objecte $A$.
+
+Un punt de $K$ és una parella de punts de $X$ amb la mateixa imatge per $f$. Per hipòtesi són iguals, i el punt és una identitat. Pel lema~\ref{le:planes}(c), $A$ és discret, i per (b), $k_0=k_1$. Per tant $f$ és mònica.
+\end{proof}
+Tot model de $\Gamma$ compleix la hipòtesi: $\cD(\cC)$ satisfà $\Uu$ i $\Pp$, i és un topos per la proposició~\ref{pr:topos}.
+
+\begin{lema}\label{le:topospunts}
+En un topos on tota fletxa injectiva sobre els punts és mònica, els punts separen les fletxes.
+\end{lema}
+\begin{proof}
+Siguin $f,g:X\to Y$ iguals sobre els punts, $\chi:X\to\Omega$ el codi del seu equalitzador, i $t$ el punt d'$\Omega$ de~\eqref{eq:car}. Per a tot punt $x$, $x;\chi=t$. Sigui $\land:\Omega\times\Omega\to\Omega$ el codi del punt $\langle t,t\rangle$, vist com a part d'$\Omega\times\Omega$. Llavors $\langle t,p\rangle;\land=t$ implica $p=t$ per a tot punt $p$. A més, $\langle q,q\rangle;\land=q$ i $\langle q,\,!;t\rangle;\land=q$ per a tota $q:Z\to\Omega$, perquè els dos membres són codis de la mateixa part de $Z$. Sigui $D\hookrightarrow X\times\Omega$ l'equalitzador de $\langle\pi_1;\chi,\pi_2\rangle;\land$ i $\pi_1;\chi$. En termes d'elements generalitzats de domini arbitrari,
+\[
+ D=\{(x,p)\in X\times\Omega:\ \chi(x)\land p=\chi(x)\}.
+\]
+Sigui $\delta:D\to X$ la restricció de la primera projecció. Si $(x,p)$ és un punt de $D$, $p=t$. Per tant $\delta$ és injectiva sobre els punts, i per hipòtesi és mònica. Però $\delta$ té dues seccions, $\langle X,\chi\rangle$ i $\langle X,\,!_X;t\rangle$. Són, doncs, iguals, i $\chi=\,!_X;t$. L'equalitzador és tot $X$, i $f=g$.
+\end{proof}
+
+\begin{teorema}[Separació per punts, sense elecció ni substitució]\label{th:separacio3}
+En tot model de $\Gamma$, dues fletxes paral·leles entre discretes que coincideixen sobre els punts són iguals.
+\end{teorema}
+\begin{proof}
+Pels lemes~\ref{le:mono} i~\ref{le:topospunts}.
+\end{proof}
+
+A $\Sigma_2$, en canvi, la separació per punts no es dedueix si es treu $\SR$. Sigui $\cC=\cC_{V_{\omega+\omega}}$. A la categoria $\cC\times\cC$, amb les relacions component a component, els objectes de parts, els naturals i les seccions es construeixen component a component. El parell dels buits no té punts. Així hi valen els altres nou blocs. L'objecte $(2,\varnothing)$ no té punts i té exactament quatre endomorfismes. En la prova del teorema~\ref{th:separacio3}, $\Eiii$ permet realitzar l'esbós del lema~\ref{le:mono}. Lean certifica el teorema~\ref{th:separacio3} amb aquestes mateixes hipòtesis (\Lean{Tretze.separacio}).
+
+\subsection{Categories internes}\label{sec:internes}
+
+Sigui $\cS$ una categoria amb aquestes propietats:
+\begin{description}[leftmargin=14mm,labelwidth=12mm]
+\item[(S1)] té terminal $T$ i productes fibrats;
+\item[(S2)] té objecte inicial i sumes binàries, disjuntes i estables per canvi de base;
+\item[(S3)] els punts separen les fletxes.
+\end{description}
+Precisem (S2). Si hi ha una fletxa $X\to Z$ cap a un inicial $Z$, el canvi de base de la suma $Z+Z=Z$ amb les dues injeccions identitat dona $X$ com a suma de $X$ amb ell mateix, amb les dues injeccions identitat. Per disjunció, el producte fibrat d'aquestes identitats, que és $X$, és inicial. Per tant, l'inicial és estricte. Qualsevol con sobre les dues injeccions d'una suma es factoritza pel seu producte fibrat, que és inicial. Per tant, el vèrtex del con també és inicial. Aquesta és la forma de disjunció que utilitza Lean. Les sumes finites s'obtenen per inducció a partir de l'inicial i de les sumes binàries.
+
+Escrivim $n\cdot B$ per a la suma de $n$ còpies de $B$. Per (S2), $B\times(n\cdot T)\cong n\cdot B$.
+
+Sigui $\Cat(\cS)$ l'estructura dels functors interns. Els individus són les ternes $(X,Y,H)$, amb $X$ i $Y$ categories internes $(O,R,P,d_0,d_1,e,p_1,p_2,c)$ de $\cS$, i $H=(H_0,H_1)$ un functor intern. Les constants $\uu$, $\dd$ i $\tr$ són els ordres d'un, dos i tres elements, amb objectes, fletxes i parelles componibles
+\[
+ (T,T,T),\qquad(2\cdot T,\ 3\cdot T,\ 4\cdot T),\qquad(3\cdot T,\ 6\cdot T,\ 10\cdot T),
+\]
+i $0,1,\alpha,\beta,\gamma$ són les cares: $0$ i $1$ assenyalen els dos elements de $\dd$, i $\alpha=(0<1)$, $\beta=(1<2)$ i $\gamma=(0<2)$. Per a un objecte $B$ de $\cS$, $\disc(B)$ és la categoria interna amb $O=R=P=B$ i totes les fletxes idèntiques.
+
+\begin{teorema}\label{th:cat}
+Si $\cS$ compleix \textup{(S1)--(S3)}, $\Cat(\cS)$ compleix $A_1$, $A_2$, $A_5$, $\Kb$, $(\mathrm U_1)$, $\Ei$, $\Eii$ i $\Eiii$. A més, $\disc$ és una equivalència de $\cS$ en $\cD(\Cat(\cS))$. En conseqüència, cada un dels blocs $\Pp\de$, $\Dd\de$, $\Nn\de$, $\AC\de$ i $\SR\de$ val a $\Cat(\cS)$ si i només si el bloc corresponent de $\Sigma_2$ val a $\cS$.
+\end{teorema}
+\begin{proof}
+\emph{Pas 1: $\Cat(\cS)$ és una categoria i $\uu$ hi és terminal.} Una parella $(H_0,H_1)$ determina l'acció sobre les parelles componibles, per C2 a l'arribada. La resta és immediata.
+
+\emph{Pas 2: fletxes des de $\disc(B)\times\dd$ i $\disc(B)\times\tr$.} El primer producte té objectes $2\cdot B$ i fletxes $3\cdot B$; dues de les tres components són identitats. Un functor cap a $X$ queda determinat per la tercera component, una fletxa $B\to R_X$, i tota fletxa $B\to R_X$ en dona un. Al segon, de les sis components de les fletxes, tres són identitats, dues són una parella componible i la sisena n'és la composta. Per tant, de manera natural en $B$ i en $X$,
+\begin{equation}\label{eq:rep}
+\begin{aligned}
+ \mathrm{Hom}(\disc B,X)&\cong\cS(B,O_X),\\
+ \mathrm{Hom}(\disc B\times\dd,X)&\cong\cS(B,R_X),\\
+ \mathrm{Hom}(\disc B\times\tr,X)&\cong\cS(B,P_X).
+\end{aligned}
+\end{equation}
+Restringir al llarg de $0$, $1$, $\alpha$, $\beta$ i $\gamma$ correspon a compondre amb $d_0$, $d_1$, $p_1$, $p_2$ i $c$.
+
+\emph{Pas 3: les discretes.} Per~\eqref{eq:rep} amb $B=T$, una fletxa $\dd\to X$ és un punt de $R_X$, i $\Disc(X)$ diu que tot punt de $R_X$ és una identitat. Llavors $d_0;e$ i la identitat de $R_X$ coincideixen sobre els punts, i per (S3) són iguals. Així $e$ és un isomorfisme i $X\cong\disc(O_X)$. Recíprocament, tota $\disc(B)$ és discreta. Com que $\disc$ és ple i fidel, és una equivalència amb la subcategoria plena de les discretes.
+
+\emph{Pas 4: $\Ei$.} Prenem $\disc(O_A)$, $\disc(R_A)$ i $\disc(P_A)$, i les fletxes $r$, $a$ i $t$ que corresponen a les identitats per~\eqref{eq:rep}. Les propietats universals són~\eqref{eq:rep} per a les discretes $\disc(B)$; un altre producte $X\times\dd$ és isomorf al que hem fet servir. Les fletxes de l'esbós són les d'$A$, per la naturalitat del pas~2. Compleixen C1--C5: els productes fibrats de $\Cat(\cS)$ es calculen component a component, i $\disc$ els conserva; C4 i C5 són igualtats entre fletxes cap a $\disc(R_A)$, que només depenen de les lleis d'$A$.
+
+\emph{Pas 5: $\Eii$.} Dues dades d'un mateix objecte són isomorfes per un únic isomorfisme compatible amb $r$, $a$ i $t$, per les propietats universals. Commuta amb les fletxes de l'esbós, perquè són determinades per restriccions. N'hi ha prou, doncs, amb les dades del pas~4. Un homomorfisme entre els esbossos d'$A$ i de $B$ és una parella de fletxes $\disc O_A\to\disc O_B$ i $\disc R_A\to\disc R_B$ compatible amb l'estructura, és a dir, un functor intern $A\to B$. Que $f$ indueixi $(H_0,H_1)$ vol dir que les components de $f$ són $H_0$ i $H_1$. Per tant $f$ és única.
+
+\emph{Pas 6: $\Eiii$.} En un esbós, $O$ i $R$ són discretes. $P$ també: els productes fibrats de $\Cat(\cS)$ es calculen component a component, i el producte fibrat de categories discretes és discret. Pel pas~3, l'esbós és isomorf a la imatge per $\disc$ d'una tupla de $\cS$. Les lleis C1--C5 per a fletxes de domini $\disc(Z)$ són les lleis d'una categoria interna $A$ de $\cS$, perquè $\disc$ és ple i fidel, i $\sk(d)$, per a les dades $d$ d'$A$ del pas~4, és isomorf a l'esbós.
+
+\emph{Pas 7.} L'última afirmació surt del lema~\ref{le:relativitzacio} i del teorema~\ref{th:inveq}, aplicat a l'equivalència $\disc$.
+\end{proof}
+
+Lean certifica el teorema~\ref{th:cat}. La hipòtesi (S3) no es pot treure de l'argument. Sigui $\cS$ la categoria dels conjunts hereditàriament finits amb una involució. El monoide $\{e,s,s'\}$, amb $xy=x$ per a $x,y\ne e$ i la involució que intercanvia $s$ i $s'$, és una categoria interna on tots els punts de $R$ són identitats, i no és isomorfa a cap $\disc(B)$. El contramodel del lema~\ref{le:involucions} no es pot fer servir aquí per a l'elecció. En efecte, sigui $\cS'$ la categoria del lema~\ref{le:involucions} i $G$ el conjunt de dos elements amb l'intercanvi. La identitat i l'intercanvi de $\disc(G)$ són fletxes diferents entre discretes, i coincideixen sobre els punts perquè $\disc(G)$ no en té cap. Pel teorema~\ref{th:separacio3}, $\Cat(\cS')$ no és un model de $\Gamma$.
+
+\begin{lema}\label{le:bases}
+Les categories $\cC_\omega$, $\cC_{\omega\cup\{\omega\}}$ i $\cC_{V_{\omega+\omega}}$, i $\Set(M)$ per a tot model $M$ de $\ZFC$, compleixen \textup{(S1)--(S3)}.
+\end{lema}
+\begin{proof}
+En els tres primers casos, si $X,Y\in\mathcal U$, els conjunts $X\times Y$ i $X\sqcup Y$ són bijectables amb elements de $\mathcal U$. El producte fibrat és una part del producte. L'objecte inicial és el conjunt buit, i les unions disjuntes són sumes disjuntes i estables. Els punts separen les fletxes pel lema~\ref{le:diccionari}. A $\Set(M)$ el mateix argument es fa dins de $M$.
+\end{proof}
+
+Escrivim $\Cat(M)$ per a $\Cat(\Set(M))$. Els seus individus són els functors entre categories petites, en el sentit de $M$.
+
+\begin{teorema}\label{th:catm}
+Si $M$ és un model de $\ZFC$, $\Cat(M)$ és un model de $\Sigma_3$. En particular, si $\ZFC$ és consistent, $\Sigma_3$ també ho és.
+\end{teorema}
+\begin{proof}
+Pel lema~\ref{le:bases} i els teoremes~\ref{th:setm} i~\ref{th:cat}.
+\end{proof}
+
+\subsection{Els contramodels}
+
+\subsubsection*{Les lleis de categoria}
+
+\begin{lema}\label{le:visibles3}
+El lema~\ref{le:visibles} val també per a les sentències tipades de $L_3$ en estructures on les constants tenen els tipus declarats, si les constants són les mateixes a les dues estructures.
+\end{lema}
+\begin{proof}
+La inducció és la mateixa. Es comença amb l'assignació que dona a les constants els seus valors, que són objectes i fletxes entre objectes, i per tant visibles.
+\end{proof}
+
+\begin{lema}\label{le:f1}
+Sigui $M$ un model de $\Sigma_3$. Les estructures dels lemes~\ref{le:a1a5}\textup{(i)}, \ref{le:a2}, \ref{le:a1a5}\textup{(ii)} i~\ref{le:kb}, construïdes a partir de $M$ amb les mateixes constants i, en l'últim cas, amb $T=\uu$ i $X$ una discreta sense punts, compleixen tots els blocs de $\Sigma_3$ llevat, respectivament, d'$A_1$, $A_2$, $A_5$ i $\Kb$.
+\end{lema}
+\begin{proof}
+La discreta sense punts existeix per $\Dd\de$. Pel que fa a les lleis de categoria, les proves d'aquells lemes només fan servir que $M$ és una categoria i, en l'últim cas, que $T\neq X$. Aquí $\uu\ne X$ perquè $\uu$ té un punt. Els altres nou blocs equivalen a sentències tipades de $L_3$, sense suposar cap llei de categoria. Les constants tenen a $M$ els tipus declarats (lema~\ref{le:tipus}) i els conserven, i les construccions no canvien $\Dom$ ni $\Cod$ sobre els individus de $M$. S'aplica el lema~\ref{le:visibles3}.
+\end{proof}
+
+\subsubsection*{El terminal}
+
+\begin{lema}\label{le:u1}
+Sigui $M$ un model de $\ZFC$, $D$ una discreta de $\Cat(M)$ amb dos punts i $t_D:D\to\uu$. L'estructura que s'obté de $\Cat(M)$ canviant les constants $\uu$, $0$ i $1$ per $D$, $t_D;0$ i $t_D;1$ compleix tots els blocs llevat de $(\mathrm U_1)$.
+\end{lema}
+\begin{proof}
+Falla $(\mathrm U_1)$, perquè hi ha dues fletxes $\uu\to D$. Les lleis de categoria no canvien. La noció de discret, tampoc. En efecte, si $h:\dd\to X$ és $u;x$ amb $u:\dd\to D$ i $x:D\to X$, $u$ és constant, perquè $D$ és discreta, i $h$ també. Recíprocament, si $h$ és constant passa per $\uu$, i per tant per $D$, triant-hi un punt. Així no canvien els cinc blocs relativitzats. A les dades, un cop vist que $\Disc$ no canvia, només queda $\mathrm{Ext}$, que és l'única altra condició on intervenen $\uu$, $0$ i $1$. Demana una fletxa $z:R\to\dd$ que sigui la composta d'alguna $u:R\to\uu$ amb $0$, o amb $1$; a l'estructura nova, la composta d'alguna $u':R\to D$ amb $t_D;0$, o amb $t_D;1$. Si $z=u;0$, triem un punt $x:\uu\to D$ i prenem $u'=u;x$: com que $x;t_D$ és la identitat de $\uu$, tenim $u';t_D;0=z$. Recíprocament, si $z=u';t_D;0$, serveix $u=u';t_D$. Per a $1$ és igual. La fletxa $u'$ pot no ser única, però $\mathrm{Ext}$ només en demana l'existència. Per tant tampoc no canvien $\Ei$, $\Eii$ i $\Eiii$.
+\end{proof}
+
+\subsubsection*{\texorpdfstring{Categories marcades: $\Ei$ i $\Eii$}{Categories marcades: (E1) i (E2)}}
+
+McLarty considera categories amb quadrats commutatius distingits i functors que els preserven; en una de les seves interpretacions falla PCC2 i, per tant, CC5 \cite[§9, p.~1255--1257]{mclartycat}. Aquí distingim fletxes i, mantenint la mateixa marca a l'interval, canviem la del triangle per separar $\Ei$ i $\Eii$. L'analogia és de mètode.
+
+Sigui $M$ un model de $\ZFC$. Una \emph{categoria marcada} és una categoria petita de $M$ amb un conjunt de fletxes marcades que conté les identitats. Un functor marcat envia fletxes marcades a fletxes marcades. Escrivim $A^\flat$ si només hi ha marcades les identitats, i $A^\sharp$ si ho són totes les fletxes. Considerem dues estructures, amb els functors marcats per individus, i les constants
+\[
+ \Mar_\sharp:\ \uu,\ \dd^\flat,\ \tr^\sharp,\qquad\qquad
+ \Mar_\flat:\ \uu,\ \dd^\flat,\ \tr^\flat .
+\]
+
+\begin{lema}\label{le:marques}
+A $\Mar_\sharp$ i a $\Mar_\flat$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item valen $A_1$, $A_2$, $A_5$, $\Kb$, $(\mathrm U_1)$ i els cinc blocs relativitzats;
+\item a $\Mar_\flat$, unes dades d'$A$ són, oblidant les marques, unes dades de la categoria subjacent, amb el mateix esbós, i a l'inrevés; tota $A$ en té;
+\item a $\Mar_\sharp$, $A$ té dades si i només si totes les seves fletxes són marcades, i llavors les dades són, en el mateix sentit, les de la categoria subjacent.
+\end{enumerate}
+\end{lema}
+\begin{proof}
+(a) Tot functor que surt de $\dd^\flat$ és marcat. Per tant $A$ és discreta si i només si la seva categoria subjacent ho és. En una categoria discreta totes les fletxes són identitats, i la marca és única. Les discretes, i les fletxes entre elles, són les de $\Cat(M)$.
+
+(b) Un producte de categories marcades és el producte subjacent, amb les fletxes que tenen les dues components marcades. Si $X$ és discreta, a $X\times\dd^\flat$ i a $X\times\tr^\flat$ només hi ha marcades les identitats, i tot functor que en surt és marcat. Un functor marcat cap a una discreta és un functor qualsevol. Per tant les propietats universals i les lleis C1--C5 són les mateixes que a $\Cat(M)$.
+
+(c) Suposem que $A$ té dades, i sigui $f$ una fletxa d'$A$. És un functor marcat $\dd^\flat\to A$, i per universalitat correspon a un element $\rho$ de $R$. Sigui $v$ l'element de $P$ amb $p_1(v)=\rho$ i $p_2(v)=e(d_1(\rho))$. El functor $j\mapsto t(v,j)$, de $\tr^\sharp$ en $A$, és compost de functors marcats, i per tant és marcat. La imatge per $\alpha$ de la fletxa generadora de $\dd$ és marcada a $\tr^\sharp$. El functor determinat per $v$ l'envia a la fletxa corresponent a $p_1(v)=\rho$, és a dir, a $f$. Per tant, $f$ és marcada. Recíprocament, si totes les fletxes d'$A$ són marcades, tot functor $X\times\tr^\sharp\to A$ és marcat, i les dades de $\Cat(M)$ serveixen.
+\end{proof}
+
+\begin{lema}\label{le:e1e2}
+$\Mar_\sharp$ compleix tots els blocs llevat d'$\Ei$, i $\Mar_\flat$, tots llevat d'$\Eii$.
+\end{lema}
+\begin{proof}
+A $\Mar_\sharp$, $\dd^\flat$ té una fletxa no marcada, i pel lema~\ref{le:marques}(c) no té dades: falla $\Ei$. Val $\Eii$, perquè dos objectes amb dades tenen totes les fletxes marcades, i entre ells tot functor és marcat. Val $\Eiii$: es realitza l'esbós a $\Cat(M)$ i es marquen totes les fletxes.
+
+A $\Mar_\flat$, $\Ei$ és el lema~\ref{le:marques}(b), i $\Eiii$ es prova realitzant l'esbós a $\Cat(M)$ amb qualsevol marca. Falla $\Eii$. Com que $\dd^\sharp$ i $\dd^\flat$ són objectes diferents, les seves dades no són els mateixos individus: $r$, $a$ i $t$ hi arriben. Però, pel lema~\ref{le:marques}(b), totes dues en tenen amb el mateix esbós, el de $\dd$. La identitat d'aquest esbós només la pot induir un functor que, oblidant les marques, sigui la identitat de $\dd$, i aquest no és un functor marcat $\dd^\sharp\to\dd^\flat$.
+\end{proof}
+
+\subsubsection*{\texorpdfstring{Els preordres: $\Eiii$}{Els preordres: (E3)}}
+
+McLarty remet a Lawvere \cite{lawvere66} per a la interpretació per preordres, i la fa servir per refutar el seu axioma CC3 \cite[§9, p.~1254]{mclartycat}. En els preordres, dues fletxes paral·leles coincideixen. Aquí aquesta mateixa restricció impedeix realitzar l'esbós amb dues fletxes paral·leles diferents.
+
+\begin{lema}\label{le:e3}
+Sigui $M$ un model de $\ZFC$, i $\mathcal O$ la subestructura plena de $\Cat(M)$ que té per objectes els preordres, és a dir, les categories on dues fletxes amb els mateixos extrems són iguals. $\mathcal O$ compleix tots els blocs llevat d'$\Eiii$.
+\end{lema}
+\begin{proof}
+Les discretes, $\uu$, $\dd$, $\tr$ i els productes $X\times\dd$ i $X\times\tr$, amb $X$ discreta, són preordres. Per tant valen les lleis de categoria, $(\mathrm U_1)$ i els cinc blocs relativitzats, i $\Disc$ no canvia.
+
+Les dades d'un preordre són les mateixes a $\mathcal O$ i a $\Cat(M)$. Consten d'objectes de $\mathcal O$, i les condicions universals només quantifiquen sobre discretes i sobre aquests productes. Les lleis C1--C5 es demanen a $\mathcal O$ només per a fletxes des de preordres. Però $O$, $R$ i $P$ són discretes, i una fletxa d'una categoria $Z$ cap a una discreta passa, de manera única, per la discreta de les components connexes de $Z$, que és de $\mathcal O$. Per tant valen per a tot $Z$ si valen per a les discretes. En surten $\Ei$ i, com que $\mathcal O$ és plena, $\Eii$.
+
+Falla $\Eiii$. L'esbós de la categoria amb dos objectes i dues fletxes paral·leles diferents de l'un a l'altre és format per discretes, i és un esbós de $\mathcal O$. Si fos isomorf al d'unes dades d'un preordre, també ho seria a $\Cat(M)$, i la categoria seria un preordre.
+\end{proof}
+
+\subsubsection*{Bases petites}
+
+\begin{lema}\label{le:petites3}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item L'estructura d'un sol individu, on valen tots els àtoms, compleix tots els blocs llevat de $\Dd\de$.
+\item $\Cat(\cC_\omega)$ els compleix tots llevat de $\Nn\de$; $\Cat(\cC_{\omega\cup\{\omega\}})$, tots llevat de $\Pp\de$; i $\Cat(\cC_{V_{\omega+\omega}})$, tots llevat de $\SR\de$.
+\end{enumerate}
+\end{lema}
+\begin{proof}
+(i) L'únic individu és un objecte discret. Tota existència i tota unicitat s'hi compleixen, i això dona les lleis de categoria, $(\mathrm U_1)$, $\Ei$, $\Eii$, $\Eiii$, $\Pp\de$, $\Nn\de$ i $\AC\de$. $\SR\de$ es prova com al lema~\ref{le:petites}. Falla $\Dd\de$, perquè l'únic objecte té un punt.
+
+(ii) Pel teorema~\ref{th:cat} i els lemes~\ref{le:bases}, \ref{le:mides} i~\ref{le:torre}.
+\end{proof}
+
+\subsubsection*{Conjunts simètrics: l'elecció}
+
+Sigui $M$ un model de $\ZFC$. Raonem dins de $M$. Siguin $\mathbb A=\{(k,b):k\in\omega,\ b\in\{0,1\}\}$ un conjunt d'àtoms i $V(\mathbb A)$ l'univers cumulatiu sobre $\mathbb A$. És una classe definible de $M$: es pot representar amb codis, on els àtoms són les parelles $(0,(k,b))$ i els conjunts, les parelles $(1,y)$, amb $y$ un conjunt de codis. El grup $G=\prod_{k\in\omega}\mathbb Z/2$ actua sobre $\mathbb A$ per $g(k,b)=(k,b+g(k))$, i sobre $V(\mathbb A)$ per $gx=\{gy:y\in x\}$. Els conjunts \emph{purs}, construïts sense àtoms, són fixos. Sigui
+\[
+ G_n=\{g\in G:\ g(k)=0\text{ per a tot }k<n\}.
+\]
+Diem que $x$ té \emph{suport $n$} si $gx=x$ per a tot $g\in G_n$, i que té suport \emph{finit} si en té algun. Com que $G$ és abelià, si $x$ té suport $n$, $gx$ també. Tot element de $G$ és el seu invers.
+
+Sigui $\cS_G$ la categoria que té per objectes els conjunts $X\in V(\mathbb A)$ que tenen suport finit i tots els elements dels quals en tenen, i per fletxes les funcions entre aquests objectes amb graf de suport finit. No es demana res dels elements dels elements de $X$.
+
+Un suport $n$ d'una fletxa $f:X\to Y$ és un suport comú de $X$, de $Y$ i del graf de $f$. Si $X$ i $Y$ tenen suport $n$, això equival a demanar que $f(gx)=g\,f(x)$ per a tot $g\in G_n$. Cada $g\in G$ dona un automorfisme de $\cS_G$, que envia $X$ a $gX$ i $f$ a la funció $x\mapsto g\,f(gx)$. En particular, si un objecte, un element o una fletxa és l'únic que compleix una condició que es conserva per l'acció de $G_n$, té suport $n$. En direm \emph{l'argument d'unicitat}.
+
+\begin{lema}\label{le:simetric}
+$\cS_G$ compleix \textup{(S1)--(S3)}, $\Uu$, $\Dd$, $\Nn$ i $\Pp$, i no compleix $\AC$.
+\end{lema}
+\begin{proof}
+Tot element $x\in X$ és un punt: la funció constant de valor $x$, definida en un conjunt pur d'un element, té suport finit, perquè $x$ en té. D'aquí (S3). Els productes fibrats i les unions disjuntes de conjunts tenen suport finit, i les fletxes que en donen les propietats universals també, per l'argument d'unicitat. Hi ha un objecte buit, i d'aquí $\Dd$. El conjunt pur $\omega$ és un objecte de nombres naturals: una funció definida per recursió a partir de $x$ i $f$ té els suports comuns de $x$ i $f$.
+
+\emph{$\Pp$.} El conjunt de les parts de $X$ de suport finit és un objecte, i la relació de pertinença també. Una relació $D\subseteq X\times Y$ de suport finit correspon a $y\mapsto\{x:(x,y)\in D\}$, que té suport finit. Cada valor en té, perquè $y$ en té.
+
+\emph{$\AC$.} La projecció $q:\mathbb A\to\omega$, $q(k,b)=k$, és exhaustiva, i per tant epi. Suposem que té una secció $s$, de suport $n$. Sigui $s(n)=(n,b)$, i sigui $g$ amb $g(n)=1$ i $g(k)=0$ per a $k\neq n$. Llavors $g\in G_n$, i $(n,b)=s(gn)=g\,s(n)=(n,b+1)$, que és absurd.
+\end{proof}
+
+\begin{lema}\label{le:srsim}
+$\cS_G$ compleix totes les instàncies de $\SR$.
+\end{lema}
+\begin{proof}
+Fixem una instància. L'índex $I$, el terminal i els altres paràmetres són finits en nombre, i tenen un suport comú $N$. A partir d'ara $g$ i $h$ són de $G_N$. Identifiquem els punts d'$I$ amb els elements, i suposem $\mathrm H_1$ i $\mathrm H_2$.
+
+\emph{Pas 1. Tria.} Per a cada $i\in I$ triem una estructura $\mathcal X_i$ amb $\mathrm{BF}(\mathcal X_i)$ i $\varphi(i,\mathcal X_i)$, dins de $M$, com a la prova del teorema~\ref{th:setm}. La família $(\mathcal X_i)$ no té, en general, cap simetria, i els suports de les $\mathcal X_i$ no tenen per què ser acotats. Escrivim $x\in\mathcal X_i$ per dir que $x$ és un element de l'objecte $X_i$ o d'un dels $D_{j,i}$; cada un d'aquests conjunts es tracta per separat. Les aplicacions $\theta_{i,g}$, $\omega_{i,g}$ i $c_i$ que definim tot seguit depenen, doncs, també del conjunt $B$ on es llegeix $x$: si un mateix element pertany a dos d'aquests conjunts, s'han d'entendre com $\theta^B_{i,g}$, $\omega^B_{i,g}$ i $c^B_i$. No escrivim aquest índex. Com a tot aquest apartat, raonem dins de $M$: tenir suport finit vol dir tenir suport $n$ per a algun natural $n$ de $M$.
+
+\emph{Pas 2. Coherència.} L'acció de $g$ és un automorfisme de $\cS_G$ que fixa els paràmetres i envia el punt $gi$ al punt $i$. Per tant $g\,\mathcal X_{gi}$ és una estructura que compleix $\varphi$ sobre el mateix $i$ que $\mathcal X_i$. Per $\mathrm H_2$ hi ha un únic isomorfisme compatible $\theta_{i,g}:\mathcal X_i\to g\,\mathcal X_{gi}$. Sobre els $D_{j,i}$ també és únic, per la monicitat conjunta. Posem
+\[
+ \omega_{i,g}(x)=g\,\theta_{i,g}(x)\in\mathcal X_{gi}.
+\]
+Es compleixen dues propietats.
+\begin{enumerate}[label=(\arabic*)]
+\item $\omega_{i,gh}(x)=\omega_{gi,h}(\omega_{i,g}(x))$. En efecte, aplicant $g$ a $\theta_{gi,h}$ s'obté un isomorfisme compatible $g\,\mathcal X_{gi}\to gh\,\mathcal X_{hgi}$, que envia $y$ a $g\,\theta_{gi,h}(gy)$. Compost amb $\theta_{i,g}$ ha de ser $\theta_{i,gh}$, per la unicitat. Per tant $\omega_{i,gh}(x)=gh\cdot g\,\theta_{gi,h}(g\,\theta_{i,g}(x))=h\,\theta_{gi,h}(\omega_{i,g}(x))$.
+\item Si $g$ fixa $i$ i $\mathcal X_i$, llavors $\omega_{i,g}(x)=gx$, perquè la identitat és un isomorfisme compatible $\mathcal X_i\to g\,\mathcal X_{gi}=\mathcal X_i$.
+\end{enumerate}
+
+\emph{Pas 3. Codis.} Sigui $\kappa\mapsto t(\kappa)$ una funció exhaustiva d'un conjunt pur $\Lambda$ sobre el conjunt dels elements de totes les $\mathcal X_i$. No cal que tingui cap simetria. Per a $h\in G$ sigui $\hat h=\{(k,h(k)):k\in\omega\}\subseteq\mathbb A$. Es compleix $g\hat h=\widehat{gh}$. Per a $x\in\mathcal X_i$ definim
+\[
+ c_i(x)=\bigl\{(\hat h,\kappa)\ :\ h\in G_N,\ \kappa\in\Lambda,\ t(\kappa)=\omega_{i,h}(x)\bigr\}.
+\]
+És el registre de totes les imatges de $x$.
+\begin{enumerate}[label=(\arabic*),start=3]
+\item $g\,c_i(x)=c_{gi}(\omega_{i,g}(x))$. Com que $g(\hat h,\kappa)=(\widehat{gh},\kappa)$, $g\,c_i(x)$ és el conjunt dels $(\hat h,\kappa)$ amb $t(\kappa)=\omega_{i,gh}(x)$, i s'aplica (1).
+\item $c_i$ és injectiva a cada conjunt de $\mathcal X_i$. Si $c_i(x)=c_i(y)$, comparant les parelles en què $h$ és l'element neutre $0$ de $G$ surt $\omega_{i,0}(x)=\omega_{i,0}(y)$, i $\omega_{i,0}$ és bijectiva.
+\item $c_i(x)$ té suport finit. Sigui $m\ge N$ un suport d'$i$, de $\mathcal X_i$ i de $x$. Per a $g\in G_m$, (2) dona $\omega_{i,g}(x)=gx=x$, i (3), $g\,c_i(x)=c_i(x)$.
+\end{enumerate}
+
+\emph{Pas 4. La família estricta.} Sigui $\mathcal Y_i$ l'estructura que s'obté de $\mathcal X_i$ canviant cada element de $X_i$ i de cada $D_{j,i}$ pel seu codi. Els paràmetres no es toquen. Si $m\ge N$ és un suport d'$i$ i de $\mathcal X_i$, (2) i (3) donen $g\,c_i(x)=c_i(gx)$ per a $g\in G_m$. Per tant $c_i$ i els conjunts de codis tenen suport $m$, i $c_i$ és un isomorfisme de $\cS_G$ entre $\mathcal X_i$ i $\mathcal Y_i$. Pel teorema~\ref{th:inviso}, $\mathcal Y_i$ compleix $\varphi$ sobre $i$. Falta veure que les fletxes de les estructures són compatibles amb els $\omega_{i,g}$. Per a una coordenada variable és clar, perquè $\theta_{i,g}$ és un isomorfisme compatible. Per a una coordenada $a_i:D_{j,i}\to C$ cap a un objecte fix, la compatibilitat amb $g\,\mathcal X_{gi}$ dona $a_{gi}(\omega_{i,g}(x))=g\,a_i(x)$; que $C$ sigui fix no vol dir que $g$ en fixi els elements. Per (3) i aquestes igualtats,
+\[
+ g\,\mathcal Y_i=\mathcal Y_{gi}\qquad\text{per a tot }g\in G_N .
+\]
+És una igualtat, no un isomorfisme.
+
+\emph{Pas 5. La reunió.} Sigui $W=\{(i,y):i\in I,\ y\in Y_i\}$, amb les relacions reunides de la mateixa manera, i $p(i,y)=i$. Si $g\in G_N$, $g(i,y)=(gi,gy)$, i $gy$ és de $Y_{gi}$. Per tant $W$, les seves relacions i $p$ tenen suport $N$. Cada $(i,y)$ té suport finit, perquè $i$ i $y$ en tenen. El suport de $W$ és el dels paràmetres: no cal que els suports de les $\mathcal Y_i$ siguin acotats.
+
+La inclusió $y\mapsto(i,y)$ té suport finit i identifica $\mathcal Y_i$, amb totes les relacions, amb la fibra de $p$ en $i$. Les fletxes que demanen el producte fibrat i $\mathrm{Res}$ existeixen com a funcions i són úniques, i són de $\cS_G$ per l'argument d'unicitat. Les fletxes de cada component de $W$ són conjuntament injectives: una coordenada variable determina $i$, i ho són a cada fibra. Això és $\mathrm K$.
+\end{proof}
+
+\begin{lema}\label{le:ac3}
+$\Cat(\cS_G)$ compleix tots els blocs de $\Sigma_3$ llevat d'$\AC\de$.
+\end{lema}
+\begin{proof}
+Pel teorema~\ref{th:cat} i els lemes~\ref{le:simetric} i~\ref{le:srsim}.
+\end{proof}
+
+\subsection{La independència}
+
+\begin{teorema}\label{th:indep3}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Cap dels blocs $\Pp\de$, $\Dd\de$, $\Nn\de$ i $\SR\de$ no es dedueix dels altres dotze.
+\item Si $\ZFC$ té un model, tampoc cap dels altres nou.
+\end{enumerate}
+\smallskip\noindent En conseqüència, si $\ZFC$ és consistent, cap bloc de $\Sigma_3$ no es dedueix dels altres dotze.
+\end{teorema}
+\begin{proof}
+(a) és el lema~\ref{le:petites3}. (b) Si $\ZFC$ té un model, $\Sigma_3$ també, pel teorema~\ref{th:catm}, i s'apliquen els lemes~\ref{le:f1}, \ref{le:u1}, \ref{le:e1e2}, \ref{le:e3} i~\ref{le:ac3}.
+\end{proof}
+
+Lean certifica el teorema, sense cap hipòtesi de consistència, i que $\Sigma_3$ té un model. La matriu següent resumeix la prova. Els cinc blocs P, D, N, AC i SR són els relativitzats.
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llccccccccccccclll@{}}
+\toprule
+Bloc & Estructura & $A_1$ & $A_2$ & $A_5$ & $\Kb$ & U$_1$ & P & D & N & AC & SR & E1 & E2 & E3 & Prova & Hipòtesi\\
+\midrule
+$A_1$ & sense domini & $-$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & \ref{le:f1} & model de $\Sigma_3$\\
+$A_2$ & composta de més & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & \ref{le:f1} & model de $\Sigma_3$\\
+$A_5$ & domini no neutre & $+$ & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & \ref{le:f1} & model de $\Sigma_3$\\
+$\Kb$ & terna afegida & $+$ & $+$ & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & \ref{le:f1} & model de $\Sigma_3$\\
+\addlinespace
+$(\mathrm U_1)$ & constants canviades & $+$ & $+$ & $+$ & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & \ref{le:u1} & model de $\ZFC$\\
+$\Pp\de$ & $\Cat(\cC_{\omega\cup\{\omega\}})$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & \ref{le:petites3} & cap\\
+$\Dd\de$ & un individu & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & \ref{le:petites3} & cap\\
+$\Nn\de$ & $\Cat(\cC_\omega)$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & $+$ & \ref{le:petites3} & cap\\
+$\AC\de$ & $\Cat(\cS_G)$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & \ref{le:ac3} & model de $\ZFC$\\
+$\SR\de$ & $\Cat(\cC_{V_{\omega+\omega}})$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & $+$ & $+$ & $+$ & \ref{le:petites3} & cap\\
+$\Ei$ & $\Mar_\sharp$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & $+$ & $+$ & \ref{le:e1e2} & model de $\ZFC$\\
+$\Eii$ & $\Mar_\flat$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & $+$ & \ref{le:e1e2} & model de $\ZFC$\\
+$\Eiii$ & preordres & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & \ref{le:e3} & model de $\ZFC$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La primera columna diu quin bloc falla a cada fila. Les hipòtesis de l'última són suficients, i no provem que cap sigui necessària. Els certificats de Lean no en demanen cap a l'enunciat, perquè construeixen els models en una metateoria més forta (apartat~\ref{sec:certificacio}).
+
+La independència és per blocs. Per a $A_1$ i $A_5$ podem dir més.
+
+\begin{proposicio}[Les clàusules d'$A_1$ i $A_5$]\label{pr:clausules}
+Si $\Sigma_3$ té un model, cada una de les dues clàusules d'$A_1$, i cada una de les dues d'$A_5$, és independent dels altres dotze blocs junts amb l'altra clàusula del mateix bloc.
+\end{proposicio}
+\begin{proof}
+\emph{Dominis.} A les estructures del lema~\ref{le:f1} per a $A_1$ i $A_5$ només falla la clàusula dels dominis.
+
+\emph{Codominis.} Sigui $M$ un model de $\Sigma_3$, i $C_*$ un objecte. Per a cada objecte $C$ afegim un individu $k_C$, amb domini $C$ i codomini $k_{C_*}$, i les ternes $\Com(g,k_C,k_D)$ per a cada $g:D\to C$ de $M$, i cap més. El codomini de $k_C$ no és un objecte, perquè $k_{C_*}$ té domini $C_*$, i cap individu nou no és visible. Val $A_1$. Val $A_2$: un individu nou no és mai el primer factor d'una terna, cap individu no té per domini $k_{C_*}$, i $(g,k_C)$ té composta exactament quan $\Cod\,g=C$. Val $\Kb$: si una de les ternes $\Com(f,g,p)$ i $\Com(p,h,w)$ és nova, ho és només la segona, amb $h=k_C$, i serveix $q=k_B$, on $B=\Dom\,g$. Val la clàusula dels dominis d'$A_5$, per $\Com(C,k_C,k_C)$, i falla la dels codominis, perquè $k_C$ i $k_{C_*}$ no tenen composta. Si no donem cap codomini als individus nous, falla la clàusula dels codominis d'$A_1$ i valen les altres tres. Els blocs tipats valen pel lema~\ref{le:visibles3}.
+\end{proof}
+
+La mateixa prova val per a $\Sigma_2$, amb el lema~\ref{le:visibles}.
+
+\begin{observacio}[Els certificats]\label{ob:certificats3}
+A Lean, els blocs $(\mathrm U_1)$, $\Ei$, $\Eii$ i $\Eiii$ són predicats amb quantificadors només sobre individus, i no fórmules. Els cinc blocs relativitzats es llegeixen a l'estructura $\cC\de$ de l'observació~\ref{ob:dom-restringit}. Els contramodels són essencialment els d'aquest apartat, amb aquestes diferències. Per a $\SR\de$, la prova escrita fa servir $V_{\omega+\omega}$. Lean acota la mida dels conjunts mitjançant iteracions finites de l'operació de conjunt de les parts a partir dels naturals i aplica un argument de descens. En tots dos casos falla una instància de l'esquema que descriu una torre de conjunts de parts. Per a $\Eiii$ el teorema general en fa servir un altre, format per les discretes i els seus productes amb $\dd$ i $\tr$; el dels preordres té un certificat a part. Per a $A_1$, el testimoni que \Lean{Tretze.sepA1} obté de \Lean{CatS.Complet.tancatA1} fa fallar tant la clàusula dels dominis com la dels codominis. En la construcció del lema~\ref{le:f1} només falla la dels dominis. La separació de les clàusules de la proposició~\ref{pr:clausules} té un certificat propi, \Lean{Tretze.clausules}, a \Lean{CatSclausules.lean}. Les declaracions que reuneix \Lean{Tretze.independencia} són, en l'ordre de la matriu, \Lean{Tretze.sepA1}, \Lean{.sepA2}, \Lean{.sepA5}, \Lean{.sepK}, \Lean{.sepF3}, \Lean{.sepP}, \Lean{.sepD0}, \Lean{.sepN}, \Lean{.sepAC}, \Lean{.sepSR}, \Lean{.sepE1}, \Lean{.sepE2} i \Lean{.sepE3}, on \Lean{F3} i \Lean{D0} són els noms de $(\mathrm U_1)$ i de $\Dd\de$. El certificat dels preordres és \Lean{Tretze.sepE3Prim}.
+\end{observacio}
+
+
+\section{Les categories internes i el retorn amb constants}\label{sec:retorn}
+
+En aquest apartat provem que tot model de $\Sigma_3$ es recupera, llevat d'una equivalència amb constants, com la categoria de les categories internes de les seves discretes. Primer apliquem el teorema~\ref{th:cat} als models de $\Sigma_2$ i descrivim les constants de $\Cat(\cS)$.
+
+\subsection{\texorpdfstring{Les categories internes d'un model de $\Sigma_2$}{Les categories internes d'un model de Sigma 2}}
+
+\begin{teorema}\label{th:cats}
+Si $\cS$ és un model de $\Sigma_2$, $\Cat(\cS)$ és un model de $\Sigma_3$, i $\disc$ és una equivalència de $\cS$ en $\cD(\Cat(\cS))$.
+\end{teorema}
+\begin{proof}
+$\cS$ compleix (S1), perquè és un topos; (S2), pel lema~\ref{le:punts}(e), i (S3), pel teorema~\ref{th:punts}. S'aplica el teorema~\ref{th:cat}.
+\end{proof}
+
+Les constants de $\Cat(\cS)$ depenen de la tria del terminal i de les sumes. No les definim a $\cS$: n'hi ha prou que estiguin determinades llevat d'isomorfisme. De fet, cap de les tuples concretes que s'obtenen així per a les vuit constants no és definible sense paràmetres en l'estructura pura de $\cS$. Sigui $u$ l'automorfisme de $2\cdot T$, l'objecte dels objectes de $\dd$, que n'intercanvia les dues injeccions. L'aplicació que envia cada fletxa $f:X\to Y$ de $\cS$ a $u_X;f;u_Y$, on $u_X$ és $u$ si $X$ és $2\cdot T$ i la identitat si no, conserva $\Dom$, $\Cod$ i $\Com$, perquè $u;u$ és la identitat. És un automorfisme de $\cS$, i canvia la component d'objectes de la constant $0$, que és una de les dues injeccions. Sigui $K$ una llista de variables per a tres categories internes $K_1$, $K_2$ i $K_3$ i cinc functors, $z_0,z_1:K_1\to K_2$ i $z_\alpha,z_\beta,z_\gamma:K_2\to K_3$. Sigui $\mathrm{Const}(K)$ la fórmula que diu:
+\begin{itemize}
+\item que aquestes dades són categories internes i functors interns, amb les lleis C1--C5 i les condicions de functor com a guardes;
+\item que hi ha un terminal $T$ i, per a $n=1,2,3$, punts $o^n_0,\dots,o^n_{n-1}:T\to O_{K_n}$, diferents dos a dos, que són tots els punts d'$O_{K_n}$, i que, per a cada parella d'índexs, hi ha exactament un punt $a:T\to R_{K_n}$ amb $a;d_0=o^n_i$ i $a;d_1=o^n_j$ si $i\le j$, i cap si $i>j$;
+\item que $z_0$ i $z_1$ envien $o^1_0$ a $o^2_0$ i a $o^2_1$, i que $z_\alpha$, $z_\beta$ i $z_\gamma$ envien $(o^2_0,o^2_1)$ a $(o^3_0,o^3_1)$, a $(o^3_1,o^3_2)$ i a $(o^3_0,o^3_2)$.
+\end{itemize}
+És una conjunció finita, i és tipada: les igualtats són entre punts d'un mateix objecte. Les etiquetes $o^n_i$ es quantifiquen dins de la fórmula i no són paràmetres. Les condicions sobre els objectes determinen els functors, perquè a $K_2$ i a $K_3$ hi ha com a màxim una fletxa entre dos objectes i els punts separen les fletxes de $\cS$.
+
+
+\begin{lema}\label{le:kappa}
+Sigui $\cS$ un model de $\Sigma_2$. Les constants de $\Cat(\cS)$ compleixen $\mathrm{Const}$, i dues llistes que compleixen $\mathrm{Const}$ són assignacions isomorfes, tant a $\cS$ com a $\Cat(\cS)$.
+\end{lema}
+\begin{proof}
+Sigui $K_0$ la llista de les constants de $\Cat(\cS)$. Compleix $\mathrm{Const}$, perquè els punts de $n\cdot T$ són les $n$ injeccions, diferents dos a dos, pel lema~\ref{le:punts}(e) i inducció sobre $n$. Suposem que $K$ també compleix $\mathrm{Const}$. Les etiquetes donen bijeccions entre els punts dels objectes $O$ de $K_0$ i de $K$, i entre els dels objectes $R$. Pels lemes~\ref{le:punts}(d) i~(a), són isomorfismes de $\cS$. Commuten amb $d_0$, $d_1$ i $e$, perquè hi commuten sobre els punts. Per C2 hi ha una única fletxa entre els objectes $P$ compatible amb $p_1$ i $p_2$, i l'obtinguda amb els isomorfismes inversos n'és la inversa. Commuta amb $c$: sobre un punt de $P$, els dos resultats són fletxes amb els mateixos extrems, i només n'hi ha una. Tenim, doncs, isomorfismes de les tres categories internes amb totes les dades. Commuten amb els cinc functors sobre els punts, i per tant com a fletxes.
+\end{proof}
+
+
+\subsection{El retorn a les categories i els functors}
+
+Del costat de $\Sigma_2$, el retorn ja el tenim: $\disc$ és una equivalència de $\cS$ en $\cD(\Cat(\cS))$ (teorema~\ref{th:cats}). Ara partim d'un model de $\Sigma_3$. Recordem que $\Gamma_0$ és la llista formada per les lleis de categoria, $(\mathrm U_1)$, $\Ei$, $\Eii$ i $\Eiii$. Un \emph{punt} d'un objecte és aquí una fletxa que surt d'$\uu$.
+
+\begin{lema}\label{le:lectura}
+Sigui $\cC$ un model de $\Gamma_0$, i siguin $d$ i $d'$ dades d'$A$ i de $B$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Els punts d'$O$, de $R$ i de $P$ corresponen bijectivament a les fletxes d'$\uu$, de $\dd$ i de $\tr$ en $A$. Compondre aquestes fletxes amb $0$, $1$, $\alpha$, $\beta$ i $\gamma$ correspon a compondre els punts amb $d_0$, $d_1$, $p_1$, $p_2$ i $c$.
+\item Tota $f:A\to B$ indueix un únic homomorfisme $f_*=(f_0,f_1)$ de $\sk(d)$ en $\sk(d')$. Si $\rho$ és el punt de $R$ que correspon a $h:\dd\to A$, $\rho;f_1$ correspon a $h;f$, i el mateix val per a $O$ i per a $P$, amb l'acció $f_2$ de $f_*$ sobre $P$. Les identitats i la composició es conserven.
+\end{enumerate}
+\end{lema}
+\begin{proof}
+(a) Com que $\uu$ és terminal, $\dd$, amb $!$ i la identitat, és un producte d'$\uu$ i $\dd$, i el mateix val per a $\tr$. Com que $\uu$ és discret, les propietats universals de $r$, $a$ i $t$ amb $X=\uu$ donen les bijeccions: a $o:\uu\to O$ li correspon $o;r$; a $\rho:\uu\to R$, la fletxa $h_\rho=\langle\,!;\rho,\,\dd\rangle;a$; i a $k:\uu\to P$, la fletxa $\langle\,!;k,\,\tr\rangle;t$. Per la definició de $d_0$, $0;h_\rho=\langle\rho,0\rangle;a=\rho;d_0;r$. Per la de $p_1$, $\alpha;\langle\,!;k,\,\tr\rangle;t=\langle\,!;k,\alpha\rangle;t=\langle\,!;k;p_1,\,\dd\rangle;a$. Les altres són iguals.
+
+(b) Les propietats universals de $r'$, $a'$ i $t'$ donen fletxes úniques $f_0:O\to O'$, $f_1:R\to R'$ i $f_2:P\to P'$ amb $f_0;r'=r;f$, $(f_1\times\dd);a'=a;f$ i $(f_2\times\tr);t'=t;f$. Restringint la segona igualtat al llarg de $0$, $f_1;d'_0;r'=d_0;r;f=d_0;f_0;r'$, i per la unicitat $f_1;d'_0=d_0;f_0$. De la mateixa manera surten la compatibilitat amb $d_1$ i, per la condició sobre $e$, amb $e$; i, restringint la tercera al llarg d'$\alpha$, $\beta$ i $\gamma$, $f_2;p'_1=p_1;f_1$, $f_2;p'_2=p_2;f_1$ i $f_2;c'=c;f_1$. Per tant $(f_0,f_1)$ és un homomorfisme, i $f_2$ n'és l'acció sobre $P$. La correspondència amb els punts es llegeix a les definicions, i l'última afirmació surt de la unicitat.
+\end{proof}
+
+\begin{lema}\label{le:esbint}
+Sigui $\cC$ un model de $\Sigma_3$. Els esbossos de $\cC$ són exactament les categories internes de $\cD(\cC)$, i els homomorfismes, els functors interns.
+\end{lema}
+\begin{proof}
+Per la proposició~\ref{pr:discretes}, $\cD(\cC)$ és un model de $\Sigma_2$, i té límits finits, que pel lema~\ref{le:planes}(e) també ho són a $\cC$. Sigui $(O,R,P,\dots)$ un esbós. El producte fibrat de $d_1$ i $d_0$ calculat a $\cD(\cC)$ ho és a $\cC$, i és isomorf a $P$. Per tant $P$ és discret, i les lleis valen a $\cD(\cC)$.
+
+Recíprocament, considerem una categoria interna de $\cD(\cC)$. C2 val a $\cC$ pel mateix motiu. C1, C3 i C4 són igualtats entre fletxes de discretes. Per a C5, sigui $L$ el límit, a $\cD(\cC)$, de les ternes consecutives. Una terna consecutiva $x,y,z:Z\to R$ de $\cC$ es factoritza per $L$, i les dues compostes de C5 són les d'$L$ precedides d'aquesta factorització. Són iguals, perquè C5 val per a $L$. Els homomorfismes i els functors interns compleixen les mateixes igualtats.
+\end{proof}
+
+Diem que una equivalència $E:\cC\to\cC'$ entre models de $\Sigma_3$ és \emph{amb constants} si la imatge per $E$ de l'assignació de les vuit constants de $\cC$ és isomorfa a la de $\cC'$. La composta de dues equivalències amb constants ho és, i també ho és tota quasiinversa d'una equivalència amb constants, perquè la unitat i la counitat en transporten les assignacions. No tota equivalència entre dos models així enllaçats és amb constants: per a un model $M$ de $\ZFC$, el pas a la categoria oposada és una autoequivalència de $\Cat(M)$, i l'únic isomorfisme de $\dd^{\mathrm{op}}$ en $\dd$ n'intercanvia els dos extrems, de manera que no pot respectar alhora les constants $0$ i $1$. Isbell ja observa el paper de les constants en el problema de l'orientació \cite{isbell}. Pels teoremes~\ref{th:inviso} i~\ref{th:inveq}, dos models enllaçats per una equivalència amb constants satisfan les mateixes sentències tipades de $L_3$.
+
+\begin{teorema}\label{th:retornC}
+Si $\cC$ és un model de $\Sigma_3$, hi ha una equivalència amb constants de $\cC$ en $\Cat(\cD(\cC))$.
+\end{teorema}
+\begin{proof}
+Per a formar $\Cat(\cD(\cC))$ prenem $\uu$ com a terminal de $\cD(\cC)$. Pel lema~\ref{le:kappa}, una altra tria del terminal o de les sumes només canvia les constants per unes d'isomorfes.
+
+\emph{L'equivalència.} Per $\Ei$ triem, a la metateoria, unes dades $d_A$ de cada objecte $A$. Posem $S(A)=\sk(d_A)$ i $S(f)=f_*$. Pels lemes~\ref{le:lectura}(b) i~\ref{le:esbint}, $S$ és un functor de $\cC$ en $\Cat(\cD(\cC))$. És ple i fidel, perquè, per $\Eii$, tot homomorfisme de $\sk(d_A)$ en $\sk(d_B)$ és $f_*$ per a una única $f$. És essencialment exhaustiu: per $\Eiii$, tot esbós és isomorf a $\sk(d)$, per a unes dades $d$ d'algun objecte $A$, i $\sk(d)$ és isomorf a $\sk(d_A)$ per l'homomorfisme que indueix la identitat d'$A$.
+
+\emph{Les constants.} Escrivim $\uu'$, $\dd'$, $\tr'$, $0'$, $1'$, $\alpha'$, $\beta'$ i $\gamma'$ per a les constants de $\Cat(\cD(\cC))$. La categoria interna $\disc(\uu)$ és $\uu'$, que és terminal. Per~\eqref{eq:rep} amb $B=\uu$, les fletxes d'$\uu'$, de $\dd'$ i de $\tr'$ en una categoria interna $X$ corresponen, de manera natural en $X$, als punts d'$O_X$, de $R_X$ i de $P_X$; i compondre amb $0'$, $1'$, $\alpha'$, $\beta'$ i $\gamma'$ correspon a compondre els punts amb $d_0$, $d_1$, $p_1$, $p_2$ i $c$. Siguin $J$ una de les tres constants $\uu$, $\dd$ i $\tr$, i $J'$ la constant interna corresponent. Pel lema~\ref{le:lectura}, les fletxes $J\to A$ de $\cC$ corresponen als mateixos punts d'$S(A)$, i tenim una bijecció natural en $A$,
+\[
+ \Phi_{J,A}:\cC(J,A)\to\mathrm{Hom}(J',S(A)).
+\]
+Posem $v_J=\Phi_{J,J}(J)$, la imatge de la identitat. Per naturalitat, $\Phi_{J,A}(f)=v_J;S(f)$. Com que $S$ és ple i fidel, precompondre amb $v_J$ és una bijecció de $\mathrm{Hom}(S(J),S(A))$ en $\mathrm{Hom}(J',S(A))$ per a tot $A$. Com que tot objecte de $\Cat(\cD(\cC))$ és isomorf a algun $S(A)$, ho és per a tot codomini. Pel lema de Yoneda, $v_J:J'\to S(J)$ és un isomorfisme.
+
+Falta veure que aquests isomorfismes respecten les cinc fletxes. Sigui $\theta:J\to K$ una de les constants $0$, $1$, $\alpha$, $\beta$ i $\gamma$, i $\theta':J'\to K'$ la fletxa interna corresponent. Compondre amb $\theta$ i compondre amb $\theta'$ corresponen a la mateixa operació sobre els punts. Per tant, per a tota $h:K\to A$,
+\[
+ \Phi_{J,A}(\theta;h)=\theta';\Phi_{K,A}(h).
+\]
+Amb $A=K$ i $h$ la identitat, $v_J;S(\theta)=\theta';v_K$. Les tres fletxes $v_J$ formen, doncs, un isomorfisme d'assignacions.
+\end{proof}
+
+La prova no necessita saber abans quants punts té $\dd$, ni quina n'és l'orientació: les constants queden determinades pel que representen. El patró dels dos retorns té antecedents. Blanc i Donnadieu presenten el seu axioma com una equivalència entre l'univers de la teoria i la metacategoria dels esbossos \cite[introducció]{blancdonnadieu}. Per a la teoria elemental de la 2-categoria de les categories petites, sense substitució, Hughes i Miranda proven que $\mathcal E$ és un model d'$\ETCS$ si i només si $\Cat(\mathcal E)$ ho és de la seva teoria, amb $\mathcal E$ equivalent a les discretes de $\Cat(\mathcal E)$, i que tot model $\mathcal K$ d'aquesta és 2-equivalent a les categories internes de les seves discretes \cite[teorema~9.3, p.~226--227]{hughesmiranda}. La reconstrucció hi surt de la caracterització de Bourke de les 2-categories de categories internes \cite[proposició~3.1, p.~206]{hughesmiranda}. Els teoremes~\ref{th:cat}, \ref{th:cats} i~\ref{th:retornC} en són l'anàleg per a una teoria de primer ordre de la categoria dels functors, sense 2-cel·les. Hi són específics tres punts: la hipòtesi (S1)--(S3) i la transferència de cada bloc per separat, al teorema~\ref{th:cat}; l'esquema de substitució; i, al teorema~\ref{th:retornC}, el control de les vuit constants, que demana tres isomorfismes d'objectes compatibles amb les cinc cares, i no només una equivalència.
+
+
+\section{Una altra presentació de la fonamentació per categories i functors}\label{sec:fiii}
+
+La monografia de què parteix aquest treball \cite{perello} axiomatitza la fonamentació per categories i functors d'una altra manera: demana construccions a la categoria ambient, i no les propietats de les discretes. En això s'assembla a la teoria de Blanc i Donnadieu \cite{blancdonnadieu}, que també demana límits i colímits finits i exponencials a tota la categoria.
+
+\begin{definicio}\label{def:fiii}
+$\Fiii$ és la teoria en el llenguatge $L_3$ que té per axiomes:
+\begin{description}[leftmargin=4.6em,labelwidth=4em,labelsep=.6em]
+\item[F1] $A_1$, $A_2$, $A_5$ i $\Kb$.
+\item[F2] Les constants tenen els tipus de la definició~\ref{def:tipada}.
+\item[F3] $\uu$ és terminal.
+\item[F4] $1;\alpha=0;\beta$, $\ 0;\gamma=0;\alpha$ i $1;\gamma=1;\beta$.
+\item[F5] Tot parell d'objectes té producte.
+\item[F6] Tot parell de fletxes paral·leles té equalitzador.
+\item[(X)] Tot parell d'objectes té exponencial.
+\item[(CF)] Hi ha objecte inicial, tot parell d'objectes té suma i tot parell de fletxes paral·leles té coigualador.
+\item[(O)] $0\ne1$.
+\item[]\hspace*{-\labelsep}$\Ei$, $\Eii$, $\Eiii$, $\AC\de$ i $\SR\de$.
+\end{description}
+\end{definicio}
+
+Amb els tipus de F2, tots els altres axiomes, llevat de F1, equivalen a sentències tipades.
+
+A la monografia, la segona condició de $\mathrm{Lliga}$ s'escriu amb la igualtat de compostes $[m;\varrho'=j;x]_{Y,\tr}$ de l'apèndix~\ref{ap:literal}, i no amb l'existència d'una composta comuna, com a l'apèndix~\ref{ap:sigma3}. Sobre F1 i F2 les dues formes són equivalents. En efecte, per F2 tenim $x:\dd\to\tr$, per a $x$ igual a $\alpha$, $\beta$ o $\gamma$. Com que $m:Y\to Q'$, $\varrho':Q'\to\tr$ i $j:Y\to\dd$, per F1 les compostes $m;\varrho'$ i $j;x$ existeixen, són úniques i van de $Y$ a $\tr$. Tant la igualtat de compostes com l'existència d'una $q:Y\to\tr$ amb $\Com(m,\varrho',q)$ i $\Com(j,x,q)$ diuen que coincideixen. Per tant $\Fiii$ és la mateixa teoria amb l'una forma o amb l'altra. A $\Sigma_3$ fem servir la forma existencial al lema~\ref{le:tipus}, per deduir F2 sense pressuposar els tipus de les constants.
+
+\begin{proposicio}\label{pr:s3fiii}
+Tot model de $\Sigma_3$ és un model de $\Fiii$.
+\end{proposicio}
+\begin{proof}
+Sigui $\cC$ un model de $\Sigma_3$ i posem $\cS=\cD(\cC)$. F1, F3, $\Ei$, $\Eii$, $\Eiii$, $\AC\de$ i $\SR\de$ són blocs de $\Sigma_3$, i F2 és el lema~\ref{le:tipus}. Per la proposició~\ref{pr:discretes} i el corol·lari~\ref{co:etcs}, $\cS$ és un topos elemental no degenerat amb objecte de nombres naturals. Pel teorema~\ref{th:retornC}, hi ha una equivalència amb constants de $\cC$ en $\Cat(\cS)$. Pels teoremes~\ref{th:inviso} i~\ref{th:inveq} i l'observació~\ref{ob:tipus-constants}, n'hi ha prou de verificar F4, F5, F6, (X), (CF) i (O) a $\Cat(\cS)$.
+
+F4 val per la definició de les cares. Les dues inclusions del terminal a la suma de dues còpies són diferents per disjunció i no-degeneració, i això dona (O). Els productes i els equalitzadors de categories internes es calculen sobre els objectes i les fletxes, amb les operacions induïdes. La categoria interna inicial té inicials per objecte d'objectes i per objecte de fletxes. Les sumes binàries es calculen també component a component, perquè les sumes de la base són disjuntes i estables per canvi de base.
+
+Per a (X) apliquem el teorema~4.1 de Hughes i Miranda \cite[p.~208]{hughesmiranda}, ja que $\cS$ té límits finits i és cartesianament tancada. Per completar (CF) ens calen els coigualadors ordinaris dels functors interns. Hughes i Miranda els construeixen en la prova del teorema~5.2 de \cite{hmcolimits}. Aquell teorema demana que la base sigui extensiva, que tingui productes fibrats i coigualadors estables per canvi de base, i que el functor d'oblit de les categories internes als grafs interns tingui adjunt per l'esquerra. Un topos elemental és extensiu i té colímits finits. Com que és localment cartesianament tancat, el canvi de base entre categories sobre objectes té adjunt per la dreta i, per tant, conserva els coigualadors. L'objecte de nombres naturals proporciona els objectes de llistes parametritzats que s'utilitzen per construir la categoria interna lliure sobre un graf intern \cite[versió d'arXiv, observació~5.3 i §7.2.4, p.~16 i~24]{hmcolimits}.
+
+Si es fixen els productes fibrats per definir les categories internes, oblidar la tria de $P$ de cada tupla i transportar la composició per l'isomorfisme canònic dona una equivalència amb la categoria ordinària emprada en aquests resultats. En efecte, els functors interns continuen essent les mateixes parelles de fletxes i tota categoria amb el producte fibrat fixat és una de les nostres tuples.
+\end{proof}
+
+Una part té certificat. La declaració \Lean{CAF.Suficient.redundanciaFons} diu que en tot model de $\Gamma$ valen F2, F4, F5 i F6. La declaració \Lean{CAF.Suficient.zeroNoU} diu que, si a més hi val $\Dd\de$, també val (O). La prova que acabem de donar no necessita construir cap model de $\ZFC$.
+
+Per al recíproc cal veure que les discretes d'un model $\cC$ de $\Fiii$ compleixen $\Pp$, $\Dd$ i $\Nn$. Per a la seva teoria, Blanc i Donnadieu proven que les discretes formen un topos ben apuntat \cite[cap.~IV]{blancdonnadieu} amb un objecte de nombres naturals \cite[cap.~VI]{blancdonnadieu}. Les proposicions següents en són l'anàleg per a $\Fiii$. A diferència d'aquella teoria, $\Fiii$ no té entre els axiomes que $\dd$ sigui generador, i la separació per punts hi demana un argument propi (proposició~\ref{pr:puntsfiii}). Observem que $\cC$ és un model de $\Gamma_0$, i que hi podem fer servir els lemes~\ref{le:planes} i~\ref{le:lectura}.
+
+\begin{lema}\label{le:limcolim}
+Sigui $\cC$ un model de $\Fiii$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Un límit finit de discretes, calculat a $\cC$, és discret, i és el límit a $\cD(\cC)$. El mateix val per als colímits finits.
+\item Sigui $\mathbb B$ una suma d'$\uu$ amb $\uu$, amb injeccions $\bot$ i $\top$. Per a tot objecte $X$, $X\times\mathbb B$ és una suma de $X$ amb $X$, amb injeccions $\iota_\bot=\langle X,\,!;\bot\rangle$ i $\iota_\top=\langle X,\,!;\top\rangle$. En particular, $\mathbb B\times\mathbb B$ i $\mathbb B\times\mathbb B\times\mathbb B$ són sumes de quatre i de vuit còpies d'$\uu$, i les injeccions són les parelles i les ternes formades amb $\bot$ i $\top$.
+\end{enumerate}
+\end{lema}
+\begin{proof}
+(a) $\uu$ és discret. Una fletxa de $\dd$ en un producte de discretes té components constants, és a dir, que passen per $\uu$, i és constant. Si $m:E\to X$ és un equalitzador i $X$ és discreta, per a $h:\dd\to E$ tenim $h;m=\,!;0;h;m$, i $h=\,!;0;h$ perquè $m$ és mònica. Sigui ara $Q$ el colímit d'un diagrama finit de discretes, amb fletxes $j_i:D_i\to Q$, i sigui $r:O_Q\to Q$ part d'unes dades de $Q$. Com que les $D_i$ són discretes, $j_i=j'_i;r$ per a unes úniques $j'_i$, que per la unicitat formen un cocon. Hi ha $k:Q\to O_Q$ amb $j_i;k=j'_i$. Llavors $j_i;k;r=j_i$ per a tot $i$, i $k;r=Q$. També $r;k;r=r$, i per la unicitat $r;k=O_Q$. Per tant $Q\cong O_Q$ és discret. Les propietats universals valen entre tots els objectes, i en particular entre els discrets.
+
+(b) Per (X), multiplicar per $X$ té adjunt per la dreta, i conserva les sumes.
+\end{proof}
+
+Sigui $\mathrm{maj}:\mathbb B\times\mathbb B\times\mathbb B\to\mathbb B$ la fletxa que envia cada terna de $\bot$ i $\top$ al valor que hi surt més vegades. Per a tot objecte $Z$ i tots $n,n':Z\to\mathbb B$,
+\begin{equation}\label{eq:maj}
+ \mathrm{maj}(n,n,n')=n,\qquad\mathrm{maj}(n,n',n')=n',\qquad\mathrm{maj}(n,n',n)=n .
+\end{equation}
+En efecte, cada membre és $\langle n,n'\rangle$ seguit d'una fletxa fixa de $\mathbb B\times\mathbb B$ en $\mathbb B$, i les dues fletxes fixes de cada igualtat coincideixen sobre les quatre injeccions. No suposem que $\bot$ i $\top$ siguin diferents, ni que siguin tots els punts de $\mathbb B$.
+
+\begin{proposicio}[Separació per punts a $\Fiii$]\label{pr:puntsfiii}
+En un model $\cC$ de $\Fiii$, dues fletxes paral·leles entre discretes que coincideixen sobre els punts són iguals.
+\end{proposicio}
+\begin{proof}
+\emph{Fletxes cap a $\mathbb B$.} Sigui $X$ una discreta, i siguin $n,n':X\to\mathbb B$ iguals sobre els punts. Sigui $R\hookrightarrow X\times\mathbb B$ l'equalitzador de $\langle\pi_1;n,\pi_2,\pi_1;n'\rangle;\mathrm{maj}$ i $\pi_2$. En termes d'elements generalitzats de domini arbitrari,
+\[
+ R=\{(x,p)\in X\times\mathbb B:\ \mathrm{maj}(n(x),p,n'(x))=p\}.
+\]
+Sigui $\delta:R\to X$ la restricció de la primera projecció. $R$ és discreta. Si $(x,p)$ és un punt de $R$, $n(x)=n'(x)$, i per~\eqref{eq:maj}, $p=n(x)$. Per tant $\delta$ és injectiva sobre els punts. Com que $\cD(\cC)$ té límits finits, s'aplica el lema~\ref{le:mono}, i $\delta$ és mònica a $\cD(\cC)$. Per~\eqref{eq:maj}, $\langle X,n\rangle$ i $\langle X,n'\rangle$ es factoritzen per $R$, i donen dues seccions de $\delta$. Són iguals, i $n=n'$.
+
+\emph{El cas general.} Siguin $u,v:X\to Y$ iguals sobre els punts, i $m:E\to X$ el seu equalitzador. Sigui $q:X\times\mathbb B\to Q$ el coigualador de $m;\iota_\bot$ i $m;\iota_\top$. $E$, $X\times\mathbb B$ i $Q$ són discretes, i $q$ és també el coigualador a $\cD(\cC)$ (lema~\ref{le:limcolim}(a)). Per tant $q$ és epi a $\cD(\cC)$, que és el que demana $\AC\de$, i hi ha $s:Q\to X\times\mathbb B$ amb $s;q=Q$. Sigui $\pi_1$ la projecció sobre $X$. Com que $\iota_\bot;\pi_1=\iota_\top;\pi_1=X$, hi ha $\nabla:Q\to X$ amb $q;\nabla=\pi_1$. Per a $b$ igual a $\bot$ o a $\top$, posem $j_b=\iota_b;q$. Llavors $j_b;\nabla=X$, i $j_b;s;\pi_1=j_b;s;q;\nabla=X$. Per tant $j_b;s=\langle X,n_b\rangle$ per a una $n_b:X\to\mathbb B$.
+
+Tot punt $x$ de $X$ es factoritza per $m$, i per tant $x;j_\bot=x;j_\top$ i $n_\bot(x)=n_\top(x)$. Pel primer cas, $n_\bot=n_\top$. Així $j_\bot;s=j_\top;s$, i component amb $q$, $j_\bot=j_\top$. Pel lema~\ref{le:limcolim}(b) hi ha $w:X\times\mathbb B\to Y$ amb $\iota_\bot;w=u$ i $\iota_\top;w=v$. Com que $m;u=m;v$, hi ha $h:Q\to Y$ amb $q;h=w$. Finalment, $u=j_\bot;h=j_\top;h=v$.
+\end{proof}
+
+L'elecció, aplicada a un quocient, decideix aquí una igualtat. És la idea de la prova de Diaconescu \cite[p.~176--178]{diaconescu}.
+
+\begin{lema}\label{le:puntsD}
+Sigui $\cC$ un model de $\Fiii$. L'objecte inicial $O$ no té punts, i els apartats \textup{(a)}, \textup{(b)}, \textup{(c)} i \textup{(d)} del lema~\ref{le:punts} valen a $\cD(\cC)$. A més, $\bot\ne\top$, i $\mathbb B$ no té cap altre punt.
+\end{lema}
+\begin{proof}
+Sigui $z$ l'única fletxa $O\to\uu$. Les fletxes $z;0$ i $z;1$ són iguals, perquè surten d'$O$. Si $p:\uu\to O$ fos un punt, $p;z$ seria la identitat, i tindríem $0=p;z;0=p;z;1=1$, contra (O).
+
+$\cD(\cC)$ té límits finits, inicial i terminal (lema~\ref{le:limcolim}), els punts hi separen les fletxes (proposició~\ref{pr:puntsfiii}) i hi valen $\AC$ i $\SR$ (lema~\ref{le:relativitzacio}). La prova de (a) només fa servir la separació i $\AC$. Per a (b), si $X$ no té punts, $O\to X$ és bijectiva sobre els punts, i per (a) és un isomorfisme. La prova de (c) només fa servir (a), $\SR$, els productes fibrats, i que hi ha terminal i un inicial sense punts. La de (d), a més, els productes.
+
+Sigui $m:B\to\mathbb B$ la part que té per punts $\bot$ i $\top$. Hi ha $k:\mathbb B\to B$ amb $\bot;k;m=\bot$ i $\top;k;m=\top$. Per tant $k;m$ és la identitat de $\mathbb B$, i tot punt de $\mathbb B$ és de $B$. La fletxa $\mathbb B\to\dd$ que envia $\bot$ a $0$ i $\top$ a $1$ mostra, amb (O), que $\bot\ne\top$.
+\end{proof}
+
+\begin{proposicio}\label{pr:partsfiii}
+En tot model de $\Fiii$ valen $\Dd\de$ i $\Pp\de$.
+\end{proposicio}
+\begin{proof}
+$\Dd\de$: tot terminal de $\cD(\cC)$ és isomorf a $\uu$, i $O$ no té punts.
+
+$\Pp\de$: $\cD(\cC)$ té límits finits. Té exponencials: siguin $X$ i $Y$ discretes, $F$ el seu exponencial a $\cC$ i $r:O_F\to F$ part d'unes dades de $F$. Per a una discreta $W$, les fletxes $W\to O_F$ corresponen a les fletxes $W\to F$, i aquestes a les $W\times X\to Y$. Per tant $O_F$, amb l'avaluació $O_F\times X\to F\times X\to Y$ que s'obté de $r$, és l'exponencial a $\cD(\cC)$. Té classificador: sigui $m:S\to Z$ mònica. Pel lema~\ref{le:puntsD} hi ha una única $\chi:Z\to\mathbb B$ que val $\top$ sobre els punts de $S$ i $\bot$ sobre els altres. La imatge inversa de $\top$ per $\chi$ té els mateixos punts que $S$, i hi és igual com a subobjecte. Una altra $\chi'$ amb aquesta propietat val $\top$ exactament sobre els punts de $S$. Com que $\mathbb B$ només té dos punts, coincideix amb $\chi$ sobre els punts, i $\chi'=\chi$. Una categoria amb límits finits, exponencials i classificador és un topos \cite[p.~161--162]{mm}, i s'aplica la proposició~\ref{pr:topos}.
+\end{proof}
+
+\begin{proposicio}\label{pr:natsfiii}
+En tot model de $\Fiii$ val $\Nn\de$.
+\end{proposicio}
+\begin{proof}
+La idea d'obtenir els naturals a partir del coigualador dels dos extrems de $\dd$ ve de Lawvere \cite[p.~6]{lawvere66}. Blanc i Preller obtenen un sistema de Peano a la teoria $\mathrm{BT}'$, que inclou el principi de descripció $\mathrm{CDT}'$ \cite[teorema~4, p.~17--18]{blancpreller}. Coigualar els dos endofunctors constants de $\dd$ equival a coigualar-ne els extrems, perquè l'única fletxa $\dd\to\uu$ té una secció. Blanc i Donnadieu duen a terme la construcció en la seva teoria \cite[cap.~VI, p.~165--168, especialment p.~167]{blancdonnadieu}. Aquí prenem la part mínima dels llaços que conté la identitat i és estable per composició amb el generador. Per construir la recursió amb valors a $A$ fem servir el monoide intern dels endomorfismes d'$A$. Podem suposar que el terminal de l'enunciat és $\uu$.
+
+\emph{Construcció.} Sigui $q:\dd\to Q$ el coigualador de $0$ i $1$, i siguin $d$ unes dades de $Q$. No cal que $Q$ sigui discret. Pel lema~\ref{le:lectura}(a), $q$ correspon a un punt $g$ de $R_Q$, i $0;q=1;q$ diu que $g;d_0$ i $g;d_1$ són un mateix punt $o$ d'$O_Q$. Sigui $\ell:L\to R_Q$ la part dels punts $x$ amb $x;d_0=x;d_1=o$. Tant $g$ com la identitat $\varepsilon=o;e$ es factoritzen per $\ell$. Denotem per $g_L,\varepsilon_L:\uu\to L$ els únics punts amb $g_L;\ell=g$ i $\varepsilon_L;\ell=\varepsilon$. Dos punts $x$ i $y$ de $L$ determinen un punt de $P_Q$ per C2, i per C3 la composta, primer $x$ i després $y$, és un punt de $L$, que escrivim $x\cdot y$. Pel lema~\ref{le:punts}(d), que val pel lema~\ref{le:puntsD}, hi ha una fletxa $s_L:L\to L$ amb $s_L(x)=x\cdot g_L$.
+
+Sigui $m:N\to L$ la part dels punts que pertanyen a tota part de $L$ que conté $\varepsilon_L$ i és estable per $s_L$. La condició és tipada, i $N$ té aquestes dues propietats. Per tant hi ha un punt $z:\uu\to N$ i una fletxa $s_N:N\to N$ amb
+\[
+ z;m=\varepsilon_L,\qquad s_N;m=m;s_L .
+\]
+Provem que $(N,z,s_N)$ és un objecte de nombres naturals de $\cD(\cC)$. Siguin $A$ una discreta, $a$ un punt d'$A$ i $t:A\to A$.
+
+\emph{Un monoide.} Sigui $E_A$ l'exponencial d'$A$ en $A$ a $\cD(\cC)$. Els seus punts corresponen a les fletxes $A\to A$. Sigui $\mu:E_A\times E_A\to E_A$ la transposada de l'avaluació iterada, de manera que $\mu(x,y)(b)=y(x(b))$, i sigui la unitat la transposada de la identitat d'$A$. Amb $O=\uu$, $R=E_A$, $P=E_A\times E_A$, aquesta unitat i $\mu$ tenim un esbós. C2 val perquè el producte de discretes ho és a $\cC$. C1, C3 i C4 són igualtats entre fletxes de discretes i es comproven sobre els punts. Les ternes de C5, amb qualsevol domini, es factoritzen per $E_A\times E_A\times E_A$, on la llei es comprova sobre els punts. Per $\Eiii$ hi ha un objecte $Y$ amb unes dades $d'$ i un isomorfisme de $\sk(d')$ amb aquest esbós, amb component $\varphi_R:R_{d'}\to E_A$. Siguin $k$ el punt de $R_{d'}$ que correspon a $t$, i $h:\dd\to Y$ la fletxa que correspon a $k$.
+
+\emph{Existència.} $Y$ té un sol punt, perquè $O_{d'}\cong\uu$. Per tant $0;h=1;h$, i hi ha $w:Q\to Y$ amb $q;w=h$. Sigui $w_*=(w_0,w_1)$ l'homomorfisme que indueix. Pel lema~\ref{le:lectura}(b), $g;w_1=k$. Posem
+\[
+ \eta=\ell;w_1;\varphi_R:L\to E_A .
+\]
+$\eta$ envia $g_L$ a $t$. Com que $w_*$ i l'isomorfisme d'esbossos són compatibles amb $e$ i amb $c$, $\eta$ envia $\varepsilon_L$ a la identitat d'$A$ i conserva la composició. En particular, $\eta(s_L(x))=\mu(\eta(x),t)$ per a tot punt $x$ de $L$. Sigui $u:N\to A$ la fletxa que s'obté avaluant $\eta(m(x))$ en $a$. Llavors $z;u=a$, i sobre els punts,
+\[
+ u(s_N(x))=\eta(s_L(m(x)))(a)=t\bigl(\eta(m(x))(a)\bigr)=t(u(x)).
+\]
+Per la separació, $s_N;u=u;t$.
+
+\emph{Unicitat.} Suposem que $u'$ compleix les mateixes equacions, i sigui $i:E\to N$ l'equalitzador d'$u$ i $u'$. La composta $i;m$ és una part de $L$. Conté $\varepsilon_L$, perquè $z;u=a=z;u'$, i és estable per $s_L$, perquè si $u(x)=u'(x)$, $u(s_N(x))=t(u(x))=u'(s_N(x))$. Per la definició de $N$, tot punt de $N$ és d'$E$. Per la separació, $u=u'$.
+\end{proof}
+
+En els models de McLarty, el coigualador dels dos extrems de $\dd$ depèn de l'ambient \cite[§10, p.~1258]{mclartycat}. En la subcategoria plena definida per $u^n=1$ per a tot endomorfisme $u$, amb $n\ge1$ fix, és $\mathbb Z/n\mathbb Z$; el cas $n=1$ dona el terminal. Quan només es demana que tots els endomorfismes siguin invertibles, és $\mathbb Z$. McLarty afirma també que, si es postula un topos no trivial com a objecte de la teoria, s'obté el monoide additiu dels naturals \cite[§11, p.~1259]{mclartycat}. A la proposició~\ref{pr:natsfiii} deduïm la propietat de recursió a les discretes de $\Fiii$ a partir de la part mínima dels llaços. En el marc bidimensional, Hughes i Miranda dedueixen l'existència d'un objecte de nombres naturals a la base $\mathcal E$ si $\Cat(\mathcal E)$ és cartesianament tancada i té $2$-colímits finits \cite[corol·lari~6.3, p.~18 de la versió d'arXiv]{hmcolimits}.
+
+\begin{teorema}\label{th:fiii}
+$\Fiii$ i $\Sigma_3$ tenen els mateixos models. Per tant, $T_3=\mathrm{Cn}(\Fiii)$.
+\end{teorema}
+\begin{proof}
+Un sentit és la proposició~\ref{pr:s3fiii}. Per a l'altre, sigui $\cC$ un model de $\Fiii$. $(\mathrm U_1)$ és F3; les quatre lleis de categoria, $\Ei$, $\Eii$, $\Eiii$, $\AC\de$ i $\SR\de$ són axiomes de $\Fiii$; i $\Pp\de$, $\Dd\de$ i $\Nn\de$ són les proposicions~\ref{pr:partsfiii} i~\ref{pr:natsfiii}.
+\end{proof}
+
+Les dues presentacions reparteixen la feina de manera diferent. A $\Sigma_3$, els blocs relativitzats són els de $\Sigma_2$, i els productes, els exponencials i els colímits finits de la categoria ambient són teoremes. A $\Fiii$ passa al revés: les parts i l'infinit de les discretes surten dels exponencials i dels colímits. El teorema~\ref{th:indep3}, per si sol, no estableix la independència dels axiomes de la segona presentació.
+
+\begin{proposicio}[El paper d'$\Eiii$ a $\Fiii$]\label{pr:e3fiii}
+Sigui $\mathcal B$ la llista de la definició~\ref{def:fiii} sense $\Eiii$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Hi ha un model de $\mathcal B$ on fallen $\Eiii$ i $\Nn\de$. Per tant, $\mathcal B\nvdash\Eiii$ i $\mathcal B\nvdash\Nn\de$.
+\item Si $\ZFC$ té un model, hi ha un model de $\mathcal B$ on falla $\Eiii$ i val $\Nn\de$. Per tant, sota aquesta hipòtesi, $\mathcal B\cup\{\neg\Eiii\}$ no decideix $\Nn\de$.
+\end{enumerate}
+\end{proposicio}
+En particular, $\Eiii$ és independent també a $\Fiii$ i, si el suprimim, els altres axiomes ja no basten per a la conclusió de la proposició~\ref{pr:natsfiii}.
+
+\begin{proof}[Demostració de \textup{(a)}]
+Blanc i Preller \cite[§2, p.~14--16]{blancpreller} prenen un esquelet de la categoria que farem servir. Considerem la subcategoria que McLarty anomena $\mathrm{FinSub}$ \cite[§10, p.~1258]{mclartycat}, formada per les categories finites en què tot endomorfisme és una identitat, amb tots els functors entre elles. Perquè els individus formin un conjunt, prenem codis hereditàriament finits, amb les constants habituals. La subcategoria és infinita, ja que conté discretes de qualsevol mida finita. Les discretes formen una categoria equivalent a $\cC_\omega$. Per tant, pels lemes~\ref{le:mides} i~\ref{le:relativitzacio} i el teorema~\ref{th:inveq}, valen $\AC\de$ i $\SR\de$ i falla $\Nn\de$. De fet, si un candidat a objecte de nombres naturals té $m$ elements, la recursió sobre un cicle de $m+1$ elements exigiria una aplicació exhaustiva del primer conjunt en el segon.
+
+Les dades canòniques d'un objecte hi existeixen. Els objectes, les fletxes i les parelles componibles formen conjunts finits, i els productes d'una discreta amb $\dd$ o $\tr$ pertanyen a $\mathrm{FinSub}$. Les dades canòniques satisfan C1--C5 a la categoria de totes les categories finites. A $\mathrm{FinSub}$, C2 es conserva perquè el producte fibrat és discret i finit i la subcategoria és plena. Les igualtats de C1, C3 i C4 es mantenen. Per a C5, qualssevol $x,y,z:Z\to R$ de $\mathrm{FinSub}$ que satisfan les condicions de componibilitat també les satisfan a la categoria ambient. La igualtat de les dues compostes s'hi conserva. Per les propietats universals de la definició~\ref{def:dades}, qualssevol altres dades són isomorfes a les canòniques, compatiblement amb les cares, les identitats i la composició. Un homomorfisme entre els esbossos canònics és just un functor, i la subcategoria és plena. Això dona $\Ei$ i $\Eii$. En canvi, la categoria d'un objecte amb monoide $\{1,e\}$, on $e^2=e\ne1$, dona un esbós de discretes finites que cap objecte de $\mathrm{FinSub}$ no pot realitzar. Falla $\Eiii$.
+
+Les constants, els límits finits, l'inicial i les sumes binàries són els habituals. Els exponencials també, perquè les categories de functors són finites i tot endomorfisme natural té totes les components identitat. Per als coigualadors cal un argument propi. La base dels conjunts finits no té objecte de nombres naturals, i entre totes les categories internes als conjunts finits el coigualador dels dos extrems de $\dd$ no existeix \cite[exemple~1.1]{hmcolimits}.
+
+Siguin $F,G:A\to B$ dos functors de $\mathrm{FinSub}$. En el graf de $B$ identifiquem els objectes $F(a)$ i $G(a)$ per a cada $a$ i conservem les fletxes com a arestes amb els nous extrems. Formem la categoria dels camins finits, inclosos els camins buits. Prenem el quocient per la congruència mínima que respecta les identitats i les composicions de $B$, identifica $F(f)$ amb $G(f)$ per a tota fletxa $f$ d'$A$ i identifica cada camí tancat amb el camí buit al mateix vèrtex. Aquest quocient no identifica més objectes i tot endomorfisme hi és una identitat.
+
+El graf és finit. Quan un camí repeteix un vèrtex, se'n pot suprimir el tram tancat sense canviar la classe. Per tant, cada classe té un representant sense vèrtexs repetits i només hi ha un nombre finit de representants d'aquesta mena. La categoria obtinguda és finita. Renumerant els objectes i les fletxes per ordinals finits i transportant les operacions, obtenim un objecte de $\mathrm{FinSub}$ isomorf al quocient. El functor canònic des de $B$ coiguala $F$ i $G$. Tot functor de $B$ en un objecte de $\mathrm{FinSub}$ que els coiguali envia cada camí a la composta de les imatges i tot camí tancat a una identitat. Respecta, doncs, totes les relacions i es factoritza de manera única perquè les arestes generen els camins. Això completa la verificació de $\mathcal B$.
+\end{proof}
+
+Lean certifica el resultat d'aquesta verificació. A la subestructura plena de les categories internes als conjunts finits en què tot endomorfisme és una identitat valen tots els axiomes de $\mathcal B$, i hi fallen $\Eiii$ i $\Nn\de$ (\Lean{CatS.FinSub.finSubB}). També hi valen $\Pp\de$ i $\Dd\de$ (\Lean{CatS.FinSub.finSub}). La condició sobre els endomorfismes s'hi diu en el llenguatge $L_3$: tota fletxa $h:\dd\to X$ amb $0;h=1;h$ es factoritza per $\uu$. L'esbós que no s'hi realitza és el del monoide $\{1,e\}$. Els exponencials (X) són \Lean{CatS.FinSub.expFinSub} i els colímits finits (CF), \Lean{CatS.FinSub.cfFinSub}. Per als coigualadors, la prova formal fa servir la mateixa congruència. Si una aresta es repeteix, suprimeix el tram tancat que va de l'inici de la primera aparició a l'inici de la segona. Així obté representants sense arestes repetides, cosa que basta per a la finitud.
+
+\begin{proof}[Demostració de \textup{(b)}]
+Sigui $M$ un model de $\ZFC$. Prenem dins de $\Cat(M)$ totes les categories en què tot endomorfisme és una identitat, sense la restricció de finitud. Aquesta és la versió del model d'Isbell \cite{isbell} com a subcategoria plena de $\Cat(M)$. Isbell en pren un esquelet. El mateix argument, intern a $M$, dona $\mathcal B$ i refuta $\Eiii$. Per als coigualadors, els camins finits i el quocient per la congruència formen conjunts de $M$. Aquí no cal acotar la longitud dels representants. Aquest cop les discretes són equivalents a $\Set(M)$ i satisfan $\Sigma_2$ pel teorema~\ref{th:setm} i la invariància per equivalència. En particular hi val $\Nn\de$. L'última afirmació surt d'aquest model i del de (a).
+\end{proof}
+
+En tots dos exemples el coigualador dels extrems de $\dd$ és $\uu$, ja que tot functor que els identifica envia la fletxa generadora a una identitat. Per al primer exemple, aquest fet té certificat (\Lean{CatS.FinSub.coigExtremsF}). Blanc i Preller mostren que al seu model falla l'axioma dels naturals relativitzat \cite[§2, p.~14--16]{blancpreller}. McLarty \cite[§10, p.~1258]{mclartycat} anomena $\mathrm{FinSub}$ la variant finita i explica que el coigualador terminal va motivar el model d'Isbell sense la restricció de finitud. Aquí verifiquem la llista $\mathcal B$ sencera, inclosos (X), (CF) i l'esquema de substitució, en les dues variants. En totes dues falla $\Eiii$, mentre que $\Nn\de$ només val a la segona.
+
+La construcció del segon exemple a partir d'un model qualsevol de $\ZFC$ no té certificat. Lean formalitza la construcció sobre els conjunts petits de la seva teoria de tipus i en pren una subestructura elemental per a $L_3$ amb les vuit constants. El resultat és un model de $\mathcal B$ on falla $\Eiii$ i valen $\Pp\de$, $\Dd\de$ i $\Nn\de$ (\Lean{Isbell.isbell}). El coigualador dels extrems de $\dd$ hi és també $\uu$ (\Lean{Isbell.Revisio.coigIsbell}). Així, $\mathcal B\cup\{\neg\Eiii\}$ té un model on $\Nn\de$ falla i un altre on val (\Lean{Isbell.noDecideixN}). Aquest enunciat de Lean no demana cap hipòtesi de consistència, en el sentit de l'apartat~\ref{sec:certificacio}. Per la correcció del càlcul, aquesta teoria no demostra ni $\Nn\de$ ni la seva negació.
+
+El segon exemple satisfà tots els blocs de $\Sigma_3$ llevat d'$\Eiii$. És, doncs, un altre contramodel per a la fila d'$\Eiii$ del teorema~\ref{th:indep3}, sota la mateixa hipòtesi que els preordres del lema~\ref{le:e3}. La subestructura elemental obtinguda a Lean també ho és (\Lean{Isbell.Revisio.isbellSenseE3}). El primer exemple no ho és, perquè hi fallen alhora $\Eiii$ i $\Nn\de$. No afirmem que la llista de la definició~\ref{def:fiii} sigui independent: només hi hem considerat $\Eiii$.
+
+
+\appendix
+\section{Les fórmules literals}\label{ap:literal}
+
+\subsection{Llenguatge i abreviacions de \texorpdfstring{$L_2$}{L2}}
+Les convencions són les de l'apartat~\ref{sec:marc}. Recordem que $\Com(f,g,h)$ es llegeix $h=f;g$, i que
+\begin{gather*}
+ \Ob(a):\ \Dom(a,a)\land\Cod(a,a),\qquad f:a\to b\,:\ \Dom(f,a)\land\Cod(f,b),\\
+ [x;f=y;g]_{A,B}:\ \forall p,q{:}A\to B\ (\Com(x,f,p)\land\Com(y,g,q)\Rightarrow p=q).
+\end{gather*}
+Les lletres majúscules quantificades sense tipus porten la guarda $\Ob$. La fórmula $\exists!$ vol dir existència i unicitat. A més:
+\begin{align*}
+ \Ter(S):\ &\forall X\ \exists!f\ (f:X\to S),\\
+ \CM(m_1,m_2;S,X,Y):\ &\forall Z\ \forall h,h'{:}Z\to S\ \bigl([h;m_1=h';m_1]_{Z,X}\land[h;m_2=h';m_2]_{Z,Y}\Rightarrow h=h'\bigr),\\
+ \Mono(m;S,X):\ &\forall Z\ \forall h,h'{:}Z\to S\ \bigl([h;m=h';m]_{Z,X}\Rightarrow h=h'\bigr),\\
+ \Epi(q;A,B):\ &\forall Y\ \forall u,v{:}B\to Y\ \bigl(\exists h{:}A\to Y\,(\Com(q,u,h)\land\Com(q,v,h))\Rightarrow u=v\bigr).
+\end{align*}
+
+\subsection{\texorpdfstring{Els deu blocs de $\Sigma_2$}{Els deu blocs de Sigma 2}}\label{ap:sigma2}
+\begin{description}[leftmargin=12mm,labelwidth=10mm]
+\item[$A_1$] $\forall f\,\exists!a\,\Dom(f,a)$ i $\forall f\,\exists!b\,\Cod(f,b)$.
+\item[$A_2$] $\forall f,g\,\bigl(\exists a\,(\Cod(f,a)\land\Dom(g,a))\Leftrightarrow\exists h\,\Com(f,g,h)\bigr)$.
+\item[$A_5$] $\forall f,a\,(\Dom(f,a)\Rightarrow\Com(a,f,f))$ i $\forall f,b\,(\Cod(f,b)\Rightarrow\Com(f,b,f))$.
+\item[$\Kb$] $\Com(f,g,p)\land\Com(p,h,w)\Rightarrow\exists q\,\bigl(\Com(g,h,q)\land\Com(f,q,w)\land\forall z\,(\Com(f,q,z)\Rightarrow z=w)\bigr)$.
+\item[$\Uu$] $\exists S\ \Ter(S)$.
+\item[$\Pp$] $\forall X\ \exists P\ \exists E\ \exists e_1{:}E\to X\ \exists e_2{:}E\to P\ \bigl(\CM(e_1,e_2;E,X,P)\land\forall Y\,((a)\land(b))\bigr)$, on
+\begin{itemize}
+\item[(a)] $\forall S\ \forall m_1{:}S\to X\ \forall m_2{:}S\to Y\ \bigl(\CM(m_1,m_2;S,X,Y)\Rightarrow\exists!c{:}Y\to P\ \chi(m_1,m_2,c)\bigr)$,
+\item[(b)] $\forall c{:}Y\to P\ \exists S\ \exists m_1{:}S\to X\ \exists m_2{:}S\to Y\ \bigl(\CM(m_1,m_2;S,X,Y)\land\chi(m_1,m_2,c)\bigr)$,
+\end{itemize}
+i $\chi(m_1,m_2,c)$ és $\forall Z\ \forall u{:}Z\to X\ \forall v{:}Z\to Y$
+\[
+ \begin{gathered}\exists h{:}Z\to S\,(\Com(h,m_1,u)\land\Com(h,m_2,v))\\\Leftrightarrow \exists h{:}Z\to E\,(\Com(h,e_1,u)\land[h;e_2=v;c]_{Z,P}).\end{gathered}
+\]
+\item[$\Dd$] $\forall S\,\bigl(\Ter(S)\Rightarrow\exists X\ \neg\exists x\ (x:S\to X)\bigr)$.
+\item[$\Nn$] $\forall S\,\bigl(\Ter(S)\Rightarrow\exists N\ \exists z{:}S\to N\ \exists s{:}N\to N\ \forall A\ \forall a{:}S\to A\ \forall t{:}A\to A$\\
+ $\exists!u{:}N\to A\ (\Com(z,u,a)\land[s;u=u;t]_{N,A})\bigr)$.
+\item[$\AC$] $\forall A,B\ \forall q{:}A\to B\ \bigl(\Epi(q;A,B)\Rightarrow\exists s{:}B\to A\ \Com(s,q,B)\bigr)$.
+\item[$\SR$] L'esquema de l'apartat següent.
+\end{description}
+
+\subsection{L'esquema de substitució estructural}\label{ap:sr}
+Les fórmules tipades són les de la definició~\ref{def:tipada}.
+
+Una \emph{signatura} és una llista finita de components de les formes $(X)$, $(X,X)$, $(X,C)$ i $(C,X)$, on $X$ és la variable de l'estructura i $C$ és un objecte fix: l'índex $I$, el terminal $S$ o un paràmetre. Una \emph{estructura} $\mathcal X$ sobre $X$ dona, per a cada component $j$, un objecte $D_j$ i una fletxa $r_{j,l}$ de $D_j$ cap a cada destinació $C_{j,l}$. Una destinació $C_{j,l}$ és \emph{variable} si és $X$, i \emph{fixa} si no. Per a $u:A\to B$, escrivim $\mathrm{Iso}(u;A,B)$ per a $\exists v{:}B\to A\ (\Com(u,v,A)\land\Com(v,u,B))$.
+\begin{description}[leftmargin=6mm,labelwidth=0mm]
+\item[$\mathrm{BF}(\mathcal X)$] Per a cada $j$, les fletxes $r_{j,l}$ són conjuntament mòniques: $\CM$ si el component té dues destinacions, $\Mono$ si en té una.
+\item[$\mathrm{Compat}(u;\mathcal X,\mathcal X')$] Per a $u:X\to X'$: $\mathrm{Iso}(u;X,X')$ i, per a cada $j$, hi ha $w:D_j\to D'_j$ amb $\mathrm{Iso}(w;D_j,D'_j)$ tal que, per a tota $l$, val $[w;r'_{j,l}=r_{j,l};u]_{D_j,X'}$ si $C_{j,l}$ és variable, i $\Com(w,r'_{j,l},r_{j,l})$ si és fixa. La fletxa $w$ és la mateixa per a totes les destinacions del component.
+\item[$\mathrm{Fib}(p,i;e)$] Per a $p:W\to I$, $i:S\to I$ i $e:X\to W$: hi ha $q:X\to S$ amb $[e;p=q;i]_{X,I}$ tal que, per a tot objecte $Z$ i totes $a:Z\to W$ i $b:Z\to S$ amb $[a;p=b;i]_{Z,I}$, hi ha una única $h:Z\to X$ amb $\Com(h,e,a)$ i $\Com(h,q,b)$. És a dir, $(e,q)$ és un producte fibrat de $(p,i)$.
+\item[$\mathrm{Res}(e;\mathcal X,\mathcal W)$] Per a $\mathcal X$ sobre $X$, $\mathcal W$ sobre $W$ i $e:X\to W$: per a cada $j$, tot objecte $Z$ i totes $v_l:Z\to C_{j,l}$, hi ha $h:Z\to D_j$ amb $\Com(h,r_{j,l},v_l)$ per a tota $l$ si i només si hi ha $h':Z\to D^{\mathcal W}_j$ tal que, per a tota $l$, val $[h';r^{\mathcal W}_{j,l}=v_l;e]_{Z,W}$ si $C_{j,l}$ és variable, i $\Com(h',r^{\mathcal W}_{j,l},v_l)$ si és fixa. És a dir, la tupla $(v_l)_l$ es factoritza per $(r_{j,l})_l$ si i només si la tupla transportada per $e$ es factoritza per $(r^{\mathcal W}_{j,l})_l$.
+\end{description}
+A les destinacions fixes hi ha l'àtom $\Com$, i no la igualtat de compostes amb la identitat de $C_{j,l}$. En una categoria les dues formes són equivalents: la composta $w;r'_{j,l}$ existeix i és única, i $r_{j,l};C_{j,l}$ és $r_{j,l}$, de manera que $[w;r'_{j,l}=r_{j,l};C_{j,l}]_{D_j,C_{j,l}}$ equival a $\Com(w,r'_{j,l},r_{j,l})$; per a $\mathrm{Res}$ és igual. En una estructura que no compleix les lleis de categoria poden diferir, perquè la igualtat de compostes val per vacuïtat quan una de les compostes no existeix. Per exemple, en l'estructura de tres individus $d$, $c$ i $r$, amb $d$ i $c$ objectes, $r:d\to c$ i les úniques compostes $\Com(d,d,d)$ i $\Com(c,c,c)$, val $[d;r=r;c]_{d,c}$ i no val $\Com(d,r,r)$. La forma que fixem aquí és la del generador de Lean (apèndix~\ref{ap:lean}), i és una fórmula tipada.
+
+Per a cada signatura i cada fórmula tipada $\varphi(i,\mathcal X)$, en el context format per $I$, $S$, una llista finita $\Pi$ de paràmetres, $i:S\to I$ i $\mathcal X$, la instància és
+\[
+ \forall I\ \forall S\ \forall\Pi\ \bigl(\Ter(S)\Rightarrow(\mathrm H_1\land\mathrm H_2\Rightarrow\mathrm K)\bigr),
+\]
+on $i$ recorre les fletxes $S\to I$ i
+\begin{description}[leftmargin=10mm,labelwidth=8mm]
+\item[$\mathrm H_1$] $\forall i\ \exists\mathcal X\ (\mathrm{BF}(\mathcal X)\land\varphi(i,\mathcal X))$;
+\item[$\mathrm H_2$] $\forall i\ \forall\mathcal X,\mathcal X'\ \bigl(\mathrm{BF}(\mathcal X)\land\mathrm{BF}(\mathcal X')\land\varphi(i,\mathcal X)\land\varphi(i,\mathcal X')\Rightarrow\exists!u{:}X\to X'\ \mathrm{Compat}(u;\mathcal X,\mathcal X')\bigr)$;
+\item[$\mathrm K$] $\exists\mathcal W\ \exists p{:}W\to I\ \bigl(\mathrm{BF}(\mathcal W)\land\forall i\ \exists\mathcal X\ \exists e{:}X\to W$\\
+ $(\mathrm{BF}(\mathcal X)\land\mathrm{Fib}(p,i;e)\land\mathrm{Res}(e;\mathcal X,\mathcal W)\land\varphi(i,\mathcal X))\bigr)$.
+\end{description}
+
+\subsection{\texorpdfstring{Els tretze blocs de $\Sigma_3$}{Els tretze blocs de Sigma 3}}\label{ap:sigma3}
+$L_3$ és $L_2$ amb les constants $\uu,\dd,\tr,0,1,\alpha,\beta,\gamma$. Un objecte $X$ és \emph{discret} si
+\[
+ \Disc(X):\ \forall h{:}\dd\to X\ \exists u{:}\dd\to\uu\ \exists x{:}\uu\to X\ \Com(u,x,h).
+\]
+Per a una sentència tipada $\sigma$ de $L_2$, $\sigma\de$ és la \emph{relativització a les discretes}: s'afegeix $\Disc(A)$ a la guarda de cada quantificador d'objecte.
+\begin{description}[leftmargin=26mm,labelwidth=24mm]
+\item[$A_1$, $A_2$, $A_5$, $\Kb$] Com a $\Sigma_2$.
+\item[$(\mathrm U_1)$] $\Ter(\uu)$.
+\item[$\Pp\de,\Dd\de,\Nn\de,\AC\de$] Les relativitzacions dels blocs de $\Sigma_2$.
+\item[$\SR\de$] Les relativitzacions de totes les instàncies de $\SR$.
+\item[$\Ei$] Tot objecte té unes dades.
+\item[$\Eii$] Si $d$ i $d'$ són dades d'$A$ i de $B$, tot homomorfisme entre els seus esbossos és induït per una única fletxa $A\to B$.
+\item[$\Eiii$] Tot esbós és isomorf al d'unes dades d'algun objecte.
+\end{description}
+Les fórmules de $\Ei$, $\Eii$ i $\Eiii$ són les següents. Escrivim $\mathrm{Dades}$ per a les dades de representació, $\mathrm{Lliga}$ per a la compatibilitat amb les cares i $\mathrm{Indueix}$ per indicar que una fletxa indueix un homomorfisme. En aquestes fórmules, una clàusula de la forma «per a tot objecte $Y$ amb $\mathrm{Prd}(Y;i,j;X,J)$» quantifica universalment sobre $Y$, $i$ i $j$.
+
+Aquí $[\,\cdot\,]_{A,B}$ és la igualtat de compostes definida més amunt, i $\exists!$ s'escriu amb existència i unicitat. $\mathrm{Prd}(Y;i,j;X,J)$ diu que $i:Y\to X$ i $j:Y\to J$, i que per a tot objecte $Z$ i totes $f:Z\to X$, $g:Z\to J$ hi ha una única $h:Z\to Y$ amb $\Com(h,i,f)$ i $\Com(h,j,g)$. Un esbós és $s=(O,R,P,d_0,d_1,e,p_1,p_2,c)$, i unes dades són $d=(s,r,Q,\pi,\varrho,a,Q',\pi',\varrho',t)$. Les tuples abreugen llistes de variables individuals. $\Disc$ i $\mathrm{Prd}$ no porten més guardes d'objecte que les de la seva definició; les altres són les que s'escriuen a $\mathrm{Dades}$, a $\mathrm{Sk}$ i als quantificadors.
+
+\begin{description}[leftmargin=6mm,labelwidth=0mm]
+\item[$\mathrm{Cat}(s)$] $d_0,d_1:R\to O$; $e:O\to R$; $p_1,p_2,c:P\to R$, i:
+\begin{enumerate}[label=C\arabic*.,leftmargin=9mm]
+\item $\Com(e,d_0,O)$ i $\Com(e,d_1,O)$.
+\item $[p_1;d_1=p_2;d_0]_{P,O}$, i per a tot objecte $Z$ i $x,y:Z\to R$ amb $[x;d_1=y;d_0]_{Z,O}$ hi ha una única $w:Z\to P$ amb $\Com(w,p_1,x)$ i $\Com(w,p_2,y)$.
+\item $[c;d_0=p_1;d_0]_{P,O}$ i $[c;d_1=p_2;d_1]_{P,O}$.
+\item Per a tota $w:R\to P$: si $\Com(w,p_2,R)$ i $[w;p_1=d_0;e]_{R,R}$, llavors $\Com(w,c,R)$; i si $\Com(w,p_1,R)$ i $[w;p_2=d_1;e]_{R,R}$, llavors $\Com(w,c,R)$.
+\item Per a tot objecte $Z$, $x,y,z,k,l:Z\to R$ i $a,b,u,v:Z\to P$ amb $a=\langle x,y\rangle$, $\Com(a,c,k)$, $b=\langle y,z\rangle$, $\Com(b,c,l)$, $u=\langle k,z\rangle$ i $v=\langle x,l\rangle$: $[u;c=v;c]_{Z,R}$. Aquí $a=\langle x,y\rangle$ abreuja $\Com(a,p_1,x)\land\Com(a,p_2,y)$.
+\end{enumerate}
+\item[$\mathrm{Sk}(s)$] $O$, $R$ i $P$ són objectes, $\Disc(O)$, $\Disc(R)$ i $\mathrm{Cat}(s)$.
+\item[$\mathrm{Fam}(A;V,Q,\pi,\varrho,a;J)$] $\Disc(V)$, $\mathrm{Prd}(Q;\pi,\varrho;V,J)$, $a:Q\to A$, i per a tot objecte discret $X$, tot objecte $Y$ amb $\mathrm{Prd}(Y;i,j;X,J)$ i tota $h:Y\to A$ hi ha una única $k:X\to V$ tal que existeix $m:Y\to Q$ amb $[m;\pi=i;k]_{Y,V}$, $\Com(m,\varrho,j)$ i $\Com(m,a,h)$.
+\item[$\mathrm{Ext}(x,f)$] Existeixen $u:R\to\uu$, $z:R\to\dd$ i $\sigma:R\to Q$ amb $\Com(u,x,z)$, $\Com(\sigma,\pi,R)$, $\Com(\sigma,\varrho,z)$ i $[\sigma;a=f;r]_{R,A}$.
+\item[$\mathrm{Lliga}(x,f)$] Per a tot objecte $Y$ amb $\mathrm{Prd}(Y;i,j;P,\dd)$ existeixen $m:Y\to Q'$ i $k:Y\to Q$ tals que $\Com(m,\pi',i)$; existeix $q:Y\to\tr$ amb $\Com(m,\varrho',q)$ i $\Com(j,x,q)$; $[k;\pi=i;f]_{Y,R}$; $\Com(k,\varrho,j)$; i $[m;t=k;a]_{Y,A}$. La segona condició és exactament l'existència de la composta comuna $q$. No s'hi afegeix la igualtat de compostes $[m;\varrho'=j;x]_{Y,\tr}$. Sota les lleis de categoria i amb els tipus de la definició~\ref{def:tipada} les dues condicions són equivalents, però en una estructura arbitrària no ho són.
+\item[$\mathrm{Dades}(A,d)$] $O$, $R$, $P$, $Q$ i $Q'$ són objectes; $r:O\to A$; $\Disc(O)$; per a tot objecte discret $X$ i $f:X\to A$ hi ha una única $k:X\to O$ amb $\Com(k,r,f)$; $\mathrm{Fam}(A;R,Q,\pi,\varrho,a;\dd)$; $\mathrm{Ext}(0,d_0)$ i $\mathrm{Ext}(1,d_1)$; per a tot objecte $Y$ amb $\mathrm{Prd}(Y;i,j;O,\dd)$ existeix $m:Y\to Q$ amb $[m;\pi=i;e]_{Y,R}$, $\Com(m,\varrho,j)$ i $[m;a=i;r]_{Y,A}$; $\mathrm{Cat}(s)$; $\mathrm{Fam}(A;P,Q',\pi',\varrho',t;\tr)$; i $\mathrm{Lliga}(\alpha,p_1)$, $\mathrm{Lliga}(\beta,p_2)$ i $\mathrm{Lliga}(\gamma,c)$.
+\item[$\mathrm{Hom}(s,s';x,y)$] $x:O\to O'$, $y:R\to R'$; $[y;d_0'=d_0;x]_{R,O'}$; $[y;d_1'=d_1;x]_{R,O'}$; $[e;y=x;e']_{O,R'}$; i per a tota $w:P\to P'$ amb $[w;p_1'=p_1;y]_{P,R'}$ i $[w;p_2'=p_2;y]_{P,R'}$, $[w;c'=c;y]_{P,R'}$.
+\item[$\mathrm{Indueix}(d,d';x,y,f)$] Amb $d'$ dades de $B$: $[r;f=x;r']_{O,B}$, i per a tota $m:Q\to Q_{d'}$ amb $[m;\pi_{d'}=\pi;y]_{Q,R'}$ i $\Com(m,\varrho_{d'},\varrho)$, $[a;f=m;a_{d'}]_{Q,B}$.
+\end{description}
+
+\noindent Els tres blocs són, doncs:
+\begin{description}[leftmargin=14mm,labelwidth=12mm]
+\raggedright
+\item[$\Ei$] Per a tot objecte $A$ existeix $d$ amb $\mathrm{Dades}(A,d)$.
+\item[$\Eii$] Per a tots els objectes $A$ i $B$, i tots $d$, $d'$, $x$, $y$, si $\mathrm{Dades}(A,d)$, $\mathrm{Dades}(B,d')$ i $\mathrm{Hom}(s_d,s_{d'};x,y)$, hi ha una única $f:A\to B$ amb $\mathrm{Indueix}(d,d';x,y,f)$.
+\item[$\Eiii$] Per a tota $s$, si $\mathrm{Sk}(s)$, existeixen un objecte $A$, $d$, $x$, $y$, $x'$ i $y'$ amb $\mathrm{Dades}(A,d)$, $\mathrm{Hom}(s,s_d;x,y)$, $x':O_d\to O$, $y':R_d\to R$, $\Com(x,x',O)$, $\Com(x',x,O_d)$, $\Com(y,y',R)$ i $\Com(y',y,R_d)$.
+\end{description}
+
+
+\section{Concordança amb Lean}\label{ap:lean}
+
+La taula diu quins enunciats tenen certificat, amb quina declaració i amb quin abast. L'apartat~\ref{sec:certificacio} explica què vol dir la marca. Els noms porten al davant \Lean{Fonaments}, que no escrivim. En són l'excepció els que comencen per \Lean{Isbell} o per \Lean{Gran}, que s'escriuen sencers. El paquet conté 203 fitxers font de Lean. Se'n compilen 202 com a mòduls. El fitxer \Lean{CatSdeps.lean} s'executa a part i indica quins camps de \Lean{CatS.Extensiva} apareixen, directament o indirectament, en 34 declaracions seleccionades. Hem emprat Lean 4.37.1 sense biblioteques externes. El fitxer complementari \Lean{RevisioEtapa4.lean}, distribuït a part i sense modificar el paquet, afegeix vuit declaracions. El fitxer \Lean{FinSub.lean} i l'arxiu \Lean{Exemples-FIII.zip} contenen els certificats dels dos exemples de la proposició~\ref{pr:e3fiii}. Dins de l'arxiu, \Lean{Concordanca-exemples.lean} consulta l'enunciat i els axiomes de catorze declaracions dels exemples, inclosos els auxiliars. Són diferents de les 69 de la consulta conjunta i depenen, com a màxim, dels mateixos tres axiomes. La consulta conjunta és a \Lean{Concordanca-final.lean}. Per a cadascuna de les 69 declaracions enumerades a \Lean{Concordanca-final.lean} s'han executat \Lean{\#check} i \Lean{\#print axioms}. Les dependències axiomàtiques obtingudes es limiten a \Lean{propext}, \Lean{Classical.choice} i \Lean{Quot.sound}. Les definicions del generador esmentades més avall s'han contrastat amb el text per lectura del codi. La declaració \Lean{CatS.Complet.tancatA1}, citada a l'observació~\ref{ob:certificats3}, no és entre les 69: els seus axiomes, que són els mateixos tres, surten a la línia 459 de \Lean{verificacio-cats.txt}. Per a $\mathrm{Dades}$, $\mathrm{Lliga}$ i $\mathrm{Indueix}$ seguim la notació de l'apèndix~\ref{ap:sigma3}.
+
+La relació entre la declaració i l'enunciat pot ser de tres menes:
+\begin{itemize}
+\item \emph{total}: la declaració, o la llista de declaracions, diu el mateix que l'enunciat, o n'és una forma més general o amb menys hipòtesis;
+\item \emph{parcial}: només en cobreix la part que s'indica;
+\item \emph{auxiliar}: és un pas de la prova formal, i no un certificat de la prova escrita.
+\end{itemize}
+Les independències certificades són semàntiques: afirmen que hi ha uns models. Quan diem «sense hipòtesis de consistència» parlem d'hipòtesis de l'enunciat. Els models es construeixen a la teoria de tipus de Lean, que és una metateoria forta, i d'això no surt cap prova de la consistència de $\ZFC$ dins de $\ZFC$.
+
+Les instàncies de $\SR$ són les de \Lean{SR.directa}, definida amb \Lean{SR.variant false}. Les abreviacions $\mathrm{BF}$, $\mathrm{Fib}$ i $\mathrm{Res}$ de l'apèndix~\ref{ap:sr} corresponen a \Lean{SR.bf}, \Lean{SR.fibra} i \Lean{SR.res}. La fórmula $\mathrm{Compat}$ correspon a la conjunció de \Lean{SR.iso} aplicada a $u$ i \Lean{SR.tr} aplicada a la signatura i a $u$, que defineix localment \Lean{transport} a \Lean{SR.variant}. A les destinacions fixes de $\mathrm{Compat}$ i del segon membre de $\mathrm{Res}$ s'usa l'àtom $\Com$. La correspondència entre el text i el generador s'ha comprovat per lectura i no té certificat formal. A la taula, «total» qualifica la cobertura de l'enunciat semàntic tal com està codificat; la transcripció del text i la identitat dels testimonis són qüestions separades.
+
+\begingroup\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{15mm}>{\raggedright\arraybackslash}p{60mm}>{\raggedright\arraybackslash}p{75mm}@{}}
+\toprule
+Enunciat & Declaració & Abast\\
+\midrule
+\endhead
+\multicolumn{3}{@{}l}{\emph{El marc comú}}\\
+\ref{pr:categoria} & \Lean{Kleene.unicaSentenciaLiteral} & parcial: amb $A_1$, $A_2$ i $A_5$, el bloc $\Kb$ equival als axiomes habituals dels extrems de la composta i de l'associativitat\\
+\ref{th:inviso}, \ref{th:inveq} & \Lean{invariancia}, \Lean{invarianciaEquivalencia} & total per a $L_2$; per a $L_3$ s'hi llegeixen les constants com a variables del context, i aquest pas és manual\\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{La fonamentació per les aplicacions}}\\
+\S\ref{sec:estructural} & \Lean{SR.directaTipada} & total: tota instància de $\SR$ és una sentència tipada\\
+\ref{pr:topos} & \Lean{Topos.toposLiteral} & total, per a una estructura que ja és una categoria\\
+\ref{le:visibles} & \Lean{sentenciaVisible}, \Lean{Modificacio.sentenciaConservada} & total\\
+\ref{th:setm} & \Lean{Revisio4.consistencia\_no\_buida}, a partir de \Lean{Deu.base} & parcial: $\Sigma_2$ té un model no buit; no hi ha la construcció a partir de cada model de $\ZFC$\\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{La fonamentació per categories i functors}}\\
+\ref{le:tipus} & \Lean{Revisio4.tipus\_blocs}, a partir de \Lean{CAF.tipatgeE3} & total\\
+\ref{th:separacio3} & \Lean{Tretze.separacio} & total\\
+\ref{th:cat} & \Lean{CatS.Model.terceraCat} & els vuit blocs que no són els cinc relativitzats: categoria, $(\mathrm U_1)$, $\Ei$, $\Eii$ i $\Eiii$\\
+ & \Lean{CatS.Model.blocs} & les cinc equivalències entre blocs; són casos de \Lean{CatS.Model.bloc}, per a tota sentència tipada, i \Lean{CatS.Model.sigmaCat\_iff} les reuneix\\
+ & \Lean{CatS.equivalenciaDisc} & Amb (S1)--(S3), $\disc$ és una equivalència. Donada \Lean{CatS.Extensiva}, el resultat \Lean{CatS.Retorn.exacta} diu que $\disc$ és una equivalència si i només si es compleix \Lean{CatS.SeparaCat}\\
+ & \Lean{Revisio4.teorema59}, \Lean{Revisio4.extensiva\_de}, \Lean{Revisio4.copot\_suc} & en conjunt, total: \Lean{CatS.Extensiva} porta triades les sumes $n\cdot T$; els ponts les obtenen per inducció des de (S1)--(S2), amb elecció a la metateoria i amb la forma de la disjunció que s'explica a l'apartat~\ref{sec:internes}, és a dir, que el vèrtex de tot con sobre les dues injeccions de la suma és inicial; la deducció d'aquesta forma a partir de (S2), amb els productes fibrats de (S1), és manual. (S3) dona \Lean{CatS.SeparaCat} amb \Lean{CatS.separaCat}\\
+\ref{th:catm} & \Lean{Tretze.consistencia} & parcial: $\Sigma_3$ té un model\\
+\ref{th:indep3} & \Lean{Tretze.independencia} & total, sense hipòtesis de consistència\\
+ & \Lean{Tretze.sepA1}, \Lean{.sepA2}, \Lean{.sepA5}, \Lean{.sepK}, \Lean{.sepF3}, \Lean{.sepP}, \Lean{.sepD0}, \Lean{.sepN}, \Lean{.sepAC}, \Lean{.sepSR}, \Lean{.sepE1}, \Lean{.sepE2}, \Lean{.sepE3Prim} & un contramodel per a cada bloc; l'últim és el dels preordres\\
+\ref{pr:clausules} & \Lean{Tretze.clausules} & total, sense hipòtesis de consistència\\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Interpretacions, retorns i presentacions}}\\
+\ref{th:cats} & \Lean{CatS.Retorn.exacta}, \Lean{CatS.Retorn.transfereix} & parcial: el retorn de $\cS$ i la transferència de les sentències tipades, a partir de (S1)--(S3); que els models de $\Sigma_2$ les compleixen és manual\\
+\ref{pr:s3fiii} & \Lean{CAF.Suficient.redundanciaFons}, \Lean{CAF.Suficient.zeroNoU} & parcial: F2, F4, F5 i F6 a partir de $\Gamma$, i (O) amb $\Dd\de$; \Lean{Tretze.nouDe} (auxiliar) passa dels blocs de $\Gamma$ a la hipòtesi d'aquestes declaracions\\
+\ref{pr:e3fiii}(a) & \Lean{CatS.FinSub.finSubB}, \Lean{.finSub}, \Lean{.expFinSub}, \Lean{.cfFinSub}, \Lean{.coigExtremsF} & Total per a l'existència del model. A $\mathrm{FinSub}$ val $\mathcal B$, inclosos (X) i (CF), i fallen $\Eiii$ i $\Nn\de$. El coigualador dels extrems de $\dd$ és $\uu$. Les no-deduïbilitats se segueixen de la correcció del càlcul\\
+\ref{pr:e3fiii}(b) & \Lean{Isbell.isbell}, \Lean{Isbell.Revisio.coigIsbell}, \Lean{Isbell.Revisio.isbellSenseE3} & Total per a l'existència del segon testimoni, sense hipòtesi de consistència a l'enunciat de Lean. Després del descens valen $\mathcal B$, $\Pp\de$, $\Dd\de$ i $\Nn\de$. El coigualador dels extrems és $\uu$. De $\Sigma_3$ només falla $\Eiii$. La construcció dins de $\Cat(M)$ per a cada $M\models\ZFC$ és manual\\
+Tots dos casos & \Lean{Isbell.noDecideixN}, \Lean{Isbell.Revisio.separacio} & total, sense hipòtesis de consistència, com a enunciat semàntic: $\mathcal B\cup\{\neg\Eiii\}$ té un model on N relativitzat falla i un altre on val\\
+ & \Lean{Gran.CatS.FinSub.isbellGran}, \Lean{Isbell.elemental} & auxiliars: el model abans del descens, i el descens elemental amb les vuit constants\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+Per a la fila d'$\Eiii$, \Lean{Isbell.Revisio.isbellSenseE3} usa \Lean{ControlIsbell.Sense} (nom complet). El fitxer \Lean{PontTretze.lean} en prova a part l'equivalència amb \Lean{Tretze.Sense} per a cada bloc.
+
+Entre els resultats principals que no tenen certificat hi ha el corol·lari~\ref{co:etcs} i la separació per punts de $\Sigma_2$; el retorn~\ref{th:retornC}; l'equivalència~\ref{th:fiii}; i, a la proposició~\ref{pr:e3fiii}(b), la construcció dins de $\Cat(M)$ per a cada model $M$ de $\ZFC$.
+
+\emph{Materials i reproducció.} El suplement conté el paquet original, amb 203 fitxers font i els scripts de compilació, tres fitxers complementaris, el fitxer de control \Lean{Tots.lean} i l'arxiu \Lean{Exemples-FIII.zip}. Les empremtes SHA-256 dels sis fitxers distribuïts són les següents.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\Lean{CatS-etapes.zip} & {\footnotesize\ttfamily 0a1dcf6bf8c9d8da509bcf54f914879184ab8345bd85d9e1c9ae44388af3da62}\\
+\Lean{RevisioEtapa4.lean} & {\footnotesize\ttfamily ef18a6379b34ae78f951cfb5e59cda2029f8f8d2e229f5839a6542ce53ed44dd}\\
+\Lean{Concordanca-final.lean} & {\footnotesize\ttfamily f2e80c652a6a71744779f7871867a8a155e8d9b784b3444a2a77ede28165c724}\\
+\Lean{FinSub.lean} & {\footnotesize\ttfamily 569f9e4b392ee781ac21a317a1346fa5becf0d2ee36c7c6f0b64eb968e56804b}\\
+\Lean{Tots.lean} & {\footnotesize\ttfamily 16917f8837810d485c42fb967c78c17feb7a25e6665b8fcfc31966eecd06dcc6}\\
+\Lean{Exemples-FIII.zip} & {\footnotesize\ttfamily 82ad81e5b81876d2773400a5fcef6fbd781b1e93605df29fa64167770b22cb6b}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Calen Lean 4.37.1 amb \Lean{leanchecker}, Python~3 i les eines de Linux, inclosa \Lean{sha256sum}. Deseu els cinc primers fitxers en un directori. Descomprimiu \Lean{Exemples-FIII.zip} al directori de treball. Des d'aquest directori, executeu l'ordre següent substituint \Lean{DIRECTORI} pel camí dels cinc fitxers.
+\begin{center}
+\Lean{sh Exemples-FIII/verifica-tot.sh DIRECTORI}
+\end{center}
+El guió parteix d'un directori nou, sense cap mòdul compilat. Compila els 202 mòduls del paquet, \Lean{RevisioEtapa4.lean} i \Lean{Tots.lean}, que els importa tots, i consulta les 69 declaracions. Després compila els mòduls dels dos exemples i consulta les seves declaracions. El guió regenera 64 mòduls i els compara amb els distribuïts. Adapta declaracions de 54 mòduls del paquet i de 10 mòduls de \Lean{FinSub} per poder treballar en un univers superior. L'ordre \Lean{leanchecker -{}-fresh} revalida amb el nucli \Lean{Tots} i \Lean{Isbell}, amb tot el que importen. Són dos processos separats, perquè un mòdul del paquet i un dels generats declaren el mateix nom, \Lean{Gran.posa}. S'ha executat el guió sencer amb Lean 4.37.1 a Linux x86\_64, i ha acabat amb codi 0. Cal comprovar, a més, que els dotze registres coincideixin. Si n'hi ha cap de diferent, el guió escriu \Lean{Reviseu} sense interrompre l'execució. Les sortides de la compilació del paquet, del fitxer complementari i de la consulta conjunta coincideixen byte a byte amb els registres de referència del suplement. El paquet original no s'ha modificat. Els sis fitxers s'inclouen a la carpeta \Lean{Lean} del suplement d'aquesta edició.
+
+\emph{Ús d'eines d'intel·ligència artificial.} L'autor ha dirigit l'elaboració d'aquest article. Ha comptat amb l'ajut de ChatGPT (OpenAI) i Claude (Anthropic) per a la redacció, la cerca i el contrast d'antecedents bibliogràfics, l'escriptura del codi Lean, la revisió de les demostracions i la traducció a l'anglès. L'autor assumeix la responsabilitat del text, les demostracions, les citacions i la correspondència entre els enunciats i els certificats. L'abast de la verificació formal és el que especifica la taula d'aquest apèndix.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{3.4pt}\setlength{\parsep}{0pt}
+\bibitem{blanc} G.~Blanc, «Équivalence naturelle et formules logiques en théorie des catégories», \emph{Archiv für mathematische Logik und Grundlagenforschung} 19 (1978), 131--137.
+\bibitem{blancdonnadieu} G.~Blanc i M.-R.~Donnadieu, «Axiomatisation de la catégorie des catégories», \emph{Cahiers de topologie et géométrie différentielle} 17 (1976), 135--170.
+\bibitem{blancpreller} G.~Blanc i A.~Preller, «Lawvere's basic theory of the category of categories», \emph{The Journal of Symbolic Logic} 40 (1975), 14--18.
+\bibitem{diaconescu} R.~Diaconescu, «Axiom of choice and complementation», \emph{Proceedings of the American Mathematical Society} 51 (1975), 176--178.
+\bibitem{freyd} P.~Freyd, «Properties invariant within equivalence types of categories», a \emph{Algebra, Topology, and Category Theory}, ed. A.~Heller i M.~Tierney, Academic Press, Nova York, 1976, 55--61.
+\bibitem{hughesmiranda} C.~Hughes i A.~Miranda, «The elementary theory of the 2-category of small categories», \emph{Theory and Applications of Categories} 43, núm.~8 (2025), 196--242.
+\bibitem{hmcolimits} C.~Hughes i A.~Miranda, «Colimits of internal categories», \emph{Bulletin of the Belgian Mathematical Society -- Simon Stevin} 33, núm.~3 (2026), 351--385. \href{https://doi.org/10.36045/j.bbms.251105}{doi:10.36045/j.bbms.251105}. Citem la numeració de \href{https://arxiv.org/abs/2501.17769v5}{arXiv:2501.17769v5}.
+\bibitem{isbell} J.~R.~Isbell, ressenya de \cite{lawvere66}, \emph{Mathematical Reviews} 34 (1967), núm.~7332.
+\bibitem{lawvere66} F.~W.~Lawvere, «The category of categories as a foundation for mathematics», a \emph{Proceedings of the Conference on Categorical Algebra (La Jolla, 1965)}, Springer, Nova York, 1966, 1--20.
+\bibitem{lawvere} F.~W.~Lawvere, «An elementary theory of the category of sets (long version) with commentary», \emph{Reprints in Theory and Applications of Categories} 11 (2005), 1--35.
+\bibitem{mm} S.~Mac~Lane i I.~Moerdijk, \emph{Sheaves in Geometry and Logic. A First Introduction to Topos Theory}, Springer, Nova York, 1992.
+\bibitem{mclartycat} C.~McLarty, «Axiomatizing a category of categories», \emph{The Journal of Symbolic Logic} 56 (1991), 1243--1260.
+\bibitem{perello} M.~A.~Perelló, \emph{Tres fonamentacions: Conjunts, aplicacions i functors}, versió 0.1, esborrany de treball, desembre de 2026. Revisió consultada del 27 de desembre de 2026.
+\bibitem{shulman} M.~Shulman, «Comparing material and structural set theories», \emph{Annals of Pure and Applied Logic} 170 (2019), 465--504.
+\end{thebibliography}
+\end{document}
