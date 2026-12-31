@@ -30,68 +30,69 @@
 <p class="ltx_p">We study a first-order theory of functors with composition as a primitive relation and eight constants naming the categories <span style="white-space:nowrap"><math id="m2" class="ltx_Math" alttext="\mathbf{1}" display="inline"><semantics><mn>𝟏</mn><annotation encoding="application/x-tex">\mathbf{1}</annotation></semantics></math>,</span> <math id="m3" class="ltx_Math" alttext="\mathbf{2}" display="inline"><semantics><mn>𝟐</mn><annotation encoding="application/x-tex">\mathbf{2}</annotation></semantics></math> and <math id="m4" class="ltx_Math" alttext="\mathbf{3}" display="inline"><semantics><mn>𝟑</mn><annotation encoding="application/x-tex">\mathbf{3}</annotation></semantics></math> and five face maps. The thirteen axiom blocks comprise the category laws, a terminal object axiom, three reconstruction blocks and five blocks of the elementary theory of the category of sets with structural replacement, relativized to discrete objects. If <math id="m5" class="ltx_Math" alttext="\mathrm{ZFC}" display="inline"><semantics><mrow><mi mathvariant="normal">Z</mi><mi mathvariant="normal">F</mi><mi mathvariant="normal">C</mi></mrow><annotation encoding="application/x-tex">\mathrm{ZFC}</annotation></semantics></math> is consistent, no block follows from the other twelve. We reconstruct each model as the category of internal categories in its category of discrete objects, up to an equivalence preserving the three named categories and all five face maps through a single compatible family of isomorphisms. We prove that a second presentation requiring finite limits, exponentials and finite colimits in the ambient category has the same models. In the converse direction we derive point separation by a majority argument and construct a natural numbers object from a least subobject of loops. In this second presentation, the axiom asserting that every sketch is realizable is independent of the others. Without it, the remaining axioms do not imply that the discrete objects have a natural numbers object. Lean certifies the existence of countermodels for all thirteen blocks, with no consistency assumptions in the statements, and verifies some of the other results.</p>
   
 </div>
-<nav class="ltx_TOC ltx_list_toc ltx_toc_toc"><h6 class="ltx_title ltx_title_contents">Contents</h6>
+<nav id="toc" class="ltx_TOC ltx_list_toc ltx_toc_toc"><h6 class="ltx_title ltx_title_contents">Contents</h6>
 <ol class="ltx_toclist">
 <li class="ltx_tocentry ltx_tocentry_section">
-<a href="#S1" title="In The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">1 </span>Introduction</span></a>
+<a href="#S1" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">1 </span>Introduction</span></a>
 <ol class="ltx_toclist ltx_toclist_section">
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S1.SS1" title="In 1 Introduction ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">1.1 </span>The problem</span></a></li>
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S1.SS2" title="In 1 Introduction ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">1.2 </span>The theory</span></a></li>
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S1.SS3" title="In 1 Introduction ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">1.3 </span>Results</span></a></li>
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S1.SS4" title="In 1 Introduction ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">1.4 </span>Related work</span></a></li>
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S1.SS5" title="In 1 Introduction ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">1.5 </span>Proofs and certificates</span></a></li>
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S1.SS6" title="In 1 Introduction ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">1.6 </span>Organization</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S1.SS1" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">1.1 </span>The problem</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S1.SS2" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">1.2 </span>The theory</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S1.SS3" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">1.3 </span>Results</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S1.SS4" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">1.4 </span>Related work</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S1.SS5" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">1.5 </span>Proofs and certificates</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S1.SS6" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">1.6 </span>Organization</span></a></li>
 </ol>
 </li>
 <li class="ltx_tocentry ltx_tocentry_section">
-<a href="#S2" title="In The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2 </span>Logical and metatheoretical framework</span></a>
+<a href="#S2" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2 </span>Logical and metatheoretical framework</span></a>
 <ol class="ltx_toclist ltx_toclist_section">
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S2.SS1" title="In 2 Logical and metatheoretical framework ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.1 </span>Logic, theories and models</span></a></li>
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S2.SS2" title="In 2 Logical and metatheoretical framework ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.2 </span>Categories as first-order structures</span></a></li>
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S2.SS3" title="In 2 Logical and metatheoretical framework ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.3 </span>Typed formulas</span></a></li>
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S2.SS4" title="In 2 Logical and metatheoretical framework ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.4 </span>Relativization</span></a></li>
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S2.SS5" title="In 2 Logical and metatheoretical framework ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.5 </span>Independence of axiom blocks</span></a></li>
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S2.SS6" title="In 2 Logical and metatheoretical framework ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.6 </span>What a certificate establishes</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S2.SS1" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.1 </span>Logic, theories and models</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S2.SS2" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.2 </span>Categories as first-order structures</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S2.SS3" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.3 </span>Typed formulas</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S2.SS4" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.4 </span>Relativization</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S2.SS5" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.5 </span>Independence of axiom blocks</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S2.SS6" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.6 </span>What a certificate establishes</span></a></li>
 </ol>
 </li>
 <li class="ltx_tocentry ltx_tocentry_section">
-<a href="#S3" title="In The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3 </span>Foundations in terms of maps</span></a>
+<a href="#S3" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3 </span>Foundations in terms of maps</span></a>
 <ol class="ltx_toclist ltx_toclist_section">
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S3.SS1" title="In 3 Foundations in terms of maps ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.1 </span>The ten blocks</span></a></li>
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S3.SS2" title="In 3 Foundations in terms of maps ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.2 </span>Models of <math class="ltx_Math" alttext="\Sigma_{2}" display="inline"><semantics><mrow><mi mathvariant="normal">Σ</mi><msub><mi></mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\Sigma_{2}</annotation></semantics></math></span></a></li>
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S3.SS3" title="In 3 Foundations in terms of maps ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.3 </span>Reasoning with points in a model of <math class="ltx_Math" alttext="\Sigma_{2}" display="inline"><semantics><mrow><mi mathvariant="normal">Σ</mi><msub><mi></mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\Sigma_{2}</annotation></semantics></math></span></a></li>
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S3.SS4" title="In 3 Foundations in terms of maps ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.4 </span>Models built from sets</span></a></li>
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S3.SS5" title="In 3 Foundations in terms of maps ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.5 </span>Countermodels</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S3.SS1" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.1 </span>The ten blocks</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S3.SS2" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.2 </span>Models of <math class="ltx_Math" alttext="\Sigma_{2}" display="inline"><semantics><mrow><mi mathvariant="normal">Σ</mi><msub><mi></mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\Sigma_{2}</annotation></semantics></math></span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S3.SS3" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.3 </span>Reasoning with points in a model of <math class="ltx_Math" alttext="\Sigma_{2}" display="inline"><semantics><mrow><mi mathvariant="normal">Σ</mi><msub><mi></mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\Sigma_{2}</annotation></semantics></math></span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S3.SS4" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.4 </span>Models built from sets</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S3.SS5" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.5 </span>Countermodels</span></a></li>
 </ol>
 </li>
 <li class="ltx_tocentry ltx_tocentry_section">
-<a href="#S4" title="In The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4 </span>Foundations in terms of categories and functors</span></a>
+<a href="#S4" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4 </span>Foundations in terms of categories and functors</span></a>
 <ol class="ltx_toclist ltx_toclist_section">
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S4.SS1" title="In 4 Foundations in terms of categories and functors ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.1 </span>The thirteen blocks</span></a></li>
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S4.SS2" title="In 4 Foundations in terms of categories and functors ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.2 </span>The discrete objects of a model</span></a></li>
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S4.SS3" title="In 4 Foundations in terms of categories and functors ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.3 </span>Internal categories</span></a></li>
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S4.SS4" title="In 4 Foundations in terms of categories and functors ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4 </span>Countermodels</span></a></li>
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S4.SS5" title="In 4 Foundations in terms of categories and functors ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.5 </span>Independence</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S4.SS1" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.1 </span>The thirteen blocks</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S4.SS2" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.2 </span>The discrete objects of a model</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S4.SS3" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.3 </span>Internal categories</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S4.SS4" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4 </span>Countermodels</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S4.SS5" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.5 </span>Independence</span></a></li>
 </ol>
 </li>
 <li class="ltx_tocentry ltx_tocentry_section">
-<a href="#S5" title="In The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">5 </span>Internal categories and the round trip with constants</span></a>
+<a href="#S5" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">5 </span>Internal categories and the round trip with constants</span></a>
 <ol class="ltx_toclist ltx_toclist_section">
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S5.SS1" title="In 5 Internal categories and the round trip with constants ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">5.1 </span>Internal categories in a model of <math class="ltx_Math" alttext="\Sigma_{2}" display="inline"><semantics><mrow><mi mathvariant="normal">Σ</mi><msub><mi></mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\Sigma_{2}</annotation></semantics></math></span></a></li>
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S5.SS2" title="In 5 Internal categories and the round trip with constants ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">5.2 </span>Recovering categories and functors</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S5.SS1" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">5.1 </span>Internal categories in a model of <math class="ltx_Math" alttext="\Sigma_{2}" display="inline"><semantics><mrow><mi mathvariant="normal">Σ</mi><msub><mi></mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\Sigma_{2}</annotation></semantics></math></span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#S5.SS2" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">5.2 </span>Recovering categories and functors</span></a></li>
 </ol>
 </li>
-<li class="ltx_tocentry ltx_tocentry_section"><a href="#S6" title="In The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">6 </span>An alternative axiomatization in terms of categories and functors</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a href="#S6" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">6 </span>An alternative axiomatization in terms of categories and functors</span></a></li>
 <li class="ltx_tocentry ltx_tocentry_appendix">
-<a href="#A1" title="In The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">A </span>Literal formulas</span></a>
+<a href="#A1" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">A </span>Literal formulas</span></a>
 <ol class="ltx_toclist ltx_toclist_appendix">
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#A1.SS1" title="In Appendix A Literal formulas ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">A.1 </span>Language and abbreviations of <math class="ltx_Math" alttext="L_{2}" display="inline"><semantics><mrow><mi>L</mi><msub><mi></mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">L_{2}</annotation></semantics></math></span></a></li>
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#A1.SS2" title="In Appendix A Literal formulas ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">A.2 </span>The ten blocks of <math class="ltx_Math" alttext="\Sigma_{2}" display="inline"><semantics><mrow><mi mathvariant="normal">Σ</mi><msub><mi></mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\Sigma_{2}</annotation></semantics></math></span></a></li>
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#A1.SS3" title="In Appendix A Literal formulas ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">A.3 </span>The structural replacement schema</span></a></li>
-<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#A1.SS4" title="In Appendix A Literal formulas ‣ The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">A.4 </span>The thirteen blocks of <math class="ltx_Math" alttext="\Sigma_{3}" display="inline"><semantics><mrow><mi mathvariant="normal">Σ</mi><msub><mi></mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">\Sigma_{3}</annotation></semantics></math></span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#A1.SS1" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">A.1 </span>Language and abbreviations of <math class="ltx_Math" alttext="L_{2}" display="inline"><semantics><mrow><mi>L</mi><msub><mi></mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">L_{2}</annotation></semantics></math></span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#A1.SS2" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">A.2 </span>The ten blocks of <math class="ltx_Math" alttext="\Sigma_{2}" display="inline"><semantics><mrow><mi mathvariant="normal">Σ</mi><msub><mi></mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\Sigma_{2}</annotation></semantics></math></span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#A1.SS3" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">A.3 </span>The structural replacement schema</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a href="#A1.SS4" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">A.4 </span>The thirteen blocks of <math class="ltx_Math" alttext="\Sigma_{3}" display="inline"><semantics><mrow><mi mathvariant="normal">Σ</mi><msub><mi></mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">\Sigma_{3}</annotation></semantics></math></span></a></li>
 </ol>
 </li>
-<li class="ltx_tocentry ltx_tocentry_appendix"><a href="#A2" title="In The Category of Categories in First-Order Logic Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">B </span>Concordance with Lean</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_appendix"><a href="#A2" class="ltx_ref"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">B </span>Concordance with Lean</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_bibliography"><a href="#bib" class="ltx_ref">References</a></li>
 </ol></nav>
 <section id="S1" class="ltx_section">
 <h2 class="ltx_title ltx_title_section">
@@ -4145,5 +4146,54 @@ X},\mathcal{W})\land\varphi(i,\mathcal{X}))\bigr{)}</annotation></semantics></ma
 <div class="ltx_page_logo">Generated  by <a href="http://dlmf.nist.gov/LaTeXML/" class="ltx_LaTeXML_logo"><span style="letter-spacing:-0.2em; margin-right:0.1em;">L<span class="ltx_font_smallcaps" style="position:relative; bottom:2.2pt;">a</span>T<span class="ltx_font_smallcaps" style="font-size:120%;position:relative; bottom:-0.2ex;">e</span></span><span style="font-size:90%; position:relative; bottom:-0.2ex;">XML</span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAOCAYAAAD5YeaVAAAAAXNSR0IArs4c6QAAAAZiS0dEAP8A/wD/oL2nkwAAAAlwSFlzAAALEwAACxMBAJqcGAAAAAd0SU1FB9wKExQZLWTEaOUAAAAddEVYdENvbW1lbnQAQ3JlYXRlZCB3aXRoIFRoZSBHSU1Q72QlbgAAAdpJREFUKM9tkL+L2nAARz9fPZNCKFapUn8kyI0e4iRHSR1Kb8ng0lJw6FYHFwv2LwhOpcWxTjeUunYqOmqd6hEoRDhtDWdA8ApRYsSUCDHNt5ul13vz4w0vWCgUnnEc975arX6ORqN3VqtVZbfbTQC4uEHANM3jSqXymFI6yWazP2KxWAXAL9zCUa1Wy2tXVxheKA9YNoR8Pt+aTqe4FVVVvz05O6MBhqUIBGk8Hn8HAOVy+T+XLJfLS4ZhTiRJgqIoVBRFIoric47jPnmeB1mW/9rr9ZpSSn3Lsmir1fJZlqWlUonKsvwWwD8ymc/nXwVBeLjf7xEKhdBut9Hr9WgmkyGEkJwsy5eHG5vN5g0AKIoCAEgkEkin0wQAfN9/cXPdheu6P33fBwB4ngcAcByHJpPJl+fn54mD3Gg0NrquXxeLRQAAwzAYj8cwTZPwPH9/sVg8PXweDAauqqr2cDjEer1GJBLBZDJBs9mE4zjwfZ85lAGg2+06hmGgXq+j3+/DsixYlgVN03a9Xu8jgCNCyIegIAgx13Vfd7vdu+FweG8YRkjXdWy329+dTgeSJD3ieZ7RNO0VAXAPwDEAO5VKndi2fWrb9jWl9Esul6PZbDY9Go1OZ7PZ9z/lyuD3OozU2wAAAABJRU5ErkJggg==" alt="Mascot Sammy"></a>
 </div></footer>
 </div>
+<script>
+(function () {
+  var nav = document.getElementById('toc');
+  if (!nav) return;
+  var root = document.documentElement;
+  root.classList.add('has-nav');
+  var button = document.createElement('button');
+  button.className = 'toc-button';
+  button.type = 'button';
+  button.textContent = '\u2630 ' + nav.querySelector('.ltx_title_contents').textContent.trim();
+  button.setAttribute('aria-controls', 'toc');
+  function open(state) {
+    root.classList.toggle('nav-open', state);
+    button.setAttribute('aria-expanded', String(state));
+  }
+  open(false);
+  button.addEventListener('click', function () { open(!root.classList.contains('nav-open')); });
+  document.body.insertBefore(button, document.body.firstChild);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && root.classList.contains('nav-open')) { open(false); button.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('#toc a') || !e.target.closest('#toc, .toc-button')) open(false);
+  });
+
+  // Mark the section being read and keep it visible in the menu.
+  var items = Array.prototype.map.call(nav.querySelectorAll('a[href^="#"]'), function (a) {
+    return { link: a, target: document.getElementById(a.getAttribute('href').slice(1)) };
+  }).filter(function (i) { return i.target; });
+  var current = null, waiting = false;
+  function update() {
+    waiting = false;
+    var found = null;
+    items.forEach(function (i) { if (i.target.getBoundingClientRect().top <= 40) found = i; });
+    if (window.innerHeight + window.scrollY >= root.scrollHeight - 2) found = items[items.length - 1];
+    if (found === current) return;
+    if (current) current.link.removeAttribute('aria-current');
+    current = found;
+    if (!found) return;
+    found.link.setAttribute('aria-current', 'location');
+    var box = nav.getBoundingClientRect(), r = found.link.getBoundingClientRect();
+    if (r.top < box.top + 40 || r.bottom > box.bottom - 40) nav.scrollTop += r.top - box.top - box.height / 3;
+  }
+  function request() { if (!waiting) { waiting = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', request);
+  update();
+})();
+</script>
 </body>
 </html>

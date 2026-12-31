@@ -11,13 +11,13 @@ Miquel A. Perelló · 31 December 2026
 | Catalan edition | [HTML](https://maperello.github.io/research-articles/article-I/Catala/article-I-categories.html) | [PDF, 42 pages](Catala/article-I-categories.pdf) | [XeLaTeX](Catala/article-I-categories.tex) |
 | Cross-reference guide (bilingual) | [HTML](https://maperello.github.io/research-articles/article-I/correspondencia-article-I.html) | [PDF](correspondencia-article-I.pdf) | [XeLaTeX](correspondencia-article-I.tex) |
 
-The numbering of statements is the same in both editions. The [formal supplement](Lean/) contains the Lean files.
+The numbering of statements is the same in both editions. The [formal supplement](https://github.com/maperello/research-articles/tree/main/article-I/Lean) contains the Lean files.
 
 ## Typesetting
 
 Each article is self-contained. To rebuild a PDF, run XeLaTeX three times on the chosen source from its directory. The cross-reference guide gives page numbers for the distributed PDFs. Page breaks may vary across TeX distributions.
 
-The HTML files are generated from the same TeX sources with LaTeXML 0.8.8, using the script in [`tools/latexml`](../tools/latexml/). The PDF is the reference version. To rebuild the English HTML, run this command from the present directory.
+The HTML files are generated from the same TeX sources with LaTeXML 0.8.8, using the script in [`tools/latexml`](https://github.com/maperello/research-articles/tree/main/tools/latexml). The PDF is the reference version. To rebuild the English HTML, run this command from the present directory.
 
     sh ../tools/latexml/build-html.sh English/article-I-categories-en.tex en English/article-I-categories-en.html ../css
 

@@ -16,3 +16,30 @@ a { color: #1f4e8c; }
 }
 .ltx_page_content td.ltx_td .ltx_text { overflow-wrap: anywhere; }
 .ltx_page_content th.ltx_td .ltx_text { overflow-wrap: normal; word-break: normal; }
+
+/* Navigation menu: fixed on the left on wide screens, a drawer on narrow ones */
+.toc-button { display: none; }
+@media screen {
+  .has-nav #toc { position: fixed; z-index: 10; top: 0; bottom: 0; left: 0; width: 18rem; box-sizing: border-box;
+    margin: 0; padding: 1.25rem 1rem 2rem; overflow-y: auto; overscroll-behavior: contain;
+    background: #f7f7f5; border-right: 1px solid #ddd; font-size: .9rem; line-height: 1.35; }
+  .has-nav #toc .ltx_title_contents { margin: 0 0 .6rem; font-size: 1rem; font-weight: bold; }
+  .has-nav #toc ol { list-style: none; margin: 0; padding: 0; }
+  .has-nav #toc ol ol { padding-left: .9rem; }
+  .has-nav #toc li { margin: 0; padding: 0; }
+  .has-nav #toc a { display: block; padding: .22rem .5rem; border-left: 3px solid transparent; color: #333; text-decoration: none; }
+  .has-nav #toc .ltx_tocentry_section > a, .has-nav #toc .ltx_tocentry_appendix > a,
+  .has-nav #toc .ltx_tocentry_bibliography > a { font-weight: 600; margin-top: .3rem; }
+  .has-nav #toc a:hover { background: #ecece8; }
+  .has-nav #toc a[aria-current] { border-left-color: #1f4e8c; background: #e4ebf4; color: #1f4e8c; }
+}
+@media screen and (min-width: 68rem) {
+  .has-nav body { padding-left: 18rem; }
+}
+@media screen and (max-width: 67.99rem) {
+  .has-nav #toc { width: min(20rem, 85vw); visibility: hidden; transform: translateX(-100%); transition: transform .2s, visibility .2s; }
+  .has-nav.nav-open #toc { visibility: visible; transform: none; box-shadow: 0 0 2rem rgba(0,0,0,.3); }
+  .has-nav .toc-button { display: block; position: fixed; z-index: 9; left: .75rem; bottom: .75rem; padding: .6rem .9rem;
+    border: 0; border-radius: 1.5rem; background: #1f4e8c; color: #fff; font: 600 .95rem sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+}
+@media (prefers-reduced-motion: reduce) { .has-nav #toc { transition: none !important; } }
