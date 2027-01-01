@@ -47,7 +47,7 @@
 \begin{document}
 {\small\sffamily\bfseries\color{ink}Article II · Suplement matemàtic · 1 de gener de 2027\hfill Miquel A. Perelló}\par
 {\LARGE\bfseries Contramodels i certificats}\par
-La numeració dels lemes i dels blocs és la de l’article II. Les tres proves següents es fan en $\ZFC$. Els testimonis de la darrera taula es construeixen en la teoria de tipus de Lean.
+La numeració dels lemes i dels blocs és la de l’article. Com allà, [I] és l’article complementari i I.$n$, el seu enunciat o apartat~$n$. Les tres proves següents es fan en $\ZFC$. Els testimonis de la darrera taula es construeixen en la teoria de tipus de Lean.
 \hd{S1}{Lema 3.3. La clausura de $G_\kappa$}
 Per a $\kappa$ infinit, $x\in G_\kappa$ si cada element de la clausura transitiva de $\{x\}$ té cardinal inferior a $\kappa$.
 \begin{proof}
@@ -82,7 +82,7 @@ Raonem dins de $M$, que no cal que sigui transitiu ni ben fundat vist des de for
 \emph{$C_2$.} La col·lecció és $\bigcup\{F(u):u\in F(x)\}$. \emph{$C_3$.} La condició sobre $z$ és $F(z)\subseteq F(x)$, i la col·lecció és $F^{-1}[\Pow(F(x))]$, un conjunt per hipòtesi. \emph{$C_4$.} Definim $e_0=G(\varnothing)$ i $e_{n+1}=G(F(e_n)\cup\{e_n\})$ per recursió sobre els naturals de $M$. L'individu $e_0$ no té $\eps$-membres, i els d'$e_{n+1}$ són els d'$e_n$ i el mateix $e_n$. L'individu $G(\{e_n:n\in\omega\})$ és un testimoni. \emph{$C_5$.} Per a cada fórmula fixada, substituint cada àtom $u\eps v$ per $u\in F(v)$ s'obté una fórmula que en defineix la satisfacció a $N$ dins de $M$. No cal cap predicat global de veritat. La col·lecció és la imatge del conjunt $F(a)$ per una relació funcional definible, i és un conjunt pel reemplaçament de $M$. \emph{$C_7$.} Sigui $X$ una família com a $C_7$, en el sentit de $N$. Els conjunts $F(x)$, amb $x\in F(X)$, són no buits, i els de $x$ diferents són disjunts. Per l'elecció de $M$ hi ha un conjunt $T$ amb exactament un element de cadascun, i $G(T)$ és el transversal.
 \end{proof}
 \hd{S4}{Teorema 4.6. Contramodels per als deu blocs}
-Cada fila dona el bloc que falla, la construcció escrita de l’article I i la declaració corresponent de l’espai de noms \Lean{Fonaments.Deu}. Les dues darreres columnes identifiquen la mateixa propietat que cal refutar. Els testimonis poden diferir.
+Cada fila dona el bloc que falla, la construcció escrita de [I] i la declaració corresponent de l’espai de noms \Lean{Fonaments.Deu}. Les dues darreres columnes identifiquen la mateixa propietat que cal refutar. Els testimonis poden diferir.
 \begin{center}
 \renewcommand{\arraystretch}{1.08}
 \begin{tabular}{@{}lll@{}}\toprule

@@ -44,7 +44,7 @@
 \begin{document}
 {\small\sffamily\bfseries\color{ink}Paper II · Mathematical supplement · 1 January 2027\hfill Miquel A. Perelló}\par
 {\LARGE\bfseries Countermodels and certificates}\par
-Lemma and block numbers refer to Paper II. The following three proofs are in $\ZFC$. The witnesses in the final table are constructed in Lean’s type theory.
+Lemma and block numbers refer to the article. As there, [I] is the companion paper and I.$n$ its result or section~$n$. The following three proofs are in $\ZFC$. The witnesses in the final table are constructed in Lean’s type theory.
 \hd{S1}{Lemma 3.3. Closure of $G_\kappa$}
 For infinite $\kappa$, $x\in G_\kappa$ if each element of the transitive closure of $\{x\}$ has cardinality less than $\kappa$.
 \begin{proof}
@@ -79,7 +79,7 @@ We reason inside $M$, which need be neither transitive nor externally well-found
 \emph{$C_2$.} The collection is $\bigcup\{F(u):u\in F(x)\}$. \emph{$C_3$.} The condition on $z$ is $F(z)\subseteq F(x)$ and the collection is $F^{-1}[\Pow(F(x))]$, a set by hypothesis. \emph{$C_4$.} Define $e_0=G(\varnothing)$ and $e_{n+1}=G(F(e_n)\cup\{e_n\})$ by recursion on the natural numbers of $M$. The individual $e_0$ has no $\eps$-members, and the members of $e_{n+1}$ are those of $e_n$ together with $e_n$ itself, in the same sense. The individual $G(\{e_n:n\in\omega\})$ is a witness. \emph{$C_5$.} For each fixed formula, replacing each atom $u\eps v$ by $u\in F(v)$ gives a formula defining satisfaction in $N$ within $M$. No global truth predicate is needed. The collection is the image of the set $F(a)$ under a definable functional relation and hence a set by replacement in $M$. \emph{$C_7$.} Let $X$ be a family as in $C_7$ in the sense of $N$. The sets $F(x)$, for $x\in F(X)$, are nonempty and disjoint for distinct $x$. By choice in $M$ there is a set $T$ containing exactly one element of each, and $G(T)$ is the transversal.
 \end{proof}
 \hd{S4}{Theorem 4.6. Countermodels for the ten blocks}
-Each row gives the failed block, the construction in Paper I and the corresponding declaration in the namespace \Lean{Fonaments.Deu}. The last two columns concern the same property to be refuted. The witnesses may differ.
+Each row gives the failed block, the construction in [I] and the corresponding declaration in the namespace \Lean{Fonaments.Deu}. The last two columns concern the same property to be refuted. The witnesses may differ.
 \begin{center}
 \renewcommand{\arraystretch}{1.08}
 \begin{tabular}{@{}lll@{}}\toprule
