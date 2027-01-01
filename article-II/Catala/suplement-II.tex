@@ -1,0 +1,163 @@
+% !TeX program = xelatex
+% UTF-8
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,enumitem,booktabs,longtable,array,microtype}
+\IfFileExists{catalan.ldf}{\usepackage[catalan]{babel}}{\usepackage[provide=*,catalan]{babel}}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\refI}[1]{I.\ref*{I:#1}}
+\newcommand{\refIn}[1]{\ref*{I:#1}}
+\setlist{itemsep=2pt,topsep=3pt}
+\emergencystretch=2em
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{lema}[teorema]{Lema}
+\newtheorem{proposicio}[teorema]{Proposició}
+\newtheorem{corollari}[teorema]{Corol·lari}
+\newtheorem{principal}{Teorema}
+\renewcommand{\theprincipal}{\Alph{principal}}
+\theoremstyle{definition}
+\newtheorem{definicio}[teorema]{Definició}
+\newtheorem{observacio}[teorema]{Observació}
+\newcommand{\ZFC}{\mathrm{ZFC}}\newcommand{\ZF}{\mathrm{ZF}}
+\newcommand{\Dom}{\mathrm{Dom}}\newcommand{\Cod}{\mathrm{Cod}}\newcommand{\Com}{\mathrm{Com}}
+\newcommand{\Ob}{\mathrm{Ob}}\newcommand{\Disc}{\mathrm{Disc}}\newcommand{\Ter}{\mathrm{Term}}
+\newcommand{\CM}{\mathrm{CM}}\newcommand{\Epi}{\mathrm{Epi}}\newcommand{\Mono}{\mathrm{Mono}}
+\newcommand{\Set}{\mathrm{Set}}\newcommand{\Cat}{\mathrm{Cat}}\newcommand{\Vm}{\mathrm V}
+\newcommand{\cS}{\mathcal S}\newcommand{\cC}{\mathcal C}\newcommand{\cD}{\mathcal D}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\uu}{\mathbf 1}\newcommand{\dd}{\mathbf 2}\newcommand{\tr}{\mathbf 3}
+\newcommand{\Kb}{\mathrm K_!}
+\newcommand{\Uu}{(\mathrm U)}\newcommand{\Pp}{(\mathrm P)}\newcommand{\Dd}{(\mathrm D)}
+\newcommand{\Nn}{(\mathrm N)}\newcommand{\AC}{(\mathrm{AC})}\newcommand{\SR}{(\mathrm{SR})}
+\newcommand{\Ei}{(\mathrm{E1})}\newcommand{\Eii}{(\mathrm{E2})}\newcommand{\Eiii}{(\mathrm{E3})}
+\newcommand{\de}{^{\delta}}\newcommand{\sk}{\mathrm{sk}}\newcommand{\disc}{\mathrm{disc}}\newcommand{\Mar}{\mathrm{Mar}}\newcommand{\SRm}{(\mathrm{SR}^{-})\de}\newcommand{\eqc}{\approx}\newcommand{\pc}{\mathrel{\hat\in}}\newcommand{\rin}{\mathrel{\dot\in}}\newcommand{\ETCS}{\mathrm{ETCS}}
+\newcommand{\Fiii}{\mathcal F_{\mathrm{III}}}
+\newcommand{\buit}{\mathrm{Buit}}\newcommand{\disj}{\mathrm{Disj}}
+\newcommand{\eps}{\mathrel{\varepsilon}}
+\newcommand{\Lean}[1]{\texttt{\small #1}}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{174965}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\hd}[2]{\par\medskip{\large\color{ink}\sffamily\bfseries #1\quad #2}\par\smallskip}
+\hypersetup{pdfauthor={Miquel A. Perelló},pdftitle={Contramodels i certificats},pdflang={ca}}
+\LoadMicrotypeFile{LatinModernRoman}
+\usepackage{newunicodechar}
+\newunicodechar{·}{\texorpdfstring{\kern-.13em\textperiodcentered\kern-.13em}{·}}
+\begin{document}
+{\small\sffamily\bfseries\color{ink}Article II · Suplement matemàtic · 1 de gener de 2027\hfill Miquel A. Perelló}\par
+{\LARGE\bfseries Contramodels i certificats}\par
+La numeració dels lemes i dels blocs és la de l’article II. Les tres proves següents es fan en $\ZFC$. Els testimonis de la darrera taula es construeixen en la teoria de tipus de Lean.
+\hd{S1}{Lema 3.3. La clausura de $G_\kappa$}
+Per a $\kappa$ infinit, $x\in G_\kappa$ si cada element de la clausura transitiva de $\{x\}$ té cardinal inferior a $\kappa$.
+\begin{proof}
+(i) La transitivitat i l'última afirmació surten de la definició. Per $\in$-inducció, tot $x\in G_\kappa$ té rang menor que $\kappa^+$: el rang és el suprem de menys de $\kappa$ ordinals $\operatorname{rang}(y)+1<\kappa^+$, i $\kappa^+$ és regular. Així $G_\kappa\subseteq V_{\kappa^+}$ és un conjunt.
+
+(ii) $C_1$ i $C_6$ valen per transitivitat. Per a $C_5$, sigui $\varphi$ funcional a $G_\kappa$ i $a\in G_\kappa$. El conjunt $b$ dels $y\in G_\kappa$ tals que $\varphi(x,y)$ val a $G_\kappa$ per a algun $x\in a$ compleix $|b|\le|a|<\kappa$, i per (i) és de $G_\kappa$. Per a $C_7$, sigui $F\in G_\kappa$ una família de conjunts no buits i disjunts dos a dos, i triem $f(x)\in x$ per a cada $x\in F$. El conjunt $t=\{f(x):x\in F\}$ és una part de $G_\kappa$ amb $|F|<\kappa$ elements com a màxim, i $t\in G_\kappa$. Per disjunció, $f(x)$ és l'únic element de $x\cap t$.
+
+(iii) Per transitivitat, un testimoni de $C_2$ per a $x$ ha de ser $\bigcup x$. Si $\kappa$ és regular, $\bigcup x$ és una unió de menys de $\kappa$ conjunts de cardinal menor que $\kappa$, i $|\bigcup x|<\kappa$. Sigui ara $\kappa=\beth_\omega$. Cada ordinal $\beth_n$ és de $G_\kappa$, i també el conjunt numerable $x=\{\beth_n:n<\omega\}$. Però $\bigcup x=\beth_\omega$ té cardinal $\kappa$ i no és de $G_\kappa$.
+
+(iv) Si $x\in G_\kappa$, tota part de $x$ és de $G_\kappa$, i un testimoni de $C_3$ per a $x$ ha de ser $\Pow(x)$. És de $G_\kappa$ exactament quan $2^{|x|}<\kappa$. Per a $\kappa=\aleph_1$ això falla amb $x=\omega$.
+
+(v) Si $\kappa>\aleph_0$, $\omega\in G_\kappa$ n'és un testimoni. Suposem que $I\in G_{\aleph_0}$ és un testimoni de $C_4$. Per transitivitat, $\varnothing\in I$, i $y\cup\{y\}\in I$ per a tot $y\in I$. Llavors $I$ conté tots els nombres naturals i és infinit, contradicció.
+\end{proof}
+\hd{S2}{Lema 3.4. La imatge que falta a $V_{\omega+\omega}$}
+\begin{proof}
+$C_1$ i $C_6$ valen per transitivitat. Si $x\in V_{\omega+\omega}$, també $\bigcup x$ i $\Pow(x)$ en són, i també $\omega$. Un transversal de $F$ es pot triar dins de $\bigcup F$, i té rang menor que $\omega+\omega$. Valen, doncs, $C_2$, $C_3$, $C_4$ i $C_7$.
+
+Sigui $\varphi(x,y,w)$ la fórmula que diu que $x\in w$ i que hi ha una funció $f$ de domini $x\cup\{x\}$ amb $f(\varnothing)=w$, $f(k\cup\{k\})=f(k)\cup\{f(k)\}$ per a tot $k\in x$, i $f(x)=y$. Llevat del quantificador sobre $f$, tots els quantificadors de $\varphi$ es poden fitar, i la funció que cal per a $x=n$ i $w=\omega$ és de $V_{\omega+\omega}$: amb els parells de Kuratowski, té rang $\omega+n+3$. Per tant $\varphi(x,y,\omega)$ val a $V_{\omega+\omega}$ si i només si $x=n$ i $y=\omega+n$ per a algun $n<\omega$. És funcional en $x$ i $y$. La imatge d'$\omega$ hauria de ser $\{\omega+n:n<\omega\}$, que té rang $\omega+\omega$ i no és de $V_{\omega+\omega}$. Hi falla, doncs, la instància de $C_5$ per a $\varphi$ amb el paràmetre $w=\omega$.
+\end{proof}
+
+\newpage
+{\small\sffamily\bfseries\color{ink}Article II · Suplement matemàtic · 1 de gener de 2027\hfill Miquel A. Perelló}\par
+\hd{S3}{Lema 3.5. Recodificació de la pertinença}
+Sigui $M$ un model de $\ZFC$, i siguin $F,G:M\to M$ funcions de classe definibles a $M$ tals que $F(G(x))=x$ per a tot $x$ i $F^{-1}[A]$ és un conjunt de $M$ per a tot conjunt $A$ de $M$. Sigui $N$ l'estructura amb els mateixos individus que $M$ i la relació
+\[
+ x\eps y\iff x\in^M F(y).
+\]
+Llavors a $N$ valen $C_2$, $C_3$, $C_4$, $C_5$ i $C_7$.
+\begin{proof}
+Raonem dins de $M$, que no cal que sigui transitiu ni ben fundat vist des de fora: els conjunts, les imatges inverses, les operacions i $\omega$ són els de $M$. Els $\eps$-membres de $y$ són els elements de $F(y)$. Per tant, tot conjunt $A$ és la col·lecció dels $\eps$-membres d'algun individu, que és $G(A)$. N'hi ha prou de comprovar que les col·leccions que demanen els axiomes són conjunts.
+
+\emph{$C_2$.} La col·lecció és $\bigcup\{F(u):u\in F(x)\}$. \emph{$C_3$.} La condició sobre $z$ és $F(z)\subseteq F(x)$, i la col·lecció és $F^{-1}[\Pow(F(x))]$, un conjunt per hipòtesi. \emph{$C_4$.} Definim $e_0=G(\varnothing)$ i $e_{n+1}=G(F(e_n)\cup\{e_n\})$ per recursió sobre els naturals de $M$. L'individu $e_0$ no té $\eps$-membres, i els d'$e_{n+1}$ són els d'$e_n$ i el mateix $e_n$. L'individu $G(\{e_n:n\in\omega\})$ és un testimoni. \emph{$C_5$.} Per a cada fórmula fixada, substituint cada àtom $u\eps v$ per $u\in F(v)$ s'obté una fórmula que en defineix la satisfacció a $N$ dins de $M$. No cal cap predicat global de veritat. La col·lecció és la imatge del conjunt $F(a)$ per una relació funcional definible, i és un conjunt pel reemplaçament de $M$. \emph{$C_7$.} Sigui $X$ una família com a $C_7$, en el sentit de $N$. Els conjunts $F(x)$, amb $x\in F(X)$, són no buits, i els de $x$ diferents són disjunts. Per l'elecció de $M$ hi ha un conjunt $T$ amb exactament un element de cadascun, i $G(T)$ és el transversal.
+\end{proof}
+\hd{S4}{Teorema 4.6. Contramodels per als deu blocs}
+Cada fila dona el bloc que falla, la construcció escrita de l’article I i la declaració corresponent de l’espai de noms \Lean{Fonaments.Deu}. Les dues darreres columnes identifiquen la mateixa propietat que cal refutar. Els testimonis poden diferir.
+\begin{center}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lll@{}}\toprule
+Bloc & Construcció & Declaració\\\midrule
+$A_1$ & I.3.15 & \Lean{sepA1}\\
+$A_2$ & I.3.16 & \Lean{sepA2}\\
+$A_5$ & I.3.15 & \Lean{sepA5}\\
+$\Kb$ & I.3.17 & \Lean{sepK}\\
+\addlinespace
+$\Uu$ & I.3.11 & \Lean{sepA6}\\
+$\Pp$ & I.3.9 & \Lean{sepP}\\
+$\Dd$ & I.3.11 & \Lean{sepA10}\\
+$\Nn$ & I.3.9 & \Lean{sepA11}\\
+$\AC$ & I.3.13 & \Lean{sepA12}\\
+$\SR$ & I.3.12 & \Lean{sepSR}\\
+\bottomrule\end{tabular}
+\end{center}
+Per a $\AC$, Lean fa servir conjunts simètrics amb elements de suport finit. Per a $\SR$, pren conjunts recoberts per alguna iteració de les parts dels naturals i refuta la mateixa instància que I.3.12. També construeix els models de partida de 4.6(b). La consulta \Lean{Concordanca-final.lean} permet comprovar els enunciats i les dependències de les deu declaracions i de \Lean{Deu.independencia}.
+
+\newpage
+{\small\sffamily\bfseries\color{ink}Article II · Suplement matemàtic · 1 de gener de 2027\hfill Miquel A. Perelló}\par
+\hd{S5}{7.19. El cas sense paràmetres}
+\textbf{Quatre passos.} Dins de \Lean{Separation}, la consulta de \Lean{Conclusions} i \Lean{Complete23} dona
+\begin{quote}\ttfamily\small
+allPoints : Input2\\
+finiteWitness : Input3\\
+noReturns : $\neg$ ReturnCondition\\
+noMutual : $\neg$ Nonempty Mutual
+\end{quote}
+Els dos primers tipus eren premisses de \Lean{separation23}. Ara se'n donen proves. Els dos darrers enunciats no tenen cap premissa. Els predicats dels blocs són \Lean{Deu.Val2} i \Lean{Tretze.Val} del paquet original. El model de la segona llista s'exigeix no buit. El de la tercera té constants.
+
+\textbf{Els punts de la segona teoria.} \Lean{Rigid} aplica $\SR$ amb signatura buida. Fixats dos punts diferents $i,j:T\to I$ i un subterminal $V$, prescrivim la fibra $V$ a $i$ i $T$ als altres punts, llevat d'isomorfisme. La unicitat de l'isomorfisme ve de la subterminalitat. Si $z:Z\to T$ compleix $z;i=z;j$, una secció sobre $j$ dona, per la propietat del producte fibrat a $i$, una fletxa $Z\to V$.
+
+Si $Z$ no té punts, $z$ no és epi, perquè $\AC$ li donaria una secció. Hi ha, doncs, dos punts diferents que coincideixen sobre $Z$. Prenent com a $V$ l'igualador de dos punts qualssevol d'un mateix objecte, deduïm que també aquests coincideixen sobre $Z$. El bloc $\Dd$ proporciona un primer objecte sense punts. A partir d'aquí \Lean{Detector} prova que els punts separen les fletxes, i \Lean{Flip} realitza les transposicions. No s'ha pressuposat que el terminal sigui generador.
+
+\textbf{El testimoni de la tercera teoria.} Prenem la categoria de categories internes de la base \Lean{extS0}, obtinguda al paquet per descens elemental. \Lean{Triangle} forma les taules internes amb tres objectes i quinze fletxes. Fixada la segona fletxa, n'hi ha cinc que hi poden precedir. Les 75 parelles així indexades formen el producte fibrat requerit per la composició. \Lean{Sight} identifica els punts i les fletxes vistos des de les dues primeres constants. \Lean{Motion} realitza la rotació i verifica l'acció dels automorfismes. \Lean{Complete23} comprova també que l'objecte queda fora dels vuit noms. S'hi aplica l'argument de l'estabilitzador i de l'òrbita de 7.18.
+
+\textbf{Els retorns.} \Lean{Uniform.Schemes} fixa les fórmules dels dos dominis, la igualtat de classes, les relacions, els noms i els dos grafs de retorn abans de quantificar sobre els models. Cada variable lliure llegeix una coordenada o una constant. S'afegeixen les guardes de domini a cada predicat i, si cal, una coordenada muda. \Lean{Realizes.quotient} prova que la projecció indueix una bijecció del quocient amb el model interpretat. El graf de retorn llegeix un individu i una tupla de tuples. El pas a \Lean{Mutual} es demostra a \Lean{Uniform.lean}. L'enunciat final, a l'espai de noms \Lean{Separation.Uniform}, és
+\begin{quote}\ttfamily\small
+noBiInterpretation : $\neg\exists s,$ Nonempty (BiInterpretation s)
+\end{quote}
+
+Més generalment, \Lean{overBase} dona l'element central a $\Cat(\mathcal S)$ per a tota base amb les dades d'\Lean{Extensiva}, terminal no inicial i separació per punts. Per a la segona llista, \Lean{overSecond} dedueix les dues darreres propietats dels blocs. Aquesta part certifica l'existència d'un element central d'ordre tres. Per evitar una llista arbitrària de paràmetres cal la família de categories de la pàgina següent.
+
+\newpage
+{\small\sffamily\bfseries\color{ink}Article II · Suplement matemàtic · 1 de gener de 2027\hfill Miquel A. Perelló}\par
+\hd{S5}{7.19. Els paràmetres finits}
+El directori \Lean{Parameters} conté sis mòduls de prova. A l'espai de noms \Lean{Param}, l'enunciat final és
+\begin{quote}\ttfamily\small
+noParameterReturns : $\neg$ ParameterReturns
+\end{quote}
+La condició negada demana, per a cada model dels tretze blocs amb les vuit constants, un model no buit dels deu blocs i els dos retorns definibles. Les fórmules i els paràmetres es poden triar model a model. N'hi ha prou, doncs, amb un model de la tercera teoria per al qual falli aquesta condició.
+
+\textbf{Els retorns de 7.16(b).} \Lean{LocalReturns} afegeix els paràmetres als individus que els automorfismes han de fixar. \Lean{finitePull} pren una llista finita a la imatge i en tria representants. Fixar-ne les coordenades basta per fixar la llista. A \Lean{Parameters.lean}, \Lean{ReturnMap} exigeix un isomorfisme i una fórmula per al graf sobre tuples de tuples. El graf pot tenir paràmetres propis. \Lean{equiv} i \Lean{returnInj} donen l'equivariància i la injectivitat en els estabilitzadors corresponents.
+
+\textbf{Les quatre aplicacions de coordenades.} \Lean{Possible} admet dues presentacions $J,J'$ de la interpretació intermèdia amb els mateixos paràmetres. Demana una injecció de la segona imatge en la primera que assigni al valor d'un representant el valor del mateix representant. Per al mateix quocient la bijecció entre les dues còpies ho compleix. El lema \Lean{coordinates} dedueix que si dos automorfismes indueixen la mateixa acció per $J$, també ho fan per $J'$. Això basta per a \Lean{obstruction}.
+
+\textbf{Els deu blocs.} \Lean{BlockTwo} prova \Lean{locked} per a tot model no buit de la segona llista. La propietat \Lean{Blocked} expressa $(-)$ de 7.16. El testimoni $Q$ del codi es pot ampliar amb $P$ sense perdre la propietat. El lema \Lean{anchors} proporciona els monos escindits de 7.17.
+
+\textbf{Els tretze blocs.} \Lean{Many} codifica $n$ còpies disjuntes amb $3n$ objectes, $15n$ fletxes i $75n$ parells composables. \Lean{FreeOrbit} estén la rotació evitant els extrems prescrits. A \Lean{BlockThree}, \Lean{Many.arbitrarily} prova \Lean{Near}, la propietat $(+)$, per a $\Cat(\mathcal S)$ amb les dades d'\Lean{Extensiva}, les lleis de categoria a la categoria ambient, terminal no inicial i separació per punts a la base. \Lean{witnessThree} ho aplica a la base concreta \Lean{extS0}.
+
+\textbf{Abast.} \Lean{noPair} exclou els dos retorns amb qualsevol model dels deu blocs, suposat $(+)$ a l'altra estructura. \Lean{noParameterReturns} no té premisses. La identificació de les dades per a cada $\Set(M)$, el transport de les llistes de 7.18 mitjançant 7.4, 7.3 i 7.7(a), i el pas per completesa de 7.19 es fan a mà.
+
+\newpage
+{\small\sffamily\bfseries\color{ink}Article II · Suplement matemàtic · 1 de gener de 2027\hfill Miquel A. Perelló}\par
+\hd{S6}{Les altres ampliacions de la verificació}
+\textbf{7.10.} \Lean{II.Tags.Basis} pren l'extensionalitat, l'ordre estricte lineal dels ordinals per la pertinença, la codificació següent, una instància de separació i el fonament. La codificació demana que cada $x$ pertanyi a un conjunt transitiu $S$ en què cada $y\in S$ tingui una etiqueta ordinal en una relació $r$ i cap etiqueta no designi dos individus diferents. A $\ZFC$ prenem la clausura transitiva de $\{x\}$ i el graf de la inversa de la bijecció de la prova de 7.10. L'ordre dels ordinals és el teorema usual de $\ZF$. La separació és la instància de $C_5$ amb sortida igual a l'entrada per a la propietat que segueix, amb $r$ i $j(r)$ com a paràmetres.
+
+Un automorfisme $j$ d'ordre finit fixa els ordinals. Separem dins de $S$ els $y$ per als quals alguna etiqueta de $y$ en $r$ ja no és una etiqueta de $y$ en $j(r)$. Tot individu de $S$ mogut per $j$ és en aquesta part, per unicitat de l'individu que porta cada etiqueta. Si la part no fos buida, un membre minimal tindria tots els membres fixos, per transitivitat de $S$. Per extensionalitat també ell seria fix, en contradicció amb la pèrdua de l'etiqueta. No hem aplicat el fonament a una classe externa ni hem pres $j$ com a paràmetre intern. El primer complement prova \Lean{Seven.rigidity} directament a partir dels set blocs. Fa servir dues columnes d'una cadena interna fixada etapa per etapa per reconèixer els punts moguts.
+
+\textbf{7.11--7.14.} La prova formal evita haver de comptar els punts de les sumes finites. Per a cada extrem prohibit que sigui retracte d'un objecte amb punt de la base, triem un tal objecte. A la tercera teoria els objectes triats són discrets, i la condició de retracte es comprova a la categoria ambient. El producte finit $G$ dels objectes triats té punt i cadascun d'ells n'és retracte. A la llista s'hi ha inclòs també un representant del terminal.
+
+Per la diagonal de Cantor, cap fletxa $G\to\Pow(G)$ és exhaustiva sobre els punts. Per tant $\Pow(G)$ no és retracte de $G$. Té un punt, el que classifica el subobjecte total, i n'ha de tenir un altre, perquè altrament una fletxa constant seria exhaustiva sobre els punts. Així cap objecte isomorf a $\Pow(G)$ no és un extrem prohibit. Transportem una transposició a un representant de la seva classe i apliquem la conjugació de 7.11. Per a 7.14 s'hi afegeix la invariància del graf de l'aplicació sobre els representants.
+
+\textbf{8.9.} Al segon complement, \Lean{PaperII.criterion2} i \Lean{criterion3} relacionen l'admissibilitat de cada disjunció amb la demostrabilitat de la sentència traduïda en la teoria de destinació. L'enumeració cerca un representant tipat i una prova d'equivalència. \Lean{PaperII.viaBase} dedueix el resultat de dues hipòtesis suficients per a 8.4(a). \Lean{GraphSound} demana un model corresponent de $T_1$ per a cada model de $T_2$. \Lean{GraphCover} demana que tot model de $T_1$ es representi amb una base d'aquest tipus equipada amb les dades d'\Lean{Extensiva}. Les construccions amb grafs de 6.5 i 7.1 justifiquen aquestes hipòtesis al text.
+
+\textbf{Reproducció.} Descomprimiu \Lean{Article-II-89-Lean.zip} i executeu \Lean{sh verify.sh} dins la carpeta extreta amb Lean 4.37.1. El guió recompila la base i els dos complements. Tots dos inclouen un directori \Lean{Checks} amb els tipus i les dependències axiomàtiques.
+\end{document}

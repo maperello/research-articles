@@ -1,0 +1,38 @@
+# LaTeXML binding: resolve references to an external document from its .aux file.
+# \externaldocument[PREFIX]{FILE} reads FILE.aux next to the source, and a reference
+# to PREFIX+label is replaced by the number recorded there, as plain text.
+package LaTeXML::Package::Pool;
+use strict;
+use warnings;
+use LaTeXML::Package;
+
+DefPrimitive('\externaldocument[]{}', sub {
+    my ($stomach, $prefix, $file) = @_;
+    $prefix = defined $prefix ? ToString($prefix) : '';
+    $file   = ToString($file);
+    my $dir  = LookupValue('SOURCEDIRECTORY') || '.';
+    my $path = "$dir/$file.aux";
+    my $fh;
+    if (!open($fh, '<:encoding(UTF-8)', $path)) {
+      Warn('missing_file', $file, $stomach, "Cannot read $path. External references stay unresolved.");
+      return; }
+    while (my $line = <$fh>) {
+      if ($line =~ /^\\newlabel\{([^{}]*)\}\{\{((?:[^{}]|\{[^{}]*\})*)\}/) {
+        AssignValue('xr@' . $prefix . $1 => $2, 'global'); } }
+    close($fh);
+    return; });
+
+DefMacro('\xr@resolve OptionalMatch:* Semiverbatim', sub {
+    my ($gullet, $star, $label) = @_;
+    my $value = LookupValue('xr@' . ToString($label));
+    return Tokenize($value) if defined $value;
+    return (T_CS('\xr@ref'), ($star ? T_OTHER('*') : ()), T_BEGIN, $label->unlist, T_END); });
+
+# Installed when the document begins, after hyperref has defined \ref.
+DefPrimitive('\xr@install', sub {
+    Let('\xr@ref', '\ref');
+    Let('\ref',    '\xr@resolve');
+    return; });
+PushValue('@at@begin@document', T_CS('\xr@install'));
+
+1;

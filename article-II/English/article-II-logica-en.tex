@@ -1,0 +1,1495 @@
+% !TeX program = xelatex
+% UTF-8
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,enumitem,booktabs,longtable,array,microtype}
+\usepackage[english]{babel}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\externaldocument[I:]{article-I-categories-en}
+\newcommand{\refI}[1]{I.\ref*{I:#1}}
+\newcommand{\refIn}[1]{\ref*{I:#1}}
+\setlist{itemsep=2pt,topsep=3pt}
+\emergencystretch=2em
+\newtheorem{teorema}{Theorem}[section]
+\newtheorem{lema}[teorema]{Lemma}
+\newtheorem{proposicio}[teorema]{Proposition}
+\newtheorem{corollari}[teorema]{Corollary}
+\newtheorem{principal}{Theorem}
+\renewcommand{\theprincipal}{\Alph{principal}}
+\theoremstyle{definition}
+\newtheorem{definicio}[teorema]{Definition}
+\newtheorem{observacio}[teorema]{Remark}
+\newcommand{\ZFC}{\mathrm{ZFC}}\newcommand{\ZF}{\mathrm{ZF}}
+\newcommand{\Dom}{\mathrm{Dom}}\newcommand{\Cod}{\mathrm{Cod}}\newcommand{\Com}{\mathrm{Com}}
+\newcommand{\Ob}{\mathrm{Ob}}\newcommand{\Disc}{\mathrm{Disc}}\newcommand{\Ter}{\mathrm{Term}}
+\newcommand{\CM}{\mathrm{CM}}\newcommand{\Epi}{\mathrm{Epi}}\newcommand{\Mono}{\mathrm{Mono}}
+\newcommand{\Set}{\mathrm{Set}}\newcommand{\Cat}{\mathrm{Cat}}\newcommand{\Vm}{\mathrm V}
+\newcommand{\cS}{\mathcal S}\newcommand{\cC}{\mathcal C}\newcommand{\cD}{\mathcal D}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\uu}{\mathbf 1}\newcommand{\dd}{\mathbf 2}\newcommand{\tr}{\mathbf 3}
+\newcommand{\Kb}{\mathrm K_!}
+\newcommand{\Uu}{(\mathrm U)}\newcommand{\Pp}{(\mathrm P)}\newcommand{\Dd}{(\mathrm D)}
+\newcommand{\Nn}{(\mathrm N)}\newcommand{\AC}{(\mathrm{AC})}\newcommand{\SR}{(\mathrm{SR})}
+\newcommand{\Ei}{(\mathrm{E1})}\newcommand{\Eii}{(\mathrm{E2})}\newcommand{\Eiii}{(\mathrm{E3})}
+\newcommand{\de}{^{\delta}}\newcommand{\sk}{\mathrm{sk}}\newcommand{\disc}{\mathrm{disc}}\newcommand{\Mar}{\mathrm{Mar}}\newcommand{\SRm}{(\mathrm{SR}^{-})\de}\newcommand{\eqc}{\approx}\newcommand{\pc}{\mathrel{\hat\in}}\newcommand{\rin}{\mathrel{\dot\in}}\newcommand{\ETCS}{\mathrm{ETCS}}
+\newcommand{\Fiii}{\mathcal F_{\mathrm{III}}}
+\newcommand{\buit}{\mathrm{Empty}}\newcommand{\disj}{\mathrm{Disj}}
+\newcommand{\eps}{\mathrel{\varepsilon}}
+\newcommand{\Lean}[1]{\texttt{\small #1}}
+\title{Admissibility and the Limits of Definable Returns in Three First-Order Foundations}
+\author{Miquel A. Perelló}
+\date{\normalsize Publication date\enspace$\cdot$\enspace 1 January 2027}
+\hypersetup{pdftitle={Admissibility and the Limits of Definable Returns in Three First-Order Foundations},pdfauthor={Miquel A. Perelló},pdflang={en}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Which sentences transfer between the theories of sets, maps, and categories and functors? We use Shulman's correspondence between models of $\ZFC$ and of $\ETCS$ with replacement of contexts, and the return with constants of Paper~I. For each sentence of either categorical language we construct a typed sentence. The original sentence is admissible exactly when the theory proves it equivalent to the one constructed. We prove maximality of this fragment and reduce provability in $\ZFC$ to admissibility. The three theories are mutually interpretable. For the two categorical theories, stabilizers of finite tuples distinguish any pair of models and rule out simultaneous definability of the two return isomorphisms. If $\ZFC$ is consistent, admissibility is undecidable and no two of the three theories are bi-interpretable, even with finitely many parameters. We also study independence of the presentations by blocks and prove that, over $\Gamma$, deleting $\mathrm H_2$ from relativized structural replacement is equivalent to retaining the schema and adding relativized choice.
+\end{abstract}
+\tableofcontents
+\section{Introduction}
+
+\subsection{The problem}
+
+Mathematics can be founded on the notion of set and the membership relation. Lawvere proposed two alternatives. One takes maps between sets and their composition as primitive \cite{lawverepnas,lawvere}. The other starts from functors between categories \cite{lawvere66}. This paper compares three first-order theories, one for each approach. We study the independence of the first two lists of axioms, recall the result of \cite{partI} for the third and determine in what sense the three theories have the same theorems.
+
+The comparison raises a difficulty. The three languages have different subject matter, and the languages of maps and functors can express equality of objects as well as isomorphism. Two equivalent categories may disagree on a property of this kind. We must therefore specify which sentences we compare, how we translate them and what hypotheses we need.
+
+A second question concerns the return to a category. If we recover it up to equivalence, can we define a functor realizing the equivalence inside the model? For a return through set theory, automorphisms fixing the parameters prevent this. To compare the two categorical theories directly we use a different property, the behaviour of automorphisms of order three in the centralizers of pointwise stabilizers of finite tuples.
+
+\subsection{The three axiomatizations}
+
+The axioms of $T_1$, $T_2$ and $T_3$ are the lists $\Sigma_1$, $\Sigma_2$ and $\Sigma_3$, respectively.
+\begin{itemize}
+\item $\Sigma_1$ consists of seven blocks in the language of membership. It axiomatizes $\ZFC$ (Proposition~\ref{pr:zfc}).
+\item $\Sigma_2$ consists of ten blocks in the language of maps, with composition as a primitive relation. It is equivalent to the elementary theory of the category of sets, $\ETCS$, with a structural replacement schema (Corollary~\ref{co:etcs}).
+\item $\Sigma_3$ consists of thirteen blocks in the language of functors, with eight constants. Three blocks specify how to reconstruct categories from discrete objects, and five are blocks of $\Sigma_2$ interpreted in the discrete objects. This axiomatization has the same theorems as the ambient presentation $\Fiii$ of Definition~\refI{def:fiii}, motivated by \cite{perello} (Theorem~\refI{th:fiii}). That presentation requires constructions throughout the ambient category.
+\end{itemize}
+A \emph{block} is an axiom, a conjunction of clauses or a schema treated as a unit. We use \emph{structural replacement} for the block $\SR$, \emph{replacement} for the set-theoretic schema $C_5$, and \emph{replacement of contexts} for Shulman's schema. Theorem~\ref{th:esquemes} compares the two categorical schemas.
+
+\subsection{Main results}
+
+The first result combines Theorems~\ref{th:indep1}, \ref{th:indep2} and~\refI{th:indep3}. Consistency of $\ZFC$ suffices for all the blocks, and the constructions for some blocks require no additional consistency assumption.
+
+\begin{principal}\label{pa:indep}
+Suppose $\ZFC$ is consistent. In each of the lists $\Sigma_1$, $\Sigma_2$ and $\Sigma_3$, no block follows from the others.
+\end{principal}
+
+The \emph{typed} sentences of $L_2$ and $L_3$ are those of Definition~\ref{def:tipada}. Roughly speaking, every quantifier has a type guard and only arrows with the same endpoints can be compared. Let $\tau_1$ denote the translation that interprets a sentence of $L_2$ in sets and functions. For a typed sentence $\sigma$ of $L_2$, let $\tau_3(\sigma)=\sigma\de$ denote its interpretation in discrete categories.
+
+\begin{principal}\label{pa:principal}
+For every typed sentence $\sigma$ of $L_2$,
+\[
+ T_1\vdash\tau_1(\sigma)\iff T_2\vdash\sigma\iff T_3\vdash\tau_3(\sigma).
+\]
+\end{principal}
+
+This is Theorem~\ref{th:principal}, which requires no consistency assumption. Theorem~\ref{th:complements} supplements it by covering all sentences of the language of membership and the typed sentences of $L_3$. Consequently, the algebra of all sentences of $L_1$ and the algebras of typed sentences of $L_2$ and $L_3$ are isomorphic (Theorem~\ref{th:algebres}).
+
+The third result determines how far the second extends. A sentence of $L_2$ is \emph{admissible} if it is equivalent over $T_2$ to a typed sentence. For $L_3$ the definition is the same, with $T_3$. Let $\tau_{\Cat}$ denote the translation that interprets an arbitrary sentence of $L_3$ in small categories.
+
+\begin{principal}\label{pa:admissibles}
+A sentence of $L_2$ is admissible if and only if it has the same truth value in equivalent models of $T_2$. A sentence of $L_3$ is admissible if and only if it has the same truth value in models of $T_3$ related by an equivalence with constants. Moreover, the admissible sentences of $L_2$ form the largest set of sentences containing the typed sentences, closed under the logical connectives and satisfying the following condition for each of its sentences $\sigma$. If $T_1\vdash\tau_1(\sigma)$, then $T_2\vdash\sigma$. The admissible sentences of $L_3$ form the largest set with the first two properties such that, for each of its sentences $\theta$, $T_1\vdash\tau_{\Cat}(\theta)$ implies $T_3\vdash\theta$.
+\end{principal}
+
+These are Theorems~\ref{th:admissibles} and~\ref{th:maxim}. Maximality does not mean that every inadmissible sentence, taken in isolation, violates transfer.
+
+\begin{principal}\label{pa:models}
+Fix an infinite cardinal $\lambda$ and consider models with universe contained in $\lambda$. The models of $T_1$ up to isomorphism, those of $T_2$ up to equivalence and those of $T_3$ up to equivalence with constants correspond bijectively. No model of one of the three theories is bi-interpretable with a model of either of the others, even with finitely many parameters. If $\ZFC$ is consistent, no two of the theories are bi-interpretable, even with finite parameters.
+\end{principal}
+
+The correspondence is Theorem~\ref{th:corresp}. Theorem~\ref{th:nobi} and Corollaries~\ref{co:nobi} and~\ref{co:noequiv} deal with returns through $T_1$ and rule out even definable equivalence functors. For $T_2$ and $T_3$, Theorem~\ref{th:separacio23} compares the symmetries that persist when parameters are fixed.
+
+\subsection{Related work}
+
+\emph{Membership.} The independence of the axioms of $\ZFC$ is well known. Oman describes independence of union as folklore and gives a countermodel \cite[§2, Theorem~1, p.~284]{oman}. Those for power set, replacement and foundation appear in Kunen \cite[pp.~107, 148]{kunen}. We know Scott's results on extensionality \cite{scott} through Lévy's review \cite[p.~142]{levy}. We make no claim that our countermodel is Scott's. The technique we use, with two representatives of each extension and a permutation argument to bound ranks, occurs in notes by Holmes presenting results of Scott \cite[pp.~4--6]{holmes}. Enayat identifies Scott's doubled hierarchy as a precursor \cite[§6.2, p.~35]{enayat}. Pollard \cite[pp.~369--370]{pollard}, cited by Enayat \cite[p.~6]{enayat}, strengthens Scott's noninterpretability result. In Pollard's formulation, if $\ZF$ without extensionality is consistent, even Zermelo set theory with the replacement schema restricted to the domain $\omega$ is not interpretable in it. According to their abstract, Abian and LaMacchia consider the independence of three axioms in a list of five \cite[abstract, p.~155]{abian}.
+
+\emph{Maps.} The relationship between $\ETCS$ and set theories goes back to Cole \cite{cole}, Mitchell \cite{mitchell} and Osius \cite{osius}. We follow Shulman \cite[p.~465]{shulman} for the first two attributions. Shulman \cite{shulman} compares many variants and proves (Corollary~9.5, p.~502) that models of $\ZFC$ and models of $\ETCS$ with replacement of contexts correspond up to isomorphism and equivalence, respectively. He also gives a criterion for the equivalence of schemas over $\ETCS$ \cite[Proposition~9.2, pp.~501--502]{shulman} and applies it, among others, to Lawvere's reflection axiom, Cole's CRS, Osius's RepT and McLarty's replacement axiom \cite{mclarty}. His schema, replacement of contexts, differs in form from ours. Theorem~\ref{th:esquemes} proves their equivalence. What is specific to $\SR$ is the explicit formulation with restricted signatures, with $\mathrm{BF}$ and with $\mathrm{Res}$ for all domains. The part of Theorem~\ref{pa:principal} comparing $T_1$ and $T_2$ follows from this correspondence.
+
+\emph{Categories and functors.} The third axiomatization, its antecedents and the independence of its blocks are discussed in \cite{partI}. For the return with constants see Theorem~\refI{th:retornC} and the comparison following it. In dimension two, Hughes and Miranda \cite[Theorem~9.3, pp.~226--227]{hughesmiranda} reconstruct a model of their theory of the 2-category of small categories from its discrete objects. Here we work with the ordinary category of categories and functors and require the return to respect the diagram of eight constants.
+
+\emph{Invariance.} Freyd \cite[p.~59]{freyd} characterizes sentences invariant under equivalence. Blanc \cite[p.~134]{blanc} treats formulas with free variables in a diagram. Makkai \cite[§6]{makkai} extends the characterization. For $L_2$, the equivalence between admissibility and invariance in Theorem~\ref{pa:admissibles} is an instance of their results. For $L_3$, the equivalence of (i) and (ii) in Theorem~\ref{th:admissibles}(b) also follows by compactness from the Freyd--Blanc characterization for finite diagrams in the form given by Makkai \cite[§6, (3), pp.~80--81]{makkai}. The proof using the returns also provides the explicit representative in (iii). The method used to rule out bi-interpretability has precedents as well. We cite them in Section~\ref{sec:significat}.
+
+\subsection{Results used and contributions of this paper}
+
+The table separates the results we invoke from the arguments given here. The second column makes no claim of priority.
+
+\begingroup\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.399\linewidth}>{\raggedright\arraybackslash}p{.555\linewidth}@{}}
+\toprule
+Established result & Contribution of this paper\\
+\midrule
+\endhead
+Shulman \cite[7.7, 8.18 and 9.5]{shulman}. Correspondence between $\ZFC$ and $\ETCS$ with replacement of contexts. & Comparison of $\SR$ with other schemas and identification of the typed translation $I$ (\ref{th:esquemes}, \ref{le:sat}).\\
+\addlinespace
+Discrete objects and the return with constants (\refI{pr:discretes}, \refI{th:retornC}). & Transfer for the three presentations and coding of all sentences of $L_3$ (\ref{th:principal}, \eqref{eq:taucat}).\\
+\addlinespace
+Invariance and typing \cite[§6]{makkai}. & Explicit representatives, maximality and effective reduction (\ref{th:admissibles}--\ref{th:efectiva}).\\
+\addlinespace
+Action on ordinals \cite[4.9]{enayat} and the automorphism method. & Obstruction to definable functors (\ref{co:noequiv}) and separation of $T_2$ and $T_3$ with finite parameters (\ref{th:separacio23}).\\
+\addlinespace
+Classical countermodels and constructions from Paper~I. & Independence by blocks (\ref{th:indep1}, \ref{th:indep2}) and the effect of deleting $\mathrm H_2$ (§\ref{ap:h2}).\\
+\addlinespace
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{Proofs and certificates}
+
+Our metatheory is $\ZFC$. The transfer proofs are semantic, using model constructions and the completeness theorem. Some results, in particular the independence of the blocks of $\Sigma_2$ and of $\Sigma_3$, are certified with the Lean proof assistant. Section~\ref{sec:certificacio} explains what this means. The tables in Appendix~\ref{ap:lean} and Appendix~\refI{ap:lean} specify the scope of the certificates. For the main theorem, Lean checks the semantic inference from the return and satisfaction laws. For that theorem the text supplies the interpretations and the passage from validity to provability. For Theorem~\ref{th:separacio23}, Lean constructs one model of the thirteen blocks and rules out the two definable returns with finite parameters for that model and any model of the ten blocks. The extension to every model of $T_3$ is proved by hand.
+
+\subsection{Organization}
+
+Section~\ref{sec:marc} sets out the common framework. Sections~\ref{sec:classica}--\ref{sec:categories} present the theories. Sections~\ref{sec:interpretacions-mutues}--\ref{sec:principal} compare their models, interpretations and sentences. Section~\ref{ap:h2} determines the strength of the schema without $\mathrm H_2$.
+
+Statements whose headings refer to \cite{partI} are taken from that paper and given without proof. In Lemma~\ref{le:kappa} the reference applies only to (a). We prove (b) here. A reference of the form I.$n$ is to result or section $n$ of \cite{partI}.
+
+\emph{Dependencies.} Theorem~\ref{th:esquemes} allows us to apply Shulman's theorem to $\Sigma_2$ in Theorem~\ref{th:vm}. The returns \ref{th:retornM}, \ref{th:retornS} and \ref{th:retornC} give the converses for transfer and the admissibility criterion. These arguments do not depend on the independence matrices. Paper~I does not depend on this paper.
+
+\section{Logical and metatheoretical framework}\label{sec:marc}
+
+\subsection{Logic, theories and models}
+
+We work in classical first-order logic with equality. All structures have nonempty domains. The languages are
+\[
+ L_1=\{\in\},\qquad L_2=\{\Dom,\Cod,\Com\},\qquad L_3=L_2\cup\{\uu,\dd,\tr,0,1,\alpha,\beta,\gamma\},
+\]
+where $\in$, $\Dom$ and $\Cod$ are binary and $\Com$ is ternary. A schema is the set of its instances. We take all free variables in an axiom, including the parameters of a schema, to be universally quantified. For a set $\Sigma$ of sentences, $\mathrm{Cn}(\Sigma)$ is the set of sentences derivable from it.
+
+The metatheory is $\ZFC$. By completeness, $\Sigma\vdash\sigma$ if and only if $\sigma$ holds in every model of $\Sigma$. Almost all the proofs in this paper are semantic and use this equivalence. We neither construct transformations of derivations nor investigate the weakest metatheory required.
+
+A model of $\ZFC$ is a set $M$ in the metatheory equipped with a relation $\in^M$. We do not assume that $\in^M$ is actual membership, that $M$ is externally well-founded, or that its natural numbers are those of the metatheory. When we reason \emph{inside $M$}, we understand sets, functions, ranks, cardinals and $\omega$ in the sense of $M$.
+
+\subsection{Categories as first-order structures}
+
+In $L_2$ there is a single sort of individuals, which we regard as arrows. The objects are the identities. We write
+\[
+ \Ob(a):\ \Dom(a,a)\land\Cod(a,a),\qquad f:a\to b\,:\ \Dom(f,a)\land\Cod(f,b).
+\]
+We read $\Com(f,g,h)$ as $h=f;g$, meaning “$f$ followed by $g$”. Consider the following four axioms.
+\begin{description}[leftmargin=12mm,labelwidth=10mm]
+\item[$A_1$] $\forall f\,\exists!a\,\Dom(f,a)$ and $\forall f\,\exists!b\,\Cod(f,b)$.
+\item[$A_2$] $\forall f,g\,\bigl(\exists a\,(\Cod(f,a)\land\Dom(g,a))\Leftrightarrow\exists h\,\Com(f,g,h)\bigr)$.
+\item[$A_5$] $\forall f,a\,(\Dom(f,a)\Rightarrow\Com(a,f,f))$ and $\forall f,b\,(\Cod(f,b)\Rightarrow\Com(f,b,f))$.
+\item[$\Kb$] $\Com(f,g,p)\land\Com(p,h,w)\Rightarrow\exists q\,\bigl(\Com(g,h,q)\land\Com(f,q,w)\land\forall z\,(\Com(f,q,z)\Rightarrow z=w)\bigr)$.
+\end{description}
+
+\begin{proposicio}[{\cite[\refIn{pr:categoria}]{partI}}]\label{pr:categoria}
+A structure for $L_2$ satisfies $A_1$, $A_2$, $A_5$ and $\Kb$ if and only if it is a category. That is, domains and codomains are objects, the composite $f;g$ exists precisely when $\Cod\,f=\Dom\,g$ and is then unique with the prescribed endpoints, identities act as units, and composition is associative.
+\end{proposicio}
+
+\subsection{Typed formulas}
+
+A \emph{context} is a finite list of declarations of the form $A:\Ob$ or $f:A\to B$, where $A$ and $B$ are previously declared object variables. Each variable is declared exactly once. An object variable $A$ also counts as an arrow $A\to A$, namely the identity.
+
+\begin{definicio}[{\cite[\refIn{def:tipada}]{partI}}]\label{def:tipada}
+The formulas of $L_2$ that are \emph{typed} in a context $\Delta$ are those generated by the following rules.
+\begin{enumerate}[label=(T\arabic*)]
+\item $x=y$, if $x$ and $y$ have in $\Delta$ the same type $A\to B$, with the very same variables $A$ and $B$.
+\item $\Com(x,y,z)$, if $\Delta$ contains $x:A\to B$, $y:B\to C$ and $z:A\to C$.
+\item Combinations of formulas typed in $\Delta$ using logical connectives.
+\item $\exists A\,(\Ob(A)\land\varphi)$ and $\forall A\,(\Ob(A)\Rightarrow\varphi)$, if $\varphi$ is typed in $\Delta,\ A:\Ob$.
+\item $\exists f\,(f:A\to B\land\varphi)$ and $\forall f\,(f:A\to B\Rightarrow\varphi)$, if $\varphi$ is typed in $\Delta,\ f:A\to B$.
+\end{enumerate}
+In (T4) and (T5) the bound variable is fresh. A \emph{typed sentence} is a formula typed in the empty context. For $L_3$ we treat the eight constants as distinguished names. A typed formula of $L_3$ is a formula typed in a context in which these names have the declared types
+\[
+ \uu,\dd,\tr:\Ob,\qquad 0,1:\uu\to\dd,\qquad \alpha,\beta,\gamma:\dd\to\tr .
+\]
+\end{definicio}
+
+In a typed formula, $\Dom$ and $\Cod$ occur only in guards. The expression $A=B$ between two distinct object variables is untyped. Simply forbidding equality between objects would not suffice. The formula $\exists f\,(\Dom(f,A)\land\Dom(f,B))$ contains no equality and is equivalent in any category to $A=B$.
+
+An \emph{assignment} of a context $\Delta$ in a category $\cC$ assigns to each variable an object or arrow of the declared type. Two assignments $\rho$ and $\rho'$ are \emph{isomorphic} if there are isomorphisms $\iota_A:\rho(A)\to\rho'(A)$, one for each object variable, such that $\rho(f);\iota_B=\iota_A;\rho'(f)$ for each $f:A\to B$ in $\Delta$.
+
+\begin{teorema}[Invariance under isomorphism, {\cite[\refIn{th:inviso}]{partI}}]\label{th:inviso}
+If $\varphi$ is typed in $\Delta$ and $\rho$ and $\rho'$ are isomorphic, then $\cC\models\varphi[\rho]$ if and only if $\cC\models\varphi[\rho']$.
+\end{teorema}
+
+A \emph{functor} is a map from the individuals of one category to those of another that preserves $\Dom$, $\Cod$ and $\Com$. It is an \emph{equivalence} if it induces a bijection from the arrows $A\to B$ to the arrows $F(A)\to F(B)$ for all objects $A$ and $B$, and every object of the target is isomorphic to some $F(A)$. Two categories are \emph{equivalent} if there is an equivalence from one to the other. Choice in the metatheory makes this relation symmetric.
+
+\begin{teorema}[Invariance under equivalence, {\cite[\refIn{th:inveq}]{partI}}]\label{th:inveq}
+Let $F:\cC\to\cD$ be an equivalence, $\varphi$ a formula typed in $\Delta$ and $\rho$ an assignment of $\Delta$ in $\cC$. Then $\cC\models\varphi[\rho]$ if and only if $\cD\models\varphi[F\rho]$. In particular, equivalent categories satisfy the same typed sentences.
+\end{teorema}
+
+Both theorems are known. Shulman states them for his language \cite[Lemmas 3.4 and 3.5, p.~474]{shulman}. For the converse, Blanc \cite[Definitions~1 and~2, p.~133, preservation theorem, p.~134]{blanc} considers formulas whose free variables lie in a finite graph $G$. Invariance under equivalence functors on assignments of $G$ is equivalent to expressibility by a $G$-categorical formula on such assignments. Blanc sketches the proof on pp.~134--135. The graph is empty for sentences. Freyd \cite{freyd} also gives a proof sketch for sentences. We do not use the converse here.
+
+\begin{observacio}\label{ob:tipus-constants}
+The theorems hold for $L_3$ when the isomorphisms and functors respect the constants. One must check in each model that the constants have the declared types.
+
+For categories with constants of the declared types, an \emph{equivalence with constants} is an equivalence $F$ for which the image diagram is isomorphic to the designated diagram. For each object position $A$ in the diagram there must be an isomorphism $u_A:F(A)\to A'$. Each of the five arrows $f:A\to B$ must satisfy $F(f);u_B=u_A;f'$. Theorems~\ref{th:inviso} and~\ref{th:inveq} give invariance. Composites and all quasi-inverses preserve this condition by naturality of the unit and counit.
+\end{observacio}
+
+\subsection{Relativization}
+
+Let $\cC$ be a structure for $L_3$. An object $X$ is \emph{discrete} if
+\[
+ \Disc(X):\ \forall h{:}\dd\to X\ \exists u{:}\dd\to\uu\ \exists x{:}\uu\to X\ \Com(u,x,h).
+\]
+For a typed formula $\varphi$ of $L_2$, we obtain $\varphi\de$ by adding $\Disc(A)$ to the guard of each object quantifier. We do not relativize the quantifiers inside $\Disc$ again. If $\cC$ is a category, $\cD(\cC)$ is the full subcategory of discrete objects.
+
+\begin{lema}[Relativization, {\cite[\refIn{le:relativitzacio}]{partI}}]\label{le:relativitzacio}
+Let $\cC$ be a structure for $L_3$ that is a category and has at least one discrete object. Let $\varphi$ be a formula of $L_2$ typed in a context $\Delta$. For every assignment $\rho$ of $\Delta$ that assigns discrete objects to the object variables,
+\[
+ \cC\models\varphi\de[\rho]\iff\cD(\cC)\models\varphi[\rho].
+\]
+In particular, for a typed sentence $\sigma$, we have $\cC\models\sigma\de$ if and only if $\cD(\cC)\models\sigma$.
+\end{lema}
+
+The proof in \cite[Lemma~\refIn{le:relativitzacio}]{partI} uses no further property of the constants, not even that they have the intended types.
+
+\begin{observacio}\label{ob:dom-restringit}
+In countermodels, $\cC$ need not be a category. For any typed sentence $\sigma$ and any structure $\cC$ for $L_3$, we have $\cC\models\sigma\de$ if and only if $\sigma$ holds in the structure $\cC\de$ with the same individuals, the same relations $\Cod$ and $\Com$, and first relation $\Dom(f,a)\land\Disc(a)$. Indeed, the guard $\Ob(A)$ interpreted in $\cC\de$ reads $\Ob(A)\land\Disc(A)$, and the guard $f:A\to B$ is unchanged because $A$ is already discrete at that point. The certificates use this interpretation.
+\end{observacio}
+
+\subsection{Interpretations, constructions and returns}\label{sec:interpretacions}
+
+We distinguish three notions.
+\begin{itemize}
+\item An \emph{interpretation} of a theory $T$ in a theory $T'$ assigns formulas of $L(T')$ specifying a domain of tuples, an equality relation and the interpretation of each symbol of $L(T)$. In every model of $T'$ the domain must be nonempty, the second formula must define an equivalence relation compatible with the others and the quotient must be a model of $T$. This gives a translation of sentences. Unless otherwise stated, interpretations are parameter-free.
+\item A \emph{model construction} assigns to each model of $T'$ a model of $T$. The assignment need not be uniformly definable and may involve choices in the metatheory. A nondefinable choice does not by itself give an interpretation.
+\item A \emph{return} compares a model with the one obtained by applying two constructions in succession. It may be an isomorphism or an equivalence and need not be definable within the model.
+\end{itemize}
+
+To compare theorems, the constructions need not be definable. What matters is that satisfaction correspond for the sentences being compared.
+
+\begin{proposicio}[Transfer]\label{pr:transferencia}
+Let $T$ and $T'$ be theories, $\Phi$ a set of sentences of $L(T)$ and $t$ a map from $\Phi$ to the sentences of $L(T')$.
+\begin{enumerate}[label=(\alph*)]
+\item Suppose that for each model $N$ of $T'$ there is a model $M$ of $T$ such that, for every $\sigma\in\Phi$, $N\models t(\sigma)$ if and only if $M\models\sigma$. Then $T\vdash\sigma$ implies $T'\vdash t(\sigma)$ for every $\sigma\in\Phi$.
+\item Suppose that for each model $M$ of $T$ there is a model $N$ of $T'$ with the same property. Then $T'\vdash t(\sigma)$ implies $T\vdash\sigma$ for every $\sigma\in\Phi$.
+\end{enumerate}
+Moreover, under the hypothesis of (a), if $T'$ is consistent, so is $T$. The hypothesis of (b) gives the converse.
+\end{proposicio}
+\begin{proof}
+(a) Let $N$ be a model of $T'$ and $M$ the corresponding model. If $T\vdash\sigma$, then $M\models\sigma$, hence $N\models t(\sigma)$. The conclusion follows by completeness. The proof of (b) interchanges the roles of the theories. The last assertion follows from the existence of models.
+\end{proof}
+
+Equiconsistency of two theories is much weaker than the hypothesis of the proposition. It says nothing about the relationship between their theorems.
+
+\subsection{Independence of axiom blocks}
+
+\begin{definicio}[{\cite[\refIn{def:independencia}]{partI}}]\label{def:independencia}
+Let $\Sigma$ be a finite list of \emph{blocks}, each a sentence, a conjunction of sentences or a schema. A block $B$ is \emph{independent} in $\Sigma$ if some sentence in $B$ is not derivable from the union of the other blocks. The list $\Sigma$ is \emph{independent} if each of its blocks is independent.
+\end{definicio}
+
+By soundness and completeness, $B$ is independent if and only if there is a structure in which all the other blocks hold and some sentence of $B$ fails. We call such a structure a \emph{countermodel} for $B$. Three points deserve emphasis.
+\begin{itemize}
+\item Independence is a property of a \emph{presentation}, not of the theory. It depends on how the axioms of the theory are grouped into blocks and how these blocks are formulated.
+\item If $B$ is a conjunction, at least one conjunct fails in the countermodel. It need not remain independent when the other conjuncts are retained. For a schema, independence does not mean that every instance is needed.
+\item A countermodel must satisfy \emph{all} the other blocks. No background axioms are exempt. In particular, the countermodels for $A_1$, $A_2$, $A_5$ and $\Kb$ are not categories. In them we read the remaining blocks literally, including their guards.
+\end{itemize}
+
+\emph{Consistency assumptions.} We may construct a countermodel in the metatheory without further assumptions or from a given model of some theory. In the latter case the existence of that model is a hypothesis of the statement. This hypothesis is sufficient. We claim necessity only where we prove it.
+
+\subsection{What a certificate establishes}\label{sec:certificacio}
+
+Some results have certificates in Lean~4, version 4.37.1. Appendix~\ref{ap:lean} identifies the statements covered and the corresponding declarations. The following conventions specify the scope of certification.
+\begin{itemize}
+\item Formulas of $L_2$ form a data type, and satisfaction in a structure is defined recursively. A relativized sentence is evaluated in the structure $\cC\de$ of Remark~\ref{ob:dom-restringit}.
+\item The individuals of a structure form a type in \Lean{Type}. The definition allows the empty type. The certified countermodels of $\Sigma_2$ are nonempty because a block fails in each of them (\Lean{Revisio4.contra2\_no\_buit}). The certified model of $\Sigma_2$ is also nonempty (\Lean{Revisio4.consistencia\_no\_buida}, using \Lean{Deu.base}). Structures for $\Sigma_3$ contain the constants and are therefore nonempty as well.
+\item A certified independence result asserts that there exists a structure in which the other blocks hold and the block in question fails. This is a semantic assertion. For these results the text infers nonderivability by soundness.
+\item The metatheory of a certificate differs from $\ZFC$. It is Lean's type theory. The only auxiliary axioms reported by \Lean{\#print axioms} for the certified theorems are \Lean{propext}, \Lean{Quot.sound} and \Lean{Classical.choice}. This list does not enumerate the principles of the type theory. A certificate may therefore dispense with a hypothesis required by the written proof.
+\item A partial certificate covers only the specified part of the statement.
+\end{itemize}
+We indicate when a proof relies solely on a certificate.
+
+
+\section{The classical foundation}\label{sec:classica}
+
+In this section we study a list $\Sigma_1$ of seven axiom blocks for membership. We first compare it with $\ZFC$ and then construct a countermodel for each block. The independence results have classical precedents. We give all the countermodels because independence depends on how both the axiom in question and the remaining axioms are formulated, and we need all seven assertions for the same list. We do not claim that every construction coincides with the one in the cited source.
+
+\subsection{The seven blocks}
+
+The language has a single symbol, the binary relation $\in$. We use the abbreviations
+\[
+ \buit(x):\ \neg\exists z\,(z\in x),\qquad \disj(x,y):\ \neg\exists z\,(z\in x\land z\in y),
+\]
+with the convention on free variables from Section~\ref{sec:marc}.
+
+\begin{definicio}\label{def:sigma1}
+The list $\Sigma_1$ consists of the following blocks.
+\begin{description}[leftmargin=2.6em,labelwidth=2em,labelsep=.6em]
+\item[$C_1$] \emph{Extensionality.} $\forall z\,(z\in x\leftrightarrow z\in y)\rightarrow x=y$.
+\item[$C_2$] \emph{Union.} $\exists y\,\forall z\,\bigl(z\in y\leftrightarrow\exists u\,(u\in x\land z\in u)\bigr)$.
+\item[$C_3$] \emph{Power set.} $\exists y\,\forall z\,\bigl(z\in y\leftrightarrow\forall u\,(u\in z\rightarrow u\in x)\bigr)$.
+\item[$C_4$] \emph{Infinity.} $\exists I\,\bigl[\exists e\in I\;\buit(e)\ \land\ \forall y\in I\;\exists z\in I\;\forall u\,(u\in z\leftrightarrow u\in y\lor u=y)\bigr]$.
+\item[$C_5$] \emph{Replacement.} For each formula $\varphi(x,y,\vec p)$ in which neither $a$ nor $b$ occurs free, and for $y'$ a variable that does not occur in the formula,
+\[
+ \forall x,y,y'\,\bigl(\varphi(x,y,\vec p)\land\varphi(x,y',\vec p)\rightarrow y=y'\bigr)\rightarrow
+ \forall a\,\exists b\,\forall y\,\bigl(y\in b\leftrightarrow\exists x\,(x\in a\land\varphi(x,y,\vec p))\bigr),
+\]
+where $\varphi(x,y',\vec p)$ is obtained by replacing $y$ with $y'$ without capture.
+\item[$C_6$] \emph{Foundation.} $\neg\buit(x)\rightarrow\exists y\,(y\in x\land\disj(y,x))$.
+\item[$C_7$] \emph{Choice.} If every member of $F$ is nonempty and $\disj(x,y)$ for all distinct members $x,y$ of $F$, then $\exists t\,\forall x\in F\,\exists!z\,(z\in x\land z\in t)$.
+\end{description}
+\end{definicio}
+
+Write $T_1=\mathrm{Cn}(\Sigma_1)$. The schema $C_5$ counts as one block. We state choice in terms of a transversal to avoid presupposing the existence of the union of the family.
+
+\begin{proposicio}\label{pr:zfc}
+$\Sigma_1$ and $\ZFC$ have the same theorems.
+\end{proposicio}
+\begin{proof}
+We compare $\Sigma_1$ with the list in \cite[pp.~3 and 12--13]{jech}. It includes axioms $C_1$, $C_2$, $C_3$, $C_5$ and $C_6$. In $\ZFC$ the set $\omega$ witnesses $C_4$, and the range of a choice function on $F$ is a transversal, giving $C_7$.
+
+Conversely, work in $\Sigma_1$. \emph{Separation.} Apply $C_5$ to the formula $\psi(x,\vec p)\land y=x$. \emph{Replacement on a set.} If $\psi(x,y,\vec p)$ is functional only for $x$ in a set $A$, apply $C_5$ to the formula $x\in s\land\psi(x,y,\vec p)$, where $s$ is a new parameter with value $A$. This formula is functional without restriction. \emph{Pairing.} Let $I$ and $e$ be as in $C_4$ and let $e'\in I$ be the set that $C_4$ assigns to $e$. Then $e\in e'$, so $e'$ is nonempty. Given $a$ and $b$, the formula $(\buit(x)\land y=a)\lor(\neg\buit(x)\land y=b)$ is functional and the image of $I$ is $\{a,b\}$. \emph{Infinity.} By $C_1$, $I$ contains $\varnothing$ and is closed under $y\mapsto y\cup\{y\}$. \emph{Choice.} We now have all the axioms of $\ZF$. Let $X$ be a set of nonempty sets. The sets $\{u\}\times u$, for $u\in X$, are nonempty and pairwise disjoint. If $t$ is a transversal for this family, $t\cap\bigcup_{u\in X}(\{u\}\times u)$ is the graph of a choice function on $X$.
+\end{proof}
+
+The proof derives pairing and separation, both absent from the list. The last step also shows that $C_7$ and the axiom of choice are equivalent over $\ZF$ and that $\Sigma_1\setminus\{C_7\}$ axiomatizes $\ZF$.
+
+\subsection{Transitive structures}
+
+Let $M$ be a nonempty transitive set equipped with membership. The formulas $\buit$ and $\disj$ and the inclusion relation have the same meaning in $M$ as in the universe. In $M$, $C_1$ holds. So does $C_6$. Indeed, if $x\in M$ is nonempty, an $\in$-minimal element $y$ of $x$ belongs to $M$ and is disjoint from $x$.
+
+For an infinite cardinal $\kappa$, let $G_\kappa$ be the class of sets $x$ such that each element of the transitive closure of $\{x\}$ has cardinality less than $\kappa$. The bound applies to each element of the transitive closure individually. The transitive closure itself may be larger. This distinction matters when $\kappa$ is singular.
+
+\begin{lema}\label{le:gk}
+Let $\kappa$ be an infinite cardinal.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $G_\kappa$ is a transitive set, and every $A\subseteq G_\kappa$ with $|A|<\kappa$ belongs to $G_\kappa$.
+\item In $G_\kappa$, $C_1$, $C_5$, $C_6$ and $C_7$ hold.
+\item $C_2$ holds there if $\kappa$ is regular and fails if $\kappa=\beth_\omega$.
+\item $C_3$ holds there if $2^\lambda<\kappa$ for every $\lambda<\kappa$ and fails if $\kappa=\aleph_1$.
+\item $C_4$ holds there if and only if $\kappa>\aleph_0$.
+\end{enumerate}
+\end{lema}
+Functional images still have size less than $\kappa$ when $\kappa$ is singular. A union can have size $\kappa$. See Supplement S1 for the proof.
+
+\begin{lema}\label{le:vww}
+In $V_{\omega+\omega}$ all the blocks of $\Sigma_1$ hold except $C_5$, which fails.
+\end{lema}
+The failing instance sends $n$ to $\omega+n$ with parameter $\omega$. Each finite computation belongs to the model and the image of $\omega$ has rank $\omega+\omega$. See Supplement S2 for the proof.
+
+\subsection{Recoding membership}
+
+\begin{lema}\label{le:recod}
+Let $M$ be a model of $\ZFC$ and let $F,G:M\to M$ be class functions definable in $M$ such that $F(G(x))=x$ for every $x$ and $F^{-1}[A]$ is a set of $M$ for every set $A$ of $M$. Let $N$ be the structure with the same individuals as $M$ and the relation
+\[
+ x\eps y\iff x\in^M F(y).
+\]
+Then $N$ satisfies $C_2$, $C_3$, $C_4$, $C_5$ and $C_7$.
+\end{lema}
+Inside $M$, the $\eps$-members of $G(A)$ are exactly the elements of $A$. For $C_3$ apply this to $F^{-1}[\Pow(F(x))]$. Supplement S3 checks all five blocks without assuming that $M$ is standard.
+
+When $F$ is bijective, this is the Rieger--Bernays permutation method \cite[Exercise~II.9.2, p.~148]{kunen}.
+
+\subsection{Twins}
+
+We construct a structure in which each individual has a twin with the same members. The technique is known. In notes by Holmes presenting results of Scott \cite{scott}, each represented extension has two representatives. A permutation interchanging them bounds the rank of the value of a functional formula in terms of the ranks of the input and the parameters \cite[pp.~4--6]{holmes}. Holmes constructs a different structure within Zermelo set theory. We give the full proof for the structure $N$ and the literal form of $C_5$. By recursion on the ordinals let
+\[
+ N_\alpha=\Pow\Bigl(\,\bigcup_{\beta<\alpha}N_\beta\Bigr)\times\{0,1\},
+\]
+and let $N=\bigcup_{\alpha<\omega+\omega}N_\alpha$, with the relation $x\eps(A,c)\iff x\in A$. The sets $N_\alpha$ increase with $\alpha$. The \emph{rank} $\rho(x)$ of an individual $x$ is the least $\alpha$ such that $x\in N_\alpha$.
+
+\begin{lema}\label{le:bessons}
+In $N$ all the blocks of $\Sigma_1$ hold except $C_1$, which fails.
+\end{lema}
+\begin{proof}
+The $\eps$-members of $x$ have rank less than $\rho(x)$. A subset $A$ of $N$ is the collection of $\eps$-members of an individual if and only if it is \emph{bounded}, that is, if $A\subseteq N_\beta$ for some $\beta<\omega+\omega$. In that case exactly two individuals represent it, $(A,0)$ and $(A,1)$. Thus $C_1$ fails.
+
+\emph{$C_2$ and $C_3$.} The $\eps$-members of the $\eps$-members of $x$ have rank less than $\rho(x)$. An individual all of whose $\eps$-members are among those of $x$ has rank at most $\rho(x)$. Both collections are therefore bounded. \emph{$C_4$.} Let $e_0=(\varnothing,0)$ and $e_{n+1}=(A_n\cup\{e_n\},0)$, where $A_n$ is the first component of $e_n$. All these individuals have finite rank, and $(\{e_n:n<\omega\},0)$ is a witness. \emph{$C_6$.} If $x$ has any $\eps$-members, one of least rank has none in common with $x$. \emph{$C_7$.} Let $X$ be a family as in $C_7$. Choose one $\eps$-member of each $\eps$-member of $X$. The chosen individuals form a bounded subset and, by disjointness, exactly one belongs to each $\eps$-member of $X$.
+
+\emph{$C_5$.} Let $y_0=(A,c)$ be an individual and $y_1=(A,1-c)$ its twin. Define $\pi:N\to N$ by recursion on rank. Let $\pi$ interchange $y_0$ and $y_1$, and put $\pi(B,d)=(\pi[B],d)$ in all other cases. Induction on rank, including limit ranks, gives the following facts. First, $\pi$ fixes every individual of rank less than $\rho(y_0)$. In particular, $\pi[A]=A$. Second, $\pi$ preserves rank since the elements of $\pi[B]$ have the same ranks as those of $B$. Third, $\pi\pi$ is the identity. Indeed, if $(B,d)$ is neither twin, neither is $(\pi[B],d)$, since $\pi[B]=A=\pi[A]$ would imply $B=A$, and $\pi[\pi[B]]=B$ by the induction hypothesis. Hence $\pi$ is bijective. In all cases, including the twins, the first component of $\pi(B,d)$ is $\pi[B]$, and $x\in B$ is equivalent to $\pi(x)\in\pi[B]$. Thus $\pi$ is an automorphism of $N$.
+
+Now let $\varphi(x,y,\vec p)$ be a formula functional in $N$ for parameters $\vec p$, and suppose $\varphi(x,y_0,\vec p)$ holds. If $\rho(y_0)$ exceeded the ranks of $x$ and all the parameters, $\pi$ would fix them and we would also have $\varphi(x,y_1,\vec p)$ with $y_1\ne y_0$. This contradicts functionality. Thus $\rho(y_0)$ is at most the greatest of these ranks. As $x$ ranges over the $\eps$-members of an individual $a$, the corresponding $y$ have rank at most the maximum of $\rho(a)$ and the ranks of the parameters. They therefore form a bounded subset.
+\end{proof}
+
+\subsection{Independence}
+
+\begin{teorema}\label{th:indep1}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item None of the blocks $C_1$, $C_2$, $C_3$, $C_4$ and $C_5$ follows from the other six.
+\item If $\ZFC$ has a model, $C_6$ does not follow from the other six.
+\item If $\ZF$ has a model in which choice fails, $C_7$ does not follow from the other six.
+\end{enumerate}
+\smallskip\noindent Consequently, if $\ZFC$ is consistent, no block of $\Sigma_1$ follows from the other six.
+\end{teorema}
+
+\begin{proof}
+(a) For $C_1$ use Lemma~\ref{le:bessons}. By Lemma~\ref{le:gk}, $G_\kappa$ refutes only $C_2$ for $\kappa=\beth_\omega$, only $C_3$ for $\kappa=\aleph_1$ and only $C_4$ for $\kappa=\aleph_0$. Indeed, $\beth_\omega$ is a strong limit cardinal, $\aleph_1$ is regular, and $\aleph_0$ is regular and satisfies the condition in (iv). For $C_5$ use Lemma~\ref{le:vww}. These structures are sets in the metatheory.
+
+(b) Let $M$ be a model of $\ZFC$. Apply Lemma~\ref{le:recod}. Let $F=G$ be the permutation interchanging $\varnothing$ and $\{\varnothing\}$ and fixing everything else. Since $F$ is injective, $N$ satisfies $C_1$. The only $\eps$-member of $\varnothing$ is $\varnothing$ itself, since $F(\varnothing)=\{\varnothing\}$. Hence $\varnothing$ is nonempty in $N$ and its only member has a member in common with it. Thus $C_6$ fails.
+
+(c) As we observed after Proposition~\ref{pr:zfc}, $\Sigma_1\setminus\{C_7\}$ axiomatizes $\ZF$, and over $\ZF$ the block $C_7$ is equivalent to the axiom of choice.
+
+For the last assertion, if $\ZFC$ is consistent, it has a model by completeness. By Cohen's theorem, $\ZF+\neg C_7$ is also consistent \cite[Theorem~14.36, p.~221]{jech} and has a model.
+\end{proof}
+
+For $C_5$, the theorem says that at least one instance of the schema does not follow from the other blocks. The following matrix summarizes the proof. Each row represents a structure. The sign $+$ means that the block holds and $-$ that it fails.
+
+\begin{center}\small
+\begin{tabular}{@{}llccccccclll@{}}
+\toprule
+Block & Structure & $C_1$ & $C_2$ & $C_3$ & $C_4$ & $C_5$ & $C_6$ & $C_7$ & Proof & Assumption\\
+\midrule
+$C_1$ & twins & $-$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & Lemma \ref{le:bessons} & none\\
+$C_2$ & $G_\kappa$, $\kappa=\beth_\omega$ & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & $+$ & Lemma \ref{le:gk} & none\\
+$C_3$ & $G_\kappa$, $\kappa=\aleph_1$ & $+$ & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & Lemma \ref{le:gk} & none\\
+$C_4$ & $G_\kappa$, $\kappa=\aleph_0$ & $+$ & $+$ & $+$ & $-$ & $+$ & $+$ & $+$ & Lemma \ref{le:gk} & none\\
+$C_5$ & $V_{\omega+\omega}$ & $+$ & $+$ & $+$ & $+$ & $-$ & $+$ & $+$ & Lemma \ref{le:vww} & none\\
+$C_6$ & $a$ with $a=\{a\}$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & $+$ & Lemma \ref{le:recod} & model of $\ZFC$\\
+$C_7$ & $\ZF+\neg C_7$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & Cohen & model of $\ZF+\neg C_7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first column identifies the block that fails in each row. The last gives a sufficient condition for the existence of the structure. For $C_6$ and $C_7$ it is also necessary, as the next remark shows.
+
+\begin{observacio}[The hypothesis for $C_6$]
+The hypothesis in (b) is also necessary. If $C_6$ does not follow from the other blocks, $\Sigma_1\setminus\{C_6\}$ is consistent. In any model of this theory the sets that are well-founded in the sense of the model, namely those that have a rank in it, form a model of $\ZFC$. This class is transitive, contains $\omega$, and is closed under unions and power sets by the rank bounds. Relativize the formulas of each instance of replacement to this class. Replacement in the model collects the values and also their ranks. A common ordinal bound on these ranks shows that the set of values has a rank. Foundation follows because every nonempty set has an element of least rank. Choice is preserved because the transversal can be restricted to the union of the family. All these arguments are internal to the model. For $C_7$ the hypothesis in (c) is equivalent to independence by Proposition~\ref{pr:zfc} and completeness.
+\end{observacio}
+
+\begin{observacio}[The form of replacement]\label{ob:forma}
+Lemma~\ref{le:bessons} depends on the form of $C_5$. The antecedent requires uniqueness of $y$, which rarely holds in a structure with twins. Lévy \cite[p.~142]{levy} explains this weakness and reports that Scott \cite{scott} interpreted $\ZF$ without extensionality in Zermelo set theory. Pollard describes Scott's model as a structure consisting of subsets of $V_{\omega+\omega}$ and observes that replacement with domain $\omega$ suffices to construct it \cite[p.~369]{pollard}.
+
+Let $C_5^*$ be the schema obtained by replacing, in the antecedent of $C_5$, the equality $y=y'$ with $\forall u\,(u\in y\leftrightarrow u\in y')$. With $C_5^*$ in place of $C_5$, $C_1$ still does not follow from the other blocks if $\ZFC$ has a model $M$. Apply Lemma~\ref{le:recod} to the following functions. Put $F(0)=0$, $F(n+1)=n$ for $n\in\omega$ and $F(x)=x$ if $x\notin\omega$. Put $G(n)=n+1$ for $n\in\omega$ and $G(x)=x$ otherwise. Then $F(G(x))=x$ and $F^{-1}[A]$ is contained in the set $A\cup\{0\}\cup\{n+1:n\in A\cap\omega\}$. The individuals $0$ and $1$ have no $\eps$-members, so $C_1$ fails. To see that $C_6$ holds, observe that $F(x)$ never has higher rank than $x$, and an element $z$ of $F(y)$ of least rank has no $\eps$-member in $F(y)$. We show that $C_5^*$ holds. Let $\varphi^F$ be the translation of $\varphi$ used in Lemma~\ref{le:recod}. By the antecedent of $C_5^*$ and extensionality in $M$, the relation $\exists y\,(\varphi^F(x,y,\vec p)\land F(y)=v)$ assigns to each $x$ at most one $v$. Replacement in $M$ gives the set $B$ of values $v$ corresponding to $x\in F(a)$. By separation the $y\in F^{-1}[B]$ for which $\varphi^F(x,y,\vec p)$ holds for some $x\in F(a)$ form a set $A$, and $G(A)$ is the witness.
+
+For historical comparison, Lévy \cite[p.~142]{levy} reports that Scott derives the consistency of $\ZF$ from the consistency of the theory without extensionality with uniqueness up to coextensionality. The change to the uniqueness clause described by Lévy is the one in $C_5^*$. We have not consulted Scott's original paper and do not identify his other assumptions with our blocks here. The preceding construction is independent of this comparison. Enayat also studies replacement with uniqueness up to coextensionality under different hypotheses, including a strongly inaccessible cardinal \cite[Lemma~6.6 and Remark~6.7, pp.~33--34]{enayat}.
+\end{observacio}
+
+\begin{observacio}[Sources]
+The structure $G_{\beth_\omega}$ and the independence of union appear in Oman \cite[§2, Theorem~1, p.~284]{oman}. If $\kappa$ is regular, $G_\kappa$ is the set $H(\kappa)$ of sets whose transitive closures have cardinality less than $\kappa$. Kunen uses $H(\aleph_1)$ for power set and $V_{\omega+\omega}$ for replacement \cite[p.~107]{kunen}. Union holds in every $H(\kappa)$ \cite[Corollary~II.2.7, p.~112]{kunen}, which is why the countermodel for union calls for a singular cardinal and the definition of $G_\kappa$. The countermodel for foundation also appears in \cite[p.~148]{kunen}.
+\end{observacio}
+
+
+\section{Foundations in terms of maps}\label{sec:estructural}
+
+In this section we study a list $\Sigma_2$ of ten blocks in the language $L_2$. Its models, the models built from sets and the countermodels for each block are studied in \cite[§\refIn{sec:estructural}]{partI}. Here we recall the list and the results we shall use, compare the schema with other replacement schemas and prove the independence of the blocks.
+
+\subsection{The ten blocks}
+
+Appendix~\refI{ap:sigma2} gives the literal formulas. We describe their interpretation in a category. A \emph{point} of $X$ is an arrow $S\to X$ with $S$ terminal. We write $!_X$ for the unique arrow $X\to S$ and $A$ for the identity of $A$.
+
+\begin{definicio}[{\cite[\refIn{def:sigma2}]{partI}}]\label{def:sigma2}
+$\Sigma_2$ consists of the following blocks.
+\begin{description}[leftmargin=3.6em,labelwidth=3em,labelsep=.6em]
+\item[$A_1$] Every arrow has a unique domain and a unique codomain.
+\item[$A_2$] The arrows $f$ and $g$ have a composite if and only if $\Cod\,f=\Dom\,g$.
+\item[$A_5$] Identities act as units.
+\item[$\Kb$] If $p$ is a composite of $f$ and $g$ and $w$ is a composite of $p$ and $h$, then $g$ and $h$ have a composite $q$ such that $w$ is the only composite of $f$ and $q$.
+\item[$\Uu$] There is a terminal object.
+\item[$\Pp$] Every object $X$ has a power object, that is, an object $P$ and a relation $E$ between $X$ and $P$ such that every relation between $X$ and an object $Y$ arises from a unique arrow $Y\to P$, and every arrow $Y\to P$ arises from a relation.
+\item[$\Dd$] For every terminal object $S$ there is an object $X$ with no arrow $S\to X$.
+\item[$\Nn$] For every terminal object $S$ there is a natural numbers object given by arrows $z:S\to N$ and $s:N\to N$ universal for definition by recursion.
+\item[$\AC$] Every epimorphism has a section.
+\item[$\SR$] \emph{Structural replacement.} Suppose that to each point $i$ of $I$ there corresponds a structure $\mathcal X_i$ satisfying $\varphi(i,\mathcal X_i)$, determined up to unique isomorphism. Then there exists a structured family $p:W\to I$ whose fibers are structures with this property. This is a schema with one instance for each signature and each typed formula $\varphi$.
+\end{description}
+\end{definicio}
+
+We write $T_2=\mathrm{Cn}(\Sigma_2)$.
+
+A \emph{relation} between $X$ and $Y$ is a jointly monic pair $m=(m_1,m_2)$ of arrows $m_1:D\to X$ and $m_2:D\to Y$. Thus $\Pp$ makes no reference to products. For $u:Z\to X$ and $v:Z\to Y$ we write $(u,v)\rin m$ if there is an $h:Z\to D$ such that $h;m_1=u$ and $h;m_2=v$. This $h$ is unique. In the notation of Appendix~\refI{ap:sigma2}, $c:Y\to P$ is the \emph{code} of $m$ if
+\begin{equation}\label{eq:codi}
+ (u,v)\rin m\iff(u,\,v;c)\rin E\qquad\text{for all }Z,\ u:Z\to X,\ v:Z\to Y,
+\end{equation}
+where $E$ denotes the relation $(e_1,e_2)$. Block $\Pp$ says that every relation between $X$ and $Y$ has a unique code and that every arrow $Y\to P$ is such a code.
+
+The literal formulas show that $\Uu$, $\Pp$, $\Dd$, $\Nn$ and $\AC$ are typed sentences. So is every instance of $\SR$, since all the components in Appendix~\refI{ap:sr} have guards and $\varphi$ is typed. Lean certifies this fact. Proposition~\ref{pr:categoria} and Theorem~\ref{th:inveq} give the following result.
+
+\begin{corollari}[{\cite[\refIn{co:sigma2-equiv}]{partI}}]\label{co:sigma2-equiv}
+If $\cC$ is a model of $\Sigma_2$ and $\cD$ is a category equivalent to $\cC$, then $\cD$ is a model of $\Sigma_2$.
+\end{corollari}
+
+The first four blocks are untyped. They quantify over all individuals without guards.
+
+
+\subsection{\texorpdfstring{Models of $\Sigma_2$}{Models of Sigma 2}}
+
+Write $(\mathrm W)$ for the property that points separate parallel arrows. We take $\ETCS$ to be the theory of nondegenerate elementary toposes satisfying $(\mathrm W)$ and having a natural numbers object and choice. By Proposition~\refI{pr:topos} and Theorem~\refI{th:punts}, every model of $\Sigma_2$ is an elementary topos satisfying $(\mathrm W)$. We recall the following corollary.
+
+\begin{corollari}[{\cite[\refIn{co:etcs}]{partI}}]\label{co:etcs}
+The models of $\Sigma_2$ are precisely the models of $\ETCS$ satisfying $\SR$.
+\end{corollari}
+
+\subsection{Comparison with other schemas}
+
+Several other schemas for $\ETCS$ appear in the literature. We compare two of them.
+\begin{itemize}
+\item Shulman's \emph{replacement of contexts} \cite[p.~487]{shulman}. Let $\Theta$ be a finite list of declarations of new objects and arrows. If for every point $i$ of $I$ there is a solution $\Theta_i$ of $\varphi(i,\Theta)$, unique up to unique isomorphism, then there is a solution of $\Theta$ in the slice category over $I$ whose fiber at each $i$ is a solution of $\varphi(i,\Theta)$. A fixed object $C$ is represented there by the projection $I\times C\to I$.
+\item McLarty's schema \cite[§8, p.~48]{mclarty}, restricted to typed formulas. If for every point $i$ of $I$ there is an $X_i$ such that, for every $Y$, $\varphi(i,Y)$ is equivalent to $Y\cong X_i$, then there is a $p:W\to I$ whose fiber at each $i$ is isomorphic to $X_i$.
+\end{itemize}
+
+Shulman allows terms for composites and identities, with equalities between parallel terms \cite[Definition~3.1 and Notation~3.2, pp.~473--474]{shulman}. Within each atom we represent the identity of $X$ by $X$ in arrow position. Working from the inside out, we replace each composite by a fresh variable of the appropriate type. We existentially bind these variables in the conjunction of the defining $\Com$ atoms and the resulting equality. Existence and uniqueness of each composite give a local equivalence preserved under negation and quantification. Conversely, we read $\Com(f,g,h)$ as equality of the composite with $h$ and an object variable in arrow position as its identity. Contexts and their isomorphisms correspond. McLarty appeals to structural invariance of formulas and refers to earlier work \cite{mclartynums}. Here we explicitly restrict attention to the typed formulas of Definition~\ref{def:tipada}.
+
+\begin{teorema}\label{th:esquemes}
+Over $\ETCS$ the following are equivalent. \textup{(i)} $\SR$. \textup{(ii)} Replacement of contexts. \textup{(iii)} McLarty's schema for typed formulas.
+\end{teorema}
+\begin{proof}
+Shulman proves that over $\ETCS$, replacement of contexts is equivalent to each of two conditions \cite[Proposition~7.7, p.~488]{shulman}. The first is \emph{collection of sets}. If for every point $i$ of $I$ there is an $X$ such that $\varphi(i,X)$, there is an epimorphism $q:V\to I$ and a family over $V$ whose fiber at each point $v$ is an object $X$ satisfying $\varphi(v;q,X)$. The second is collection of both sets and functions together with \emph{full separation}, which says that the points $i$ of $I$ satisfying a property $\psi(i)$ are the points of a subobject of $I$.
+
+\emph{Each of (i) and (iii) implies separation.} Given $\psi(i)$, take for $\varphi(i,X)$ the formula saying that $X$ is terminal if $\psi(i)$ and initial otherwise. The resulting family $p:W\to I$ is injective on points and hence monic. It is the required subobject.
+
+Choice in $\ETCS$ well-orders every object \cite[following Lemma~9.1, p.~501]{shulman}.
+
+\emph{Each of (i) and (iii) implies collection of sets.} We follow Shulman's argument. Suppose that for each $i$ there is an $X$ satisfying $\varphi(i,X)$. Let $\varphi'(i,X,R)$ be the formula asserting that $R$ is a well-order on $X$, that $\varphi(i,X)$ holds and that no proper initial segment of $X$ satisfies $\varphi(i,-)$. To obtain a solution, choose an $X$ satisfying $\varphi(i,X)$ and a well-order on it. If any proper initial segment satisfies $\varphi(i,-)$, take the least such segment. It exists by the separation just established, applied to the points $x$ of $X$ for which the segment preceding $x$ satisfies $\varphi(i,-)$. If the resulting subobject has a point, it has a least one. The solution is unique up to unique isomorphism because, of any two nonisomorphic well-orders, one is isomorphic to a proper initial segment of the other, and $\varphi$ is invariant under isomorphism. This comparison of well-orders uses no schema. In particular, it does not presuppose the replacement we are seeking to derive. The relation pairing $x$ in $X$ with $x'$ in $X'$ when their predecessor segments are isomorphic is defined by quantifying only over subobjects of $X\times X'$, so it is a subobject of $X\times X'$ in $\ETCS$. By rigidity of well-orders it is the graph of an isomorphism between an initial segment of $X$ and one of $X'$. If both segments were proper and $a$ and $b$ were the first omitted points, the relation itself would induce an isomorphism between the segments preceding $a$ and $b$. By definition $(a,b)$ would already belong to the relation, a contradiction. Applying $\SR$ with one binary relation, or McLarty's schema to $\exists R\,\varphi'(i,X,R)$, gives a family over $I$ with the required fibers, and $q$ can be the identity.
+
+\emph{(ii) implies (i).} An instance of $\SR$ gives the context consisting of $X$, the $D_j$ and the arrows $r_{j,l}$, with the formula $\mathrm{BF}\land\varphi$. An isomorphism of contexts consists of an isomorphism $u:X\to X'$ and compatible isomorphisms $w_j:D_j\to D'_j$. Here $u$ determines the $w_j$ by $\mathrm{BF}$. Thus $\mathrm H_1$ and $\mathrm H_2$ give the hypothesis of (ii). We obtain $p:W\to I$, objects $D^W_j$ over $I$ and arrows into $W$ or into $I\times C$, in the latter case followed by projection onto $C$. Each component has at least one variable coordinate, which determines the index. Thus two points of $D^W_j$ with the same images lie in the same fiber and coincide there. Since points separate arrows, $\mathrm{BF}(\mathcal W)$ holds. For $\mathrm{Res}$, let $(v_l)_l$ be a tuple with domain $Z$ whose variable coordinates take values in the fiber $X_i$. If it factors through $D_{j,i}$, composing with the fiber inclusions gives a factorization through $D^W_j$. Conversely, if the transported tuple factors through $h:Z\to D^W_j$, a variable coordinate shows that $h$ followed by projection onto $I$ is $!_Z;i$. By the pullback property, $h$ factors through the fiber $D_{j,i}$. The variable coordinates of this factorization are the $v_l$ since the inclusion $X_i\to W$ is monic, and the fixed coordinates are unchanged.
+
+\emph{(ii) implies (iii).} By collection there is an epimorphism $q:V\to I$ and a family over $V$ whose fiber at $v$ is isomorphic to $X_{v;q}$. By $\AC$, $q$ has a section. Pulling back the family along this section gives the required family.
+\end{proof}
+
+There is a more general way to compare schemas. Shulman proves that two schemas are equivalent over $\ETCS$ if each satisfies two conditions. The category of sets of a model of $\ZFC$ must satisfy the schema, and the universe of graphs of a model of $\ETCS$ satisfying the schema must be a model of $\ZFC$ \cite[Proposition~9.2, pp.~501--502]{shulman}. He includes his own schemas, Lawvere's reflection axiom, Cole's CRS, Osius's RepT and McLarty's replacement axiom. Theorem~\ref{th:esquemes} is independent of this criterion. It compares the schemas directly and shows where the restrictions on signatures, $\mathrm{BF}$ and $\mathrm{Res}$ enter the proof.
+
+
+\subsection{Models built from sets}
+
+Let $\mathcal U$ be a set of sets with the following two properties. Some member of $\mathcal U$ has at least two elements, and every set that embeds into a member of $\mathcal U$ is in bijection with a member of $\mathcal U$. Let $\cC_{\mathcal U}$ be the category whose objects are the members of $\mathcal U$ and whose arrows are all functions between them. The individuals are triples $(X,Y,f)$, and an object $X$ is the triple representing its identity.
+
+Recall the construction in \cite[Theorem~\refIn{th:setm}]{partI}. If $M$ is a model of $\ZFC$, let $\Set(M)$ be the structure whose individuals are the triples $(X,Y,f)$ in $M$ for which $f$ is, in $M$, a function from $X$ to $Y$, with $\Dom$, $\Cod$ and $\Com$ as in $\cC_{\mathcal U}$.
+
+\begin{teorema}[{\cite[\refIn{th:setm}]{partI}}]\label{th:setm}
+If $M$ is a model of $\ZFC$, then $\Set(M)$ is a model of $\Sigma_2$. In particular, if $\ZFC$ is consistent, so is $\Sigma_2$.
+\end{teorema}
+
+The countermodels for the blocks of $\Sigma_2$ are constructed in \cite[§\refIn{sec:estructural}]{partI}. They are the categories $\cC_{\omega\cup\{\omega\}}$ and $\cC_\omega$ for $\Pp$ and $\Nn$, respectively (Lemma~\refI{le:mides}), two small categories (Lemma~\refI{le:petites}), the tower $V_{\omega+\omega}$ for structural replacement (Lemma~\refI{le:torre}), sets with an involution for choice (Lemma~\refI{le:involucions}) and modifications of the relations for the four untyped blocks (Lemmas~\refI{le:visibles} to~\refI{le:kb}). The following theorem brings them together.
+
+\subsection{Independence}
+
+\begin{teorema}\label{th:indep2}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item None of the blocks $\Uu$, $\Pp$, $\Dd$, $\Nn$ and $\SR$ follows from the other nine.
+\item If $\Sigma_2$ has a model, none of $A_1$, $A_2$, $A_5$ and $\Kb$ follows from the other nine.
+\item If $\ZFC$ has a model, $\AC$ does not follow from the other nine.
+\end{enumerate}
+\smallskip\noindent Consequently, if $\ZFC$ is consistent, no block of $\Sigma_2$ follows from the other nine.
+\end{teorema}
+
+\begin{proof}
+Part (a) follows from Lemmas~\refI{le:petites}, \refI{le:mides} and~\refI{le:torre}, part (b) from Lemmas~\refI{le:a1a5}, \refI{le:a2} and~\refI{le:kb}, and part (c) from Lemma~\refI{le:involucions}. If $\ZFC$ is consistent, it has a model and so does $\Sigma_2$ by Theorem~\ref{th:setm}.
+\end{proof}
+
+Lean constructs a model of $\Sigma_2$ and a countermodel for each of the ten literal blocks. These semantic statements have no consistency hypotheses.
+
+The following matrix summarizes the proof. Each row represents a structure. The sign $+$ means that the block holds and $-$ that it fails. The last six structures are categories.
+
+\begin{center}\small\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}llcccccccccclll@{}}
+\toprule
+Block & Structure & $A_1$ & $A_2$ & $A_5$ & $\Kb$ & U & P & D & N & AC & SR & Proof & Assumption\\
+\midrule
+$A_1$ & no domain & $-$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & Lemma \refI{le:a1a5} & model of $\Sigma_2$\\
+$A_2$ & extra composite & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & Lemma \refI{le:a2} & model of $\Sigma_2$\\
+$A_5$ & nonunital domain & $+$ & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & Lemma \refI{le:a1a5} & model of $\Sigma_2$\\
+$\Kb$ & added triple & $+$ & $+$ & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & Lemma \refI{le:kb} & model of $\Sigma_2$\\
+\addlinespace
+$\Uu$ & two objects & $+$ & $+$ & $+$ & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & $+$ & Lemma \refI{le:petites} & none\\
+$\Pp$ & $\cC_{\omega\cup\{\omega\}}$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & $+$ & $+$ & $+$ & $+$ & Lemma \refI{le:mides} & none\\
+$\Dd$ & one individual & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & $+$ & $+$ & $+$ & Lemma \refI{le:petites} & none\\
+$\Nn$ & $\cC_\omega$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & $+$ & $+$ & Lemma \refI{le:mides} & none\\
+$\AC$ & involutions & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & $+$ & Lemma \refI{le:involucions} & model of $\ZFC$\\
+$\SR$ & $\cC_{V_{\omega+\omega}}$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $-$ & Lemma \refI{le:torre} & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first column identifies the block that fails in each row. The hypotheses in the last column suffice for the constructions.
+
+\begin{observacio}[The hypotheses]
+For each $B\in\{A_1,A_2,A_5,\Kb\}$, independence is equivalent to the existence of a model of $\Sigma_2\setminus\{B\}$. Necessity follows from the countermodel itself. Conversely, if the given model violates $B$, it already serves. Otherwise it satisfies $\Sigma_2$, so we apply the corresponding construction in Lemmas~\refI{le:a1a5}, \refI{le:a2} and~\refI{le:kb}. This argument does not establish that a model of the full list is necessary.
+\end{observacio}
+
+\begin{observacio}[Structural replacement and points]\label{ob:producte}
+The other nine blocks do not prove $(\mathrm W)$. Let $\cC=\cC_{V_{\omega+\omega}}$. The category $\cC\times\cC$, with relations defined componentwise, satisfies the nine blocks. The terminal object, power objects, natural numbers and sections are formed componentwise, and $(\varnothing,\varnothing)$ has no points. The object $(2,\varnothing)$ also has no points and has at least two distinct endomorphisms. Thus $(\mathrm W)$ fails. Lemma~\refI{le:torre} says something different. In $\cC$, $(\mathrm W)$ holds, so $\SR$ does not follow from $\ETCS$.
+\end{observacio}
+
+\begin{observacio}[The certificates]
+\Lean{Deu.independencia} assembles the ten witnesses. Supplement S4 matches each row with its certificate and explains how the Lean constructions for $\AC$ and $\SR$ differ from those in the matrix.
+\end{observacio}
+
+
+\section{Foundations in terms of categories and functors}\label{sec:categories}
+
+The list $\Sigma_3$ and its models are studied in \cite{partI}. We recall the definitions and results we shall need. The literal formulations are in \cite[Appendix~\refIn{ap:sigma3}]{partI}. When interpreting the data we assume that $\uu$ is terminal and that the constants have the types specified in Definition~\ref{def:tipada}. In a model of $\Sigma_3$ these types follow from the blocks (Lemma~\refI{le:tipus}). In any category with these types, each of the nine blocks other than the category laws is equivalent to a typed sentence, instance by instance in the case of the schema (see the paragraph following that lemma).
+
+The ambient presentation $\Fiii$ (Definition~\refI{def:fiii}) requires the category laws, the types of the constants, terminality of $\uu$, the equations $1;\alpha=0;\beta$, $0;\gamma=0;\alpha$, $1;\gamma=1;\beta$, $0\ne1$, binary products, equalizers, exponentials, an initial object, binary coproducts and coequalizers in the ambient category, and the blocks $\Ei$, $\Eii$, $\Eiii$, $\AC\de$ and $\SR\de$. Theorem~\refI{th:fiii} compares $\Sigma_3$ with this explicit list.
+
+\begin{definicio}[{\cite[\refIn{def:dades}]{partI}}]\label{def:dades}
+A \emph{system of data} for an object $A$ consists of
+\begin{itemize}
+\item a discrete object $O$ and an arrow $r:O\to A$ universal among arrows from discrete objects to $A$, in the sense that every arrow $X\to A$ with $X$ discrete is $k;r$ for a unique $k:X\to O$,
+\item a discrete object $R$, a product $R\times\dd$ and an arrow $a:R\times\dd\to A$ universal in the sense that for every discrete object $X$, every product $X\times\dd$ and every $h:X\times\dd\to A$, there is a unique $k:X\to R$ with $h=(k\times\dd);a$,
+\item a discrete object $P$, a product $P\times\tr$ and an arrow $t:P\times\tr\to A$ universal in the same sense,
+\item arrows $d_0,d_1:R\to O$, $e:O\to R$ and $p_1,p_2,c:P\to R$ corresponding under these universal properties, respectively, to the restrictions of $a$ along $0$ and $1$, to the arrow $O\times\dd\to O\to A$, and to the restrictions of $t$ along $\alpha$, $\beta$ and $\gamma$.
+\end{itemize}
+We require $\sk(d)=(O,R,P,d_0,d_1,e,p_1,p_2,c)$ to satisfy the internal category laws.
+\begin{enumerate}[label=C\arabic*.]
+\item Both $e;d_0$ and $e;d_1$ are the identity.
+\item $P$ with $p_1$ and $p_2$ is the pullback of $d_1$ and $d_0$.
+\item $c;d_0=p_1;d_0$ and $c;d_1=p_2;d_1$.
+\item Identities act as units.
+\item Composition is associative.
+\end{enumerate}
+A \emph{sketch} is a tuple $(O,R,P,d_0,d_1,e,p_1,p_2,c)$ with $O$ and $R$ discrete satisfying C1--C5. A \emph{homomorphism} of sketches is a pair $H_0:O\to O'$, $H_1:R\to R'$ commuting with all the structure maps. An arrow $f:A\to B$ \emph{induces} $(H_0,H_1)$ between $\sk(d)$ and $\sk(d')$ if $r;f=H_0;r'$ and $a;f=(H_1\times\dd);a'$.
+\end{definicio}
+
+\begin{definicio}[{\cite[\refIn{def:sigma3}]{partI}}]\label{def:sigma3}
+The list $\Sigma_3$ consists of the following blocks.
+\begin{description}[leftmargin=9em,labelwidth=8.4em,labelsep=.6em]
+\item[$A_1$, $A_2$, $A_5$, $\Kb$] The category laws.
+\item[$(\mathrm U_1)$] $\uu$ is terminal.
+\item[$\Pp\de$, $\Dd\de$, $\Nn\de$, $\AC\de$, $\SR\de$] The indicated blocks of $\Sigma_2$, relativized to discrete objects.
+\item[$\Ei$] Every object admits a system of data.
+\item[$\Eii$] If $d$ and $d'$ are systems of data for $A$ and $B$, every homomorphism $\sk(d)\to\sk(d')$ is induced by a unique arrow $A\to B$.
+\item[$\Eiii$] Every sketch is isomorphic to $\sk(d)$, where $d$ is a system of data for some object.
+\end{description}
+\end{definicio}
+
+\subsection{Internal categories}\label{sec:internes}
+
+Let $\cS$ be a category with the following properties.
+\begin{description}[leftmargin=14mm,labelwidth=12mm]
+\item[(S1)] It has a terminal object $T$ and pullbacks.
+\item[(S2)] It has an initial object and binary coproducts that are disjoint and stable under base change.
+\item[(S3)] Points separate arrows.
+\end{description}
+Let us spell out a consequence of (S2). Given an arrow $X\to Z$ to an initial object $Z$, base change of the coproduct $Z+Z=Z$ with both injections the identity exhibits $X$ as the coproduct of $X$ with itself, again with both injections the identity. By disjointness the pullback of these identities, namely $X$, is initial. Thus the initial object is strict. Any cone over the cospan of the two coproduct injections factors through their initial pullback, so its vertex is initial. This is the form of disjointness used in Lean. Finite coproducts are obtained inductively from the initial object and binary coproducts.
+
+Write $n\cdot B$ for the coproduct of $n$ copies of $B$. By (S2), $B\times(n\cdot T)\cong n\cdot B$.
+
+Let $\Cat(\cS)$ be the structure of internal functors. Individuals are triples $(X,Y,H)$ where $X$ and $Y$ are internal categories $(O,R,P,d_0,d_1,e,p_1,p_2,c)$ in $\cS$ and $H=(H_0,H_1)$ is an internal functor. The constants $\uu$, $\dd$ and $\tr$ are the linear orders on one, two and three elements, with objects, arrows and composable pairs given respectively by
+\[
+ (T,T,T),\qquad(2\cdot T,\ 3\cdot T,\ 4\cdot T),\qquad(3\cdot T,\ 6\cdot T,\ 10\cdot T),
+\]
+and $0,1,\alpha,\beta,\gamma$ are the face maps. The maps $0$ and $1$ pick out the two elements of $\dd$, and $\alpha=(0<1)$, $\beta=(1<2)$ and $\gamma=(0<2)$. For an object $B$ of $\cS$, let $\disc(B)$ be the internal category with $O=R=P=B$ and all structure maps identities.
+
+
+\begin{teorema}[{\cite[\refIn{th:cat}]{partI}}]\label{th:cat}
+If $\cS$ satisfies \textup{(S1)--(S3)}, then $\Cat(\cS)$ satisfies $A_1$, $A_2$, $A_5$, $\Kb$, $(\mathrm U_1)$, $\Ei$, $\Eii$ and $\Eiii$. Moreover, $\disc$ is an equivalence from $\cS$ to $\cD(\Cat(\cS))$. Consequently, each of the blocks $\Pp\de$, $\Dd\de$, $\Nn\de$, $\AC\de$ and $\SR\de$ holds in $\Cat(\cS)$ if and only if the corresponding block of $\Sigma_2$ holds in $\cS$.
+\end{teorema}
+
+For every model $M$ of $\ZFC$, write $\Cat(M)=\Cat(\Set(M))$, a model of $\Sigma_3$ by Theorem~\refI{th:catm}. It is also proved in \cite{partI} that the discrete objects of a model of $\Sigma_3$ form a model of $\Sigma_2$ (Proposition~\refI{pr:discretes}) and that, if $\ZFC$ is consistent, no block among the thirteen follows from the others (Theorem~\refI{th:indep3}).
+
+\section{Mutual interpretations}\label{sec:interpretacions-mutues}
+
+In this section we construct models of the other theories from a model of each theory, together with translations of sentences compatible with these constructions. Two constructions are already available. The sets of a model of $\ZFC$ form a model of $\Sigma_2$ (Theorem~\ref{th:setm}), as do the discrete objects of a model of $\Sigma_3$ (Proposition~\refI{pr:discretes}). Starting from a model $\cS$ of $\Sigma_2$, we now construct a model of $\ZFC$ and a model of $\Sigma_3$.
+
+\subsection{Translation from maps to membership}
+
+For each formula $\varphi$ of $L_2$, let $\tau_1(\varphi)$ be the formula of $L_1$ obtained by restricting the quantifiers to triples $(X,Y,f)$ in which $f$ is a function from $X$ to $Y$ and replacing $\Dom$, $\Cod$ and $\Com$ by their definitions in $\Set(M)$. By induction on $\varphi$, for every model $M$ of $\ZFC$ and every sentence $\sigma$ of $L_2$,
+\begin{equation}\label{eq:tau1}
+ M\models\tau_1(\sigma)\iff\Set(M)\models\sigma .
+\end{equation}
+Here $\sigma$ need not be typed.
+
+
+\subsection{\texorpdfstring{Reasoning with points in a model of $\Sigma_2$}{Reasoning with points in a model of Sigma 2}}
+
+For the rest of this section, $\cS$ is a model of $\Sigma_2$ and $T$ is a fixed terminal object in it. By Corollary~\ref{co:etcs} it is a topos in which points separate arrows. For a point $x:T\to X$ and an arrow $f:X\to Y$ we write $f(x)$ for the point $x;f$ of $Y$. We say that $x$ belongs to a subobject $m:A\to X$ if $x\rin m$, that is, if $x$ factors through $m$.
+
+\begin{lema}[{\cite[\refIn{le:punts}]{partI}}]\label{le:punts}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item An arrow is monic if and only if it is injective on points, epic if and only if it is surjective on points, and an isomorphism if and only if it is bijective on points.
+\item An object with no points is initial.
+\item For every typed formula $\psi(x)$ with parameters, where $x$ is a point of $X$, there is a subobject of $X$ whose points are precisely those satisfying $\psi$. Two subobjects of $X$ with the same points are equal as subobjects.
+\item Let $\rho(x,y)$ be a typed formula with parameters. If for every point $x$ of $X$ there is a unique point $y$ of $Y$ satisfying $\rho(x,y)$, then there is a unique $f:X\to Y$ such that $\rho(x,f(x))$ for every point $x$.
+\item Binary coproducts are disjoint and stable under pullback. Every point of $A+B$ comes from a point of either $A$ or $B$, but never both.
+\item If $E$ is a subobject of $X\times X$ defining an equivalence relation on points, there are an object $Q$ and an arrow $q:X\to Q$ surjective on points such that $q(x)=q(y)$ if and only if $(x,y)$ belongs to $E$.
+\end{enumerate}
+\end{lema}
+
+\subsection{Shulman's graphs in the language of maps}
+
+\begin{definicio}\label{def:graf}
+A \emph{membership graph} consists of two objects $X,R$, two jointly monic arrows $p,q:R\to X$ and a root $r:T\to X$. Write $a\prec b$ if some $z:T\to R$ satisfies $z;p=a$ and $z;q=b$. We call $a$ a child of $b$. We impose three conditions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Nodes with the same children are equal.
+\item If a subobject contains every node all of whose children it contains, it is all of $X$.
+\item The only subobject containing $r$ and closed under passage from a node to its children is all of $X$.
+\end{enumerate}
+\end{definicio}
+
+All three conditions are typed. We quantify over a subobject by quantifying over an object and a mono, and express membership by factorization. For $b:T\to X$ define $D_b$ by the condition that $a$ belongs to $D_b$ if and only if it belongs to every closed subobject containing $b$. Lemma~\ref{le:punts}(c) gives this least subobject and determines it uniquely as a subobject. Write $G/b$ for the restriction of the graph to $D_b$ with root $b$.
+
+\emph{Identification with the accessible graph.} In Shulman's terminology \cite[8.1--8.3, pp.~489--490]{shulman}, the nodes accessible from $b$ are the endpoints of paths starting at $b$ and descending to children. The path predicate quantifies over an internal natural number $n$ and a map from the segment $[0,n]$ to $X$ with initial value $b$ and each successive value a child of the preceding one. By separation the nodes reached in this way form a subobject. It contains $b$ by the path of length zero and is closed by extension of paths. Conversely, for any closed subobject containing $b$, the $n$ for which every such path of length $n$ ends in the subobject form a subobject of the natural numbers object. It contains zero and is closed under successor. By internal induction it contains all natural numbers, even in a nonstandard model. Thus the accessible part is $D_b$ and (iii) is exactly accessibility. Restriction preserves (i) since it retains all children, and preserves (ii) by \cite[Lemma~8.6, p.~490]{shulman}.
+
+\begin{definicio}\label{def:vm}
+Write $G\eqc H$ if there is a root-preserving graph isomorphism, and $G\pc H$ if $G\eqc H/b$ for some child $b$ of the root of $H$. The individuals of $\Vm(\cS)$ are the classes modulo $\eqc$, with $[G]\in[H]$ meaning $G\pc H$.
+\end{definicio}
+
+To express $\eqc$ we quantify over an isomorphism of node objects taking one root to the other and preserving and reflecting $\prec$. It determines the isomorphism of the relations by joint monicity and Lemma~\ref{le:punts}(d). For $\pc$ we also quantify over the restriction to $D_b$, obtained by taking the pairs with both endpoints in $D_b$. Any isomorphism carries $D_b$ to $D_{b'}$ by minimality in both directions. Thus the formulas are typed and membership is well defined. The quotient is taken in the metatheory and contains at least the class of the one-node graph without edges. These are Shulman's Definitions 8.16 and 8.17 \cite[p.~492]{shulman}.
+\subsection{Translation from membership to maps}
+
+To each variable $x$ of $L_1$ we assign five variables $G_x$ of $L_2$, the data of a graph. For each formula $\varphi$ of $L_1$ we define $\varphi_T$ as follows. The atoms $x=y$ and $x\in y$ translate to $G_x\eqc G_y$ and $G_x\pc G_y$, respectively. We retain the logical connectives and restrict the quantifiers to membership graphs. For a sentence $\varphi$, put
+\[
+ I(\varphi):\quad\forall T\,\bigl(\Ter(T)\Rightarrow\varphi_T\bigr).
+\]
+Renaming bound variables as needed, we obtain a typed formula $\varphi_T$ and a typed sentence $I(\varphi)$.
+
+\begin{lema}\label{le:sat}
+For every formula $\varphi(x_1,\dots,x_n)$ of $L_1$ and membership graphs $G_1,\dots,G_n$, $\Vm(\cS)\models\varphi([G_1],\dots,[G_n])$ if and only if $\cS\models\varphi_T(G_1,\dots,G_n)$. In particular, for a sentence $\varphi$, $\Vm(\cS)\models\varphi$ if and only if $\cS\models I(\varphi)$.
+\end{lema}
+\begin{proof}
+By induction on $\varphi$. The atomic cases follow from Definition~\ref{def:vm} and the preceding verification of independence of representatives. An individual witnessing an existential formula is the class of some membership graph, and conversely. If $T'$ is another terminal object and $t:T\to T'$ the isomorphism, replacing each root $r$ by $t^{-1};r$ gives isomorphic assignments. By Theorem~\ref{th:inviso}, if $\varphi$ is a sentence, the truth value of $\varphi_T$ is independent of the terminal parameter $T$.
+\end{proof}
+
+\begin{teorema}\label{th:vm}
+If $\cS$ is a model of $\Sigma_2$, then $\Vm(\cS)$ is a model of $\Sigma_1$ and hence of $\ZFC$.
+\end{teorema}
+\begin{proof}
+By Corollary~\ref{co:etcs}, $\cS$ is a model of $\ETCS$. In particular it is a constructively well-pointed $\Pi$-pretopos with natural numbers and choice in Shulman's sense. We check the four conditions of \cite[Definition~4.1, pp.~477--478]{shulman}. Any mono through which every point factors is an isomorphism by Lemma~\ref{le:punts}(a). Choice makes the terminal object projective. If two subobjects cover it, their coproduct maps epimorphically to the terminal object. A point of the coproduct supplied by a section comes from one summand by Lemma~\ref{le:punts}(e), so the corresponding mono is an isomorphism. Finally, a point of the initial object would give a point of every object, contrary to $\Dd$. Theorem~\ref{th:esquemes} gives replacement of contexts and structural separation. The identification above allows us to apply \cite[Theorem~8.18 and Remark~8.19, p.~492, Lemma~8.44, p.~499]{shulman}. The clauses for a topos, separation, replacement and choice give material power set, separation, replacement and choice, respectively. The remaining laws of $\ZFC$ are in the first clause of the theorem. Apply Proposition~\ref{pr:zfc}.
+\end{proof}
+\subsection{\texorpdfstring{Internal categories in a model of $\Sigma_2$}{Internal categories in a model of Sigma 2}}
+
+\begin{teorema}[{\cite[\refIn{th:cats}]{partI}}]\label{th:cats}
+If $\cS$ is a model of $\Sigma_2$, then $\Cat(\cS)$ is a model of $\Sigma_3$ and $\disc$ is an equivalence from $\cS$ to $\cD(\Cat(\cS))$.
+\end{teorema}
+
+We now translate the typed sentences of $L_3$. The constants of $\Cat(\cS)$ depend on the choice of terminal object and coproducts. We need not define them in $\cS$. It suffices that they be determined up to isomorphism, and the translation quantifies over all lists satisfying the required conditions. In fact, none of the particular tuples of eight constants obtained this way is definable without parameters in the pure structure of $\cS$. Let $u$ be the automorphism of $2\cdot T$, the object of objects of $\dd$, interchanging the two injections. The map taking each arrow $f:X\to Y$ of $\cS$ to $u_X;f;u_Y$, where $u_X$ is $u$ if $X$ is $2\cdot T$ and the identity otherwise, preserves $\Dom$, $\Cod$ and $\Com$ since $u;u$ is the identity. It is an automorphism of $\cS$ and changes the object component of the constant $0$, which is one of the two injections. Let $K$ be a list of variables for three internal categories $K_1$, $K_2$ and $K_3$ and five functors $z_0,z_1:K_1\to K_2$ and $z_\alpha,z_\beta,z_\gamma:K_2\to K_3$. Let $\mathrm{Const}(K)$ express the following conditions.
+\begin{itemize}
+\item These data are internal categories and internal functors, with C1--C5 and the functor conditions as guards.
+\item There is a terminal object $T$ and, for $n=1,2,3$, there are pairwise distinct points $o^n_0,\dots,o^n_{n-1}:T\to O_{K_n}$ exhausting the points of $O_{K_n}$. For each pair of indices there is exactly one point $a:T\to R_{K_n}$ with $a;d_0=o^n_i$ and $a;d_1=o^n_j$ if $i\le j$, and none if $i>j$.
+\item The functors $z_0$ and $z_1$ take $o^1_0$ to $o^2_0$ and $o^2_1$, respectively, and $z_\alpha$, $z_\beta$ and $z_\gamma$ take $(o^2_0,o^2_1)$ to $(o^3_0,o^3_1)$, $(o^3_1,o^3_2)$ and $(o^3_0,o^3_2)$, respectively.
+\end{itemize}
+This is a finite conjunction and is typed, since each equality compares points of the same object. The labels $o^n_i$ are quantified within the formula and are not parameters. The conditions on objects determine the functors, since in $K_2$ and $K_3$ there is at most one arrow between any two objects and points separate arrows in $\cS$.
+
+For each typed formula $\theta$ of $L_3$ we define $\theta_K$. We replace each object variable $A$ by nine variables $(O_A,R_A,P_A,\dots)$, with a guard asserting that they form an internal category. We replace each arrow variable $f:A\to B$ by two variables $f_0:O_A\to O_B$ and $f_1:R_A\to R_B$, with a guard asserting that they form an internal functor. An equality $f=g$ translates to $f_0=g_0\land f_1=g_1$, and $\Com(f,g,h)$ to $\Com(f_0,g_0,h_0)\land\Com(f_1,g_1,h_1)$. An object variable in arrow position is read as the identity, $(O_A,R_A)$, and the constants as the components of $K$. The action of a functor on $P_A$ need not be specified separately since C2 determines it. For a sentence, put
+\[
+ \kappa(\theta):\quad\forall K\,\bigl(\mathrm{Const}(K)\Rightarrow\theta_K\bigr).
+\]
+This is a typed sentence of $L_2$ since the definitions of internal category and internal functor refer only to arrows with declared endpoints.
+
+
+\begin{lema}[{\textup{(a)}, \cite[\refIn{le:kappa}]{partI}}]\label{le:kappa}
+Let $\cS$ be a model of $\Sigma_2$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The constants of $\Cat(\cS)$ satisfy $\mathrm{Const}$, and any two lists satisfying $\mathrm{Const}$ are isomorphic assignments, both in $\cS$ and in $\Cat(\cS)$.
+\item For every typed sentence $\theta$ of $L_3$, $\cS\models\kappa(\theta)$ if and only if $\Cat(\cS)\models\theta$.
+\end{enumerate}
+\end{lema}
+\begin{proof}
+(a) This is \cite[Lemma~\refIn{le:kappa}]{partI}.
+
+(b) Let $K_0$ be the designated list of constants in $\Cat(\cS)$. By induction on typed formulas, $\cS\models\theta_{K_0}$ if and only if $\Cat(\cS)\models\theta$. A witness for an object variable is a list of nine data satisfying the guard, and a witness for an arrow variable is a pair of components satisfying the corresponding guard. A typed equality compares two functors with the same endpoints and amounts to equality of their two components. Composition is computed componentwise. By (a) and Theorem~\ref{th:inviso}, $\theta_K$ has the same truth value for every list $K$ satisfying $\mathrm{Const}$, and at least one such list exists.
+\end{proof}
+
+\subsection{Four translations and their model constructions}
+
+Translations take theorems in the indicated direction and the model constructions go in the opposite direction. The first two translations apply to all sentences. For the last two we indicate the fragments used here.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+$\tau_1:T_2\to T_1$ & $M\mapsto\Set(M)$ & $L_2$\\
+$I:T_1\to T_2$ & $\cS\mapsto\Vm(\cS)$ & $L_1$\\
+$\delta:T_2\to T_3$ & $\cC\mapsto\cD(\cC)$ & typed $L_2$\\
+$\kappa:T_3\to T_2$ & $\cS\mapsto\Cat(\cS)$ & typed $L_3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Witnesses to nonemptiness are, respectively, the identity on the empty set, the one-node graph, the identity on the discrete object $\uu$ and the identity on the terminal internal category.
+
+\begin{teorema}\label{th:interpretacions}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $T_2$ proves a sentence $\sigma$ of $L_2$, then $T_1$ proves $\tau_1(\sigma)$.
+\item If $T_1$ proves a sentence $\varphi$ of $L_1$, then $T_2$ proves $I(\varphi)$.
+\item If $T_2$ proves a typed sentence $\sigma$ of $L_2$, then $T_3$ proves $\sigma\de$.
+\item If $T_3$ proves a typed sentence $\theta$ of $L_3$, then $T_2$ proves $\kappa(\theta)$.
+\end{enumerate}
+Moreover, if any of the three theories is consistent, all three are.
+\end{teorema}
+\begin{proof}
+All four cases follow from Proposition~\ref{pr:transferencia}(a). In (a), each model $M$ of $T_1$ is a model of $\ZFC$ and gives $\Set(M)$ by Proposition~\ref{pr:zfc}, Theorem~\ref{th:setm} and~\eqref{eq:tau1}. In (b), each model $\cS$ of $T_2$ gives $\Vm(\cS)$ by Theorem~\ref{th:vm} and Lemma~\ref{le:sat}. In (c), each model $\cC$ of $T_3$ gives $\cD(\cC)$ by Proposition~\refI{pr:discretes} and Lemma~\ref{le:relativitzacio}. In (d), each model $\cS$ of $T_2$ gives $\Cat(\cS)$ by Theorem~\ref{th:cats} and Lemma~\ref{le:kappa}. Consistency transfers between $T_1$ and $T_2$ by (a) and (b), and between $T_2$ and $T_3$ by (c) and (d).
+\end{proof}
+
+Composing (a) with (d), and (b) with (c), gives translations between $T_1$ and $T_3$. If $T_3$ proves a typed sentence $\theta$, then $T_1$ proves $\tau_1(\kappa(\theta))$. If $T_1$ proves $\varphi$, then $T_3$ proves $I(\varphi)\de$ since $I(\varphi)$ is typed.
+
+\begin{observacio}[Interpretations in the strict sense]\label{ob:strict}
+$\tau_1$ is an interpretation in the sense of Section~\ref{sec:interpretacions}. It represents each individual by a triple and preserves equality. $I$ also gives a parameter-free interpretation, of dimension six, if we include the terminal object among the data. A representative is a tuple $(T,X,R,p,q,r)$, and two representatives are identified if the graphs are isomorphic by an isomorphism preserving the roots after transport along the unique isomorphism between the terminal objects. For discrete objects the domain of the interpretation consists of the individuals that are arrows between two discrete objects, with equality and the three relations restricted to this domain. On typed sentences, restricting all quantifiers to this domain is equivalent to $\sigma\mapsto\sigma\de$. The translation $\kappa$ is defined only on the typed fragment of $L_3$. It eliminates the constants by quantifying over all choices and uses invariance under isomorphism. It does not by itself provide an interpretation of the full language.
+\end{observacio}
+
+
+\section{What it means to provide foundations for the same mathematics}\label{sec:significat}
+
+Equiconsistency alone leaves open how the theorems and models of the three theories compare. In this section we compare each model with the one obtained by passing to another theory and back. We then derive the converses of the implications in Section~\ref{sec:interpretacions-mutues} and examine the limits of the correspondence.
+
+\subsection{The return to membership}
+
+\begin{teorema}\label{th:retornM}
+If $M$ is a model of $\ZFC$, then $\Vm(\Set(M))$ is isomorphic to $M$.
+\end{teorema}
+\begin{proof}
+In $\Set(M)$ points and subobjects represent the elements and subsets internal to $M$. Thus Shulman's Proposition~9.3 \cite[p.~502]{shulman} applies to the graphs of Definition~\ref{def:graf}. The additional hypothesis is Mostowski's principle, valid in $M$ \cite[Theorem~6.15, p.~69]{jech}. In the indicated direction the isomorphism sends $[G]$ to the value of the root in the internal collapse. Its graph on representatives is parameter-free definable, since the condition that a function be the collapse of $G$ is first-order and uniquely determines the value at the root. External well-foundedness of $M$ is unnecessary.
+\end{proof}
+
+\subsection{The return to maps}
+
+Let $\cS$ be a model of $\Sigma_2$ with a fixed terminal object $T$.
+
+\begin{lema}[{\cite[Lemma~8.34, p.~497]{shulman}}]\label{le:imatge}
+There is a full and faithful functor from $\Set(\Vm(\cS))$ to $\cS$ taking each graph class to the object of children of the root of a representative.
+\end{lema}
+
+\begin{teorema}\label{th:retornS}
+If $\cS$ is a model of $\Sigma_2$, there is an equivalence $\Phi$ from $\Set(\Vm(\cS))$ to $\cS$.
+\end{teorema}
+\begin{proof}
+Choose representatives in the metatheory. Graph isomorphisms between representatives are unique \cite[Lemma~8.15, p.~491]{shulman}. The triples coding maps specify the domain and codomain of each function, with ordinary function composition. Thus Lemma~\ref{le:imatge} applies to our presentation. By Shulman's Lemma~9.1 \cite[p.~501]{shulman}, essential surjectivity requires only that each object embed into an extensional well-founded graph. By choice the object admits a well-order. The strict order itself is the required graph, since distinct elements have distinct initial segments and a least element outside an inductive subobject would give a contradiction. This includes the initial object.
+\end{proof}
+
+By Theorem~\ref{th:esquemes} and Shulman's criterion \cite[Proposition~9.2, pp.~501--502]{shulman}, $\SR$ is equivalent over $\ETCS$ to each of the schemas he compares with replacement of contexts.
+
+
+\subsection{The return to categories and functors}
+
+On the $\Sigma_2$ side we already have the return. The functor $\disc$ is an equivalence from $\cS$ to $\cD(\Cat(\cS))$ (Theorem~\ref{th:cats}).
+
+The condition in Remark~\ref{ob:tipus-constants} matters. Taking opposites is an autoequivalence of $\Cat(M)$. The unique isomorphism from $\dd^{\mathrm{op}}$ to $\dd$ interchanges the endpoints and hence cannot respect both $0$ and $1$.
+
+\begin{teorema}[{\cite[\refIn{th:retornC}]{partI}}]\label{th:retornC}
+If $\cC$ is a model of $\Sigma_3$, there is an equivalence with constants from $\cC$ to $\Cat(\cD(\cC))$.
+\end{teorema}
+
+\begin{corollari}\label{co:kappa}
+Let $\cC$ be a model of $\Sigma_3$. For every typed sentence $\theta$ of $L_3$, $\cC\models\theta$ if and only if $\cC\models\kappa(\theta)\de$.
+\end{corollari}
+\begin{proof}
+By Theorem~\ref{th:retornC}, $\cC\models\theta$ if and only if $\Cat(\cD(\cC))\models\theta$. By Lemma~\ref{le:kappa}(b) this is equivalent to $\cD(\cC)\models\kappa(\theta)$, and by Lemma~\ref{le:relativitzacio} to $\cC\models\kappa(\theta)\de$.
+\end{proof}
+
+\subsection{The converses}
+
+\begin{teorema}\label{th:reciprocs}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $T_1$ proves $\tau_1(\sigma)$, where $\sigma$ is a typed sentence of $L_2$, then $T_2$ proves $\sigma$.
+\item If $T_2$ proves $I(\varphi)$, where $\varphi$ is a sentence of $L_1$, then $T_1$ proves $\varphi$.
+\item If $T_3$ proves $\sigma\de$, where $\sigma$ is a typed sentence of $L_2$, then $T_2$ proves $\sigma$.
+\item If $T_2$ proves $\kappa(\theta)$, where $\theta$ is a typed sentence of $L_3$, then $T_3$ proves $\theta$.
+\end{enumerate}
+Moreover, for sentences as above,
+\begin{gather*}
+ T_1\vdash\varphi\Leftrightarrow\tau_1(I(\varphi)),\qquad T_2\vdash\sigma\Leftrightarrow I(\tau_1(\sigma)),\\
+ T_2\vdash\sigma\Leftrightarrow\kappa(\sigma\de),\qquad T_3\vdash\theta\Leftrightarrow\kappa(\theta)\de.
+\end{gather*}
+\end{teorema}
+\begin{proof}
+We first prove the four equivalences. By completeness it suffices to check them in each model.
+\begin{itemize}
+\item If $M$ is a model of $T_1$, then by~\eqref{eq:tau1} and Lemma~\ref{le:sat}, $M\models\tau_1(I(\varphi))$ if and only if $\Vm(\Set(M))\models\varphi$. By Theorem~\ref{th:retornM} this is equivalent to $M\models\varphi$.
+\item If $\cS$ is a model of $T_2$, then by the same results, $\cS\models I(\tau_1(\sigma))$ if and only if $\Set(\Vm(\cS))\models\sigma$. By Theorems~\ref{th:retornS} and~\ref{th:inveq} this is equivalent to $\cS\models\sigma$ since $\sigma$ is typed.
+\item $\sigma\de$ is a typed sentence of $L_3$. By Lemmas~\ref{le:kappa}(b) and~\ref{le:relativitzacio}, $\cS\models\kappa(\sigma\de)$ if and only if $\cD(\Cat(\cS))\models\sigma$. By Theorems~\ref{th:cats} and~\ref{th:inveq} this is equivalent to $\cS\models\sigma$.
+\item The last equivalence is Corollary~\ref{co:kappa}.
+\end{itemize}
+We now prove the four converses. (a) If $T_1\vdash\tau_1(\sigma)$, Theorem~\ref{th:interpretacions}(b) gives $T_2\vdash I(\tau_1(\sigma))$, whence $T_2\vdash\sigma$. (b) If $T_2\vdash I(\varphi)$, Theorem~\ref{th:interpretacions}(a) gives $T_1\vdash\tau_1(I(\varphi))$, whence $T_1\vdash\varphi$. (c) If $T_3\vdash\sigma\de$, Theorem~\ref{th:interpretacions}(d) gives $T_2\vdash\kappa(\sigma\de)$, whence $T_2\vdash\sigma$. (d) If $T_2\vdash\kappa(\theta)$, then, since the sentence is typed, Theorem~\ref{th:interpretacions}(c) gives $T_3\vdash\kappa(\theta)\de$, whence $T_3\vdash\theta$.
+\end{proof}
+
+\subsection{The correspondence between models}
+
+\begin{lema}\label{le:functorial}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $F:\cS\to\cS'$ is an equivalence between models of $\Sigma_2$, then $\Vm(\cS)$ and $\Vm(\cS')$ are isomorphic, and there is an equivalence with constants between $\Cat(\cS)$ and $\Cat(\cS')$.
+\item An equivalence with constants $E:\cC\to\cC'$ between models of $\Sigma_3$ restricts to an equivalence from $\cD(\cC)$ to $\cD(\cC')$.
+\end{enumerate}
+\end{lema}
+\begin{proof}
+(a) Let $T$ be the terminal object of $\cS$. Then $F(T)$ is terminal, and we may use it to form $\Vm(\cS')$ since changing the terminal object and transporting the roots along the unique isomorphism gives an isomorphic structure. The condition of being a membership graph and the relations $\eqc$ and $\pc$ are expressed by typed formulas. By Theorem~\ref{th:inveq}, $F$ induces an injective map $[G]\mapsto[F(G)]$ preserving and reflecting membership. It is surjective. Given a graph $H$ in $\cS'$, choose objects $X$ and $R$ of $\cS$ such that $F(X)$ and $F(R)$ are isomorphic to the corresponding objects of the graph, and transport the arrows of $H$ along these isomorphisms. The three resulting arrows are images under $F$ of arrows in $\cS$ which, by the same theorem, form a membership graph.
+
+For $\Cat$, apply $F$ componentwise. The conditions of being an internal category and an internal functor are typed, so the same argument gives an equivalence. Since $\mathrm{Const}$ is typed, the image of the constants of $\Cat(\cS)$ satisfies it and by Lemma~\ref{le:kappa}(a) is isomorphic to the assignment of constants of $\Cat(\cS')$.
+
+(b) The formula $\Disc$ is typed. By Theorems~\ref{th:inviso} and~\ref{th:inveq}, $X$ is discrete if and only if $E(X)$ is. If $Y$ is a discrete object of $\cC'$ and $E(X)\cong Y$, then $X$ is discrete.
+\end{proof}
+
+To speak of classes of models we fix a size bound. Let $\lambda$ be an infinite cardinal of the metatheory and consider only models whose universe is a subset of $\lambda$. The constructions $\Set$, $\Vm$, $\cD$ and $\Cat$ respect this bound up to isomorphism since their individuals are individuals, finite tuples of individuals or classes of finite tuples.
+
+\begin{teorema}\label{th:corresp}
+For each infinite cardinal $\lambda$, the constructions $\Set$ and $\Vm$ on the one hand, and $\Cat$ and $\cD$ on the other, induce mutually inverse bijections between successive classes in the following list.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Models of $T_1$ in $\lambda$, up to isomorphism.
+\item Models of $T_2$ in $\lambda$, up to equivalence.
+\item Models of $T_3$ in $\lambda$, up to equivalence with constants.
+\end{enumerate}
+\end{teorema}
+\begin{proof}
+An isomorphism between $M$ and $M'$ induces one between $\Set(M)$ and $\Set(M')$. Thus, by Lemma~\ref{le:functorial}, all four constructions pass to classes. In each pair the constructions are mutually inverse by Theorems~\ref{th:retornM}, \ref{th:retornS}, \ref{th:cats} and~\ref{th:retornC}.
+\end{proof}
+
+The bijection between (i) and (ii) is Shulman's for $\ETCS$ with replacement of contexts \cite[Corollary~9.5, p.~502]{shulman}.
+
+
+\subsection{Limits of the correspondence}
+
+\emph{Untyped sentences.} Let $\sigma_0$ be the sentence of $L_2$ asserting that there are two distinct terminal objects,
+\[
+ \exists S\,\exists S'\,\bigl(\Ob(S)\land\Ob(S')\land\Ter(S)\land\Ter(S')\land S\ne S'\bigr).
+\]
+It is untyped since it compares two objects. It is also a sentence of $L_3$.
+
+\begin{proposicio}\label{pr:notipades}
+Suppose that $\ZFC$ is consistent.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $T_1$ proves $\tau_1(\sigma_0)$, but neither $T_2$ nor $T_3$ proves or refutes $\sigma_0$.
+\item $\sigma_0$ is equivalent neither over $T_2$ to a typed sentence of $L_2$ nor over $T_3$ to a typed sentence of $L_3$.
+\item There is a model $\cS$ of $\Sigma_2$ that is not isomorphic to $\Set(M)$ for any model $M$ of $\ZFC$, and a model of $\Sigma_3$ that is not isomorphic to $\Cat(M)$ for any $M$.
+\end{enumerate}
+\end{proposicio}
+\begin{proof}
+Let $M$ be a model of $\ZFC$. The terminal objects of $\Set(M)$ are the singletons in $M$, and there are distinct singletons. Thus $\sigma_0$ holds in every $\Set(M)$, and $T_1\vdash\tau_1(\sigma_0)$. It also holds in $\Cat(M)$, where each singleton gives a terminal category.
+
+In the metatheory choose one object from each isomorphism class of $\Set(M)$ and let $\cS$ be the full subcategory they form. The inclusion is an equivalence. By Corollary~\ref{co:sigma2-equiv}, $\cS$ is a model of $\Sigma_2$. It has just one terminal object, so $\sigma_0$ fails there.
+
+Do the same in $\Cat(M)$, choosing $\uu$, $\dd$ and $\tr$ as representatives of their classes. This is possible since they have one, two and three objects, respectively, and are pairwise nonisomorphic. We obtain a full subcategory $\cC$ containing the constants, and the inclusion is an equivalence with constants. The category laws hold in $\cC$, as do the other nine blocks, which are equivalent to typed sentences by the paragraph following Lemma~\refI{le:tipus}. Thus $\cC$ is a model of $\Sigma_3$ in which $\sigma_0$ fails. This proves (a) and (c). If $\sigma_0$ were equivalent to a typed sentence over $T_2$ or over $T_3$, it would have the same truth value in $\Set(M)$ and $\cS$, or in $\Cat(M)$ and $\cC$, respectively. It does not.
+\end{proof}
+
+These are two distinct limitations. The provable equivalences of Theorem~\ref{th:reciprocs} do not extend to all sentences. In Theorem~\ref{th:corresp} we cannot replace equivalence (with constants for $T_3$) by isomorphism. The typed fragment has an intrinsic characterization. For the theory of categories, Blanc \cite[p.~134]{blanc} and Freyd \cite{freyd} state that the properties invariant under equivalence are, up to logical equivalence, precisely the typed ones. Comparing a category with an equivalent one having fewer copies of its objects is a familiar device. Williams compares two categories of sets over the same universe, one with one copy and the other with two copies of each set, and credits J.~E.~Hanson with the example \cite{williams}.
+
+\emph{Symmetries.} The returns to $\Sigma_2$ and $\Sigma_3$ involve choices in the metatheory. Could they be defined inside the models? To answer this question we compare automorphisms.
+
+\begin{lema}\label{le:autfinit}
+Every automorphism of finite order of a model of $\ZFC$ is the identity.
+\end{lema}
+\begin{proof}
+Let $j$ be an automorphism of $M$ such that $j^n$ is the identity for some standard integer $n\ge1$. The ordinals of $M$ are totally ordered by the membership relation of $M$, and $j$ preserves this order. If $\xi<j(\xi)$, we would have $\xi<j(\xi)<\dots<j^n(\xi)=\xi$, and similarly if $j(\xi)<\xi$. Thus $j$ fixes every ordinal of $M$ and every ordered pair of ordinals.
+
+Let $x$ be a set in $M$. Inside $M$, choice gives a bijection $b$ from an ordinal $\xi$ onto the transitive closure of $\{x\}$. Let $k$ be the ordinal with $b(k)=x$ and let $E$ be the relation on $\xi$ obtained by transporting membership along $b$. The elements of $E$ are pairs of ordinals, which $j$ fixes. Thus $E$ and $j(E)$ have the same elements, so $j(E)=E$. The set $x$ is, in $M$, the value at $k$ of the Mostowski collapse of $(\xi,E)$. Since $j$ fixes $\xi$, $E$ and $k$, we have $j(x)=x$. Both well-foundedness of the relation and uniqueness of the collapse are internal to $M$. External well-foundedness of $M$ is unnecessary.
+\end{proof}
+This is a known result. Enayat \cite[Proposition~4.9 and note~14, pp.~21--22]{enayat} attributes to Friedman the more general fact that an automorphism is determined by its action on the ordinals. The first step above explains why this suffices for finite order.
+
+\begin{lema}\label{le:involucio}
+Let $\mathcal A$ be a model of $\Sigma_2$ or $\Sigma_3$ and let $a_1,\dots,a_m$ be individuals of $\mathcal A$. There is a nonidentity automorphism $F$ of $\mathcal A$ with $F\circ F$ equal to the identity that fixes $a_1,\dots,a_m$ and the constants, if any.
+\end{lema}
+\begin{proof}
+Let $\cS$ be the category $\mathcal A$ itself or $\cD(\mathcal A)$, as appropriate, and let $T$ be a terminal object of $\cS$. In the second case $T$ is isomorphic in the full subcategory to $\uu$, so it too is terminal in $\mathcal A$. By Lemma~\ref{le:punts}(e), $n\cdot T$ has exactly $n$ points. Thus the objects $n\cdot T$ for $n\ge2$ are pairwise nonisomorphic. Choose one of them, $S$, that is neither the domain nor the codomain of any $a_j$ or any constant. Let $u:S\to S$ be the arrow interchanging the first two injections and fixing the others. It satisfies $u;u=S$. Put $u_S=u$ and $u_Z=Z$ for each object $Z\ne S$, and set
+\[
+ F(f)=u_X;f;u_Y\qquad\text{for }f:X\to Y.
+\]
+$F$ fixes the objects, preserves $\Dom$, $\Cod$ and $\Com$, and squares to the identity. It fixes every arrow with neither domain nor codomain equal to $S$, in particular the $a_j$ and the constants. Since $T\ne S$, $F$ interchanges the first two injections $T\to S$, which are distinct.
+\end{proof}
+
+An \emph{interpretation with parameters in a structure} $\mathcal A$ is as in Section~\ref{sec:interpretacions}, except that the formulas may contain a finite tuple of parameters from $\mathcal A$ and the conditions are required to hold only in $\mathcal A$. The individuals of the interpreted structure are classes of tuples. We say that each tuple in the domain \emph{represents} its class. If $M$ is interpreted in $\mathcal A$ and $\mathcal B$ in $M$, then tuples of tuples of individuals of $\mathcal A$ represent individuals of $\mathcal B$. A map $h$ from the universe of $\mathcal A$ to that of $\mathcal B$ is \emph{definable in $\mathcal A$ with parameters} if the relation “$\vec y$ represents $h(x)$” is so definable.
+
+\begin{teorema}\label{th:nobi}
+Let $\mathcal A$ be a model of $\Sigma_2$ or $\Sigma_3$, let $M$ be a model of $\ZFC$ interpreted in $\mathcal A$ with parameters, and let $\mathcal B$ be a structure interpreted in $M$ with parameters. There is no injective map from the universe of $\mathcal A$ to that of $\mathcal B$ definable in $\mathcal A$ with parameters.
+\end{teorema}
+\begin{proof}
+Suppose that $h$ is such a map, defined by $\psi(x,\vec y)$. Let $F$ be an automorphism as in Lemma~\ref{le:involucio} fixing the parameters of the interpretation of $M$ and those of $\psi$. Acting coordinatewise, $F$ induces an automorphism of $M$ whose square is the identity. By Lemma~\ref{le:autfinit} it is the identity. That is, if a tuple $\vec x$ represents an individual of $M$, then $F(\vec x)$ represents the same individual. Consequently, if $\vec y$ represents an individual of $\mathcal B$, then $F(\vec y)$ also represents that individual.
+
+Let $f$ be an individual of $\mathcal A$ and let $\vec y$ be a tuple representing $h(f)$. We have $\psi(f,\vec y)$, and since $F$ fixes the parameters, $\psi(F(f),F(\vec y))$ holds. Thus $F(\vec y)$ represents $h(F(f))$. It also represents $h(f)$. Hence $h(F(f))=h(f)$, so $F(f)=f$ for all $f$, contrary to the choice of $F$.
+\end{proof}
+
+Two theories are \emph{bi-interpretable without parameters} if there is an interpretation of each in the other and two uniform formulas defining, in each starting model, an isomorphism to the structure obtained on return.
+
+For \emph{two structures} $A,B$ we use the weaker of the two notions of bi-interpretability in Daniyarova and Myasnikov \cite[Definition~26(2)(ii) and Lemma~16, pp.~54--56]{dm}. Fix interpretations of $B$ in $A$ and of $A$ in $B$, each with its own finite parameter tuple. A coordinate map sends representatives to the target structure, inducing an isomorphism from the quotient. To compose interpretations, choose representatives for the parameters of the second.
+
+We call $A$ and $B$ \emph{bi-interpretable with finite parameters} if we can choose these interpretations and two coordinate maps for each return whose composite on tuples of tuples is definable in the starting structure. Equivalently, the inverse on the quotient gives a return isomorphism with definable graph on representatives. Each graph may use extra finite parameters. The two choices of coordinate maps are independent, so all four maps may differ. For each interpretation, the two identifications are isomorphisms from the same quotient onto the same structure.
+
+For theories we use only a necessary condition. Each model must have a partner in the other theory allowing both returns in this sense. Even the formulas and parameters may depend on the pair.
+
+\begin{corollari}\label{co:nobi}
+No model of $T_1$ is bi-interpretable with a model of $T_2$ or of $T_3$, even with finite parameters. If $\ZFC$ is consistent, this rules out bi-interpretability of $T_1$ with either of the other theories, even with finite parameters.
+\end{corollari}
+\begin{proof}
+The return isomorphism at the categorical model would be an injection forbidden by Theorem~\ref{th:nobi}. If $\ZFC$ is consistent, it has a model by completeness, and Theorems~\ref{th:setm} and~\refI{th:catm} supply models of the other two theories.
+\end{proof}
+
+The corollary is compatible with Theorem~\ref{th:corresp}. The models correspond, but on returning to a category via an interpreted model of $T_1$ there is no definable isomorphism or even a definable injection. The reason lies in the difference between the symmetries. In a model of $\Sigma_2$ or $\Sigma_3$, for any finite list of individuals there is a nontrivial automorphism of order two fixing them all. A model of $\ZFC$ has no such automorphism.
+
+Faithfulness is weaker than injectivity on the class of all arrows. The proof of Theorem~\ref{th:nobi} gives more information because the two arrows it identifies are parallel. For a functor in either direction, definability means that the graph of its action on arrows is definable in $\mathcal A$ on representatives, independently of the representatives chosen.
+
+\begin{corollari}\label{co:noequiv}
+Under the hypotheses of Theorem~\ref{th:nobi}, suppose that $\mathcal B$ is a category. There is no definable faithful functor $\mathcal A\to\mathcal B$ and no definable full and essentially surjective functor $\mathcal B\to\mathcal A$, even with finitely many parameters. In particular, no equivalence functor in either direction is definable in this sense.
+\end{corollari}
+\begin{proof}
+Fix the parameters of the interpretation of $M$ and of the proposed graph. As in Theorem~\ref{th:nobi}, any involution $F$ of $\mathcal A$ fixing these parameters induces the identity on $M$, hence on each class representing an individual of $\mathcal B$. For a definable $H:\mathcal A\to\mathcal B$ we therefore have $H(Ff)=H(f)$. Take $F$ as in Lemma~\ref{le:involucio}. It interchanges two distinct injections $T\to S$, contradicting faithfulness.
+
+Conversely, let $G:\mathcal B\to\mathcal A$ be definable, full and essentially surjective. Choose $n\ge2$ so that no endpoint of any parameter or constant is isomorphic to $n\cdot T$, taking the coproduct in the full subcategory of discrete objects in the case of $T_3$. By essential surjectivity take $X=G(a)\cong T$ and $Y=G(b)\cong n\cdot T$. Transport the transposition to $Y$ and conjugate there alone as in Lemma~\ref{le:involucio}. The resulting involution fixes the parameters and constants and moves the composite of an isomorphism $X\to T$, the first injection $T\to n\cdot T$ and the chosen isomorphism $n\cdot T\to Y$. But it fixes every $G(h)$ by definability, contradicting fullness.
+\end{proof}
+
+This argument concerns ordinary functors. It does not address comparisons specified only up to coherent isomorphism. Gold-Rappe and Halvorson \cite[slides~28--29]{goldrappe} ask in what sense the constructions comparing models are uniform. Corollary~\ref{co:noequiv} addresses one precise requirement, definability of the graph of the action on arrows.
+
+The method is known. Hamkins and Yao likewise use automorphisms fixing the parameters to show that $\ZFC$ is not bi-interpretable with set theory with a proper class of atoms \cite[Theorem~2.7, pp.~1016--1017]{hamkinsyao}. There are two informal precedents. In a note from 2022, corrected on 9 January 2025 following a comment by Hanson, Williams states that $\ZFC$ and $\ETCS$ with replacement are only “almost” bi-interpretable and that the existence of multiple copies rules out a bi-interpretation \cite{williams}. The note gives the example without a formal proof. Forster reproduces a message from J.~Kirby dated 24 February 2025 \cite[pp.~21--22]{forster} asserting without proof that $\ETCS$ and the corresponding set theory are not bi-interpretable, even if replacement is added to both, and noting that the return to $\ETCS$ yields only an equivalent category. Williams and Kirby state a general conclusion. The objection based on copies explains why the interpretations considered recover the category only up to equivalence. By itself it does not rule out other interpretations. Theorem~\ref{th:nobi} shares with Hamkins and Yao the technique of using automorphisms fixing the parameters. It goes further in that, for arbitrary interpretations of the specified form, it rules out even an injection into the return structure definable with parameters, also for $T_3$. The term “bi-interpretable” is also used in a weaker sense. When Leinster says that $\ZFC$ and $\ETCS$ with replacement are “bi-interpretable” \cite[section “How strong are the axioms?”]{leinster}, he means that the same theorems hold. For typed sentences, once translated, this is Theorem~\ref{th:reciprocs}.
+
+\begin{observacio}[What the returns recover]
+Passing from one theory to another and back recovers models up to isomorphism for $T_1$, up to equivalence for $T_2$ and up to equivalence with constants for $T_3$. It also recovers the truth values of all sentences of $L_1$ and all typed sentences of $L_2$ and $L_3$. In the two categorical cases we cannot in general recover which isomorphic objects are equal or how many objects there are in each isomorphism class. The transfer arguments use models to compare theoremhood. They give no correspondence between individual proofs.
+\end{observacio}
+
+
+\subsection{Distinguishing the two categorical theories}
+
+The involutions of Theorem~\ref{th:nobi} occur in both $T_2$ and $T_3$. To distinguish the theories, we study central elements of order three and what persists when parameters are fixed. We take automorphisms of the full first-order structure, fixing the designated constants. We write $xy=x\circ y$. If $G$ acts on $A$ and $F\subseteq A$ is finite, $G_{(F)}$ is the subgroup fixing each element of $F$. When taking stabilizers we identify a tuple with the set of its entries.
+
+For $G=\operatorname{Aut}(A)$ and $H=\operatorname{Aut}(B)$ consider the following two conditions, where $F\subseteq A$ and $P,Q\subseteq B$ are finite.
+\[
+\begin{aligned}
+ (+)\quad &\forall F\subseteq A\ \exists z\in Z(G)\cap G_{(F)}
+          \quad (z^3=1\ \land\ z\ne1).\\[2pt]
+ (-)\quad &\forall P\subseteq B\ \exists Q\supseteq P\ \forall w\in H_{(Q)}\\[-1pt]
+ &\hspace{22mm}\Bigl[\bigl(w^3=1\ \land\ \forall y\in H_{(P)}\;wy=yw\bigr)\ \Longrightarrow\ w=1\Bigr].
+\end{aligned}
+\]
+
+\begin{samepage}
+\begin{lema}\label{le:autret}
+\textup{(a)} If two theories are bi-interpretable without parameters, the automorphism group of each model of either theory is isomorphic to that of its image under the interpretation.
+
+\textup{(b)} If $G$ satisfies $(+)$ and $H$ satisfies $(-)$, the structures $A$ and $B$ are not bi-interpretable with finite parameters.
+\end{lema}
+\end{samepage}
+\begin{proof}
+(a) Write $A,B,A',B'$ for successive models under the alternating interpretations $J,K,J$. Acting on each coordinate preserves definable domains and descends through definable equivalence relations. In particular we have homomorphisms
+\[
+ \operatorname{Aut}(A)\xrightarrow{J_*}\operatorname{Aut}(B)
+ \xrightarrow{K_*}\operatorname{Aut}(A')
+ \xrightarrow{J'_*}\operatorname{Aut}(B').
+\]
+If $r:A\to A'$ is the definable return isomorphism, invariance of its graph gives $K_*J_*(g)=rgr^{-1}$. Thus $K_*J_*$ is an isomorphism. The return at $B$ makes $J'_*K_*$ an isomorphism as well. Hence $K_*$ is surjective by the first composite and injective by the second, so both $K_*$ and $J_*$ are isomorphisms.
+
+(b) Suppose we have two interpretations and both returns. Coordinatewise actions descend to the quotients once the parameter tuples $p$ and $q$ of the respective interpretations are fixed. For the first return we have
+\[
+ G_{(p)}\xrightarrow{f}H,\qquad H_{(q)}\xrightarrow{g}\operatorname{Aut}(A'),\qquad r:A\longrightarrow A'.
+\]
+Here $r$ is the return isomorphism and $f,g$ are homomorphisms. To make the image fix a finite list, it suffices to fix in the source, in addition to the interpretation parameters, all coordinates of one representative of each entry.
+
+Let $S$ be the finite set comprising $p$, the parameters of the graph of $r$ and the coordinates chosen for $q$. If $x\in G_{(S)}$, then $f(x)\in H_{(q)}$. If a tuple of tuples represents $r(a)$, its image under $x$ represents $g(f(x))(r(a))$ and, by invariance of the graph, also $r(xa)$. Hence
+\[
+                    g(f(x))=r x r^{-1} \qquad (x\in G_{(S)}).
+\]
+For the second return $s:B\to B'$, let $g'$ be the intermediate action in the new coordinates and $h$ the next action. The quotient identifications differ by an isomorphism $c$, so $g'(y)=c\,g(y)c^{-1}$ for $y\in H_{(q)}$. Adjoin to $q$ the graph parameters of $s$ and the coordinates representing the next interpretation's parameters. The resulting finite set $P\supseteq q$ satisfies
+\[
+                    h(g'(y))=s y s^{-1} \qquad (y\in H_{(P)}).
+\]
+Thus $g'$ and hence $g$ are injective on $H_{(P)}$.
+
+With this $P$ choose $Q$ by $(-)$. Add to $S$ the coordinates needed to make the image under $f$ fix $Q$. Apply $(+)$ to the enlarged list to obtain $z$. Then $w=f(z)$ fixes $Q$, satisfies $w^3=1$ and has central nonidentity image $g(w)=rzr^{-1}$. For $y\in H_{(P)}$ we have $g(wy)=g(yw)$. Since $w,y\in H_{(P)}$, injectivity gives $wy=yw$. By $(-)$ we obtain $w=1$, a contradiction.
+\end{proof}
+
+\begin{lema}\label{le:centre2}
+For every $B\models T_2$, the group $H=\operatorname{Aut}(B)$ satisfies $(-)$. Moreover, if $w\in Z(H)$ and $w^3=1$, then $w=1$.
+\end{lema}
+\begin{proof}
+Fix a terminal object $T$. For the first assertion, given $P$, let $E$ consist of $T$ and the domains and codomains of the arrows in $P$. Form the product $R$ of the objects in $E$ that have a point. Choose a point of each factor. Then $R$ has a point and each factor is a retract of $R$ via the projection and the section fixing the other coordinates.
+
+Put $Y=R\times\Pow(R)$. The object $\Pow(R)$ is not a retract of $R$. Indeed, given $d:R\to\Pow(R)$, the part defined by $x\notin d(x)$ yields a point of $\Pow(R)$ outside the image on points, by Lemma~\ref{le:punts}(c). Both factors of $Y$ have points and are retracts of $Y$. If $Y$ belonged to $E$, it would be a retract of $R$ and so would $\Pow(R)$. Thus $Y\notin E$. For each $X\in E$ with a point, choose a split monomorphism $i_X:X\to Y$ by composing the above sections. Adjoin the objects of $E$ and the arrows $i_X$ to $P$ to form $Q$.
+
+Let $w\in H_{(Q)}$ satisfy $w^3=1$ and commute with $H_{(P)}$. For the second assertion take $P=Q=E=\varnothing$ outright. In both cases $w$ fixes $E$ pointwise.
+
+\emph{Objects.} Suppose $X\notin E$ and $wX\ne X$. If $X$ has at least two points, Lemma~\ref{le:punts}(d) realizes a transposition of two points by an automorphism of $X$. Conjugate only at $X$, as in Lemma~\ref{le:involucio}. This gives $v\in H_{(P)}$ moving a point $T\to X$. But $wvw^{-1}$ can move only arrows with an endpoint at $wX$. This object differs from $X$ and also from $T$, since $X$ is not terminal. This contradicts $wvw^{-1}=v$.
+
+If $X$ has at most one point, $X$ and $wX$ are both initial or both terminal by Lemma~\ref{le:punts}(a,b). Exchange these objects by transporting arrows at their endpoints by an isomorphism and its inverse, using identities elsewhere. Since $X,wX\notin E$, this automorphism fixes $P$. Commutation with $w$, evaluated at $X$, gives $w^2X=X$, and $w^3=1$ gives $wX=X$, a contradiction.
+
+\emph{Points and arrows.} Now $w$ fixes all objects. If $p:T\to X$ with $X\notin E$ and $wp\ne p$, conjugation at $X$ by the transposition of $p$ and $wp$ fixes $P$. Commutation gives $w^2p=p$, which is impossible. If $X\in E$, the point $i_X\circ p$ has codomain outside $E$ and is therefore fixed. Since $w$ fixes $i_X$, monicity gives $wp=p$. For each arrow $a$ and each point $p$ of its domain, $(wa)\circ p=w(a\circ p)=a\circ p$. Points separate arrows.
+\end{proof}
+\emph{Why enlarge $P$?} Take a three-cycle on an object with three points as a parameter. Conjugation at this object by the cycle itself lies in the center of the stabilizer and has order three. Indeed, fixing the cycle as an arrow fixes its object and preserves the family defining the conjugation.
+
+\emph{The three relations in the transposition argument.} The appeal to Lemma~\ref{le:punts}(d) in this argument can be confined to three cases. If $X$ has no points, the false relation between points of $X$ and points of any $Y$ is vacuously total and single-valued and yields a unique arrow $X\to Y$. If two parallel arrows agree at every point, both realize the graph $x;f=y$ of the first. Uniqueness gives separation. Finally, to interchange $p\ne q$ in $X$ use
+\[
+ (x=p\land y=q)\lor(x=q\land y=p)\lor
+ (x\ne p\land x\ne q\land y=x).
+\]
+It is typed, total and single-valued. The resulting arrow squares to the identity by separation.
+
+\begin{lema}\label{le:centre3}
+For every $M\models\ZFC$, the automorphism group of $\Cat(M)$ with its eight constants satisfies $(+)$. The same holds for every model of $T_3$.
+\end{lema}
+\begin{proof}
+\emph{The finite category.} In $M$ construct $X$ on vertices $\mathbb Z/3$ with a zero arrow $0_{ij}$ for each ordered pair, three distinct identity arrows and one further arrow $a_i:i\to i+1$ at each vertex. The composite of two nonidentity arrows is the zero with the prescribed endpoints. Three nonidentity arrows give zero under either bracketing, and the remaining cases follow from the unit laws.
+
+For each standard integer $n\ge 2$ take the disjoint union $X_n$ of $n$ copies of $X$. The simultaneous rotation $u_n$ advances one step in each copy. In the underlying graph, the successor of a vertex is the unique other vertex receiving two arrows from it. Thus every graph automorphism commutes with the successor on vertices, even if it permutes the copies.
+
+An automorphism of $X_n$ is determined by its action on vertices. It preserves identities and the unique nonidentity loop at each vertex. For any arrow $f:i\to j$ and the nonidentity loop $\ell$ at $i$, the composite $\ell;f$ is the zero from $i$ to $j$. This leaves at most one arrow undetermined in each hom-set.
+
+\emph{Finite data in an arbitrary model.} We use the standard numerals in $M$ for the tables of each $X_n$, with $3n$ objects, $15n$ arrows and $75n$ composable pairs. For every standard $n$, the elements of $n^M$ are exactly the $k^M$ with $k<n$, by external induction using the successor equation in $M$. Here is the passage from tables to functions. For standard $n,k$ and $f:[n]\to[k]$, where $[n]=\{0,\dots,n-1\}$, the code is the internal set of Kuratowski pairs $\langle i^M,f(i)^M\rangle$ for $i<n$. The empty set and adjunction of one element suffice to form it. If $M$ regards $g$ as a function from $n^M$ to $k^M$, each $i^M$ has a unique image $j^M$. These values define $f$ externally. Every member of $g$ is one of these pairs and every pair in the table belongs to $g$. Extensionality gives literal equality of the graphs. Composition agrees as well, since the intermediate witness belongs to $k^M$ and hence is one of the $j^M$. In particular the finite equations for functors are preserved and reflected.
+
+The same applies to the named finite categories. If their chosen finite sums use different representatives, the isomorphisms matching the labelled injections transport the tables and preserve the named endpoints. For each pair in the list $\uu,\dd,X_n$, encode the two tables of a functor, on objects and on arrows. The equations above give a bijection with the internal functors between the corresponding categories in $M$. These bijections preserve composition, which is componentwise, and send the two inclusions $\uu\to\dd$ to the named endpoints. Consequently the arrows $\uu\to X_n$ correspond exactly to the $3n$ vertices and the arrows $\dd\to X_n$ to the $15n$ arrows, with endpoints given by $0,1$. This uses neither external well-foundedness nor standardness of all the natural numbers of $M$.
+
+\emph{From the stabilizer to the orbit.} Put $G=\operatorname{Aut}(\Cat(M))$. If $g\in G$ fixes $X_n$, it acts on both lists and preserves the two endpoint maps. The resulting permutation $p$ of the vertices commutes with the successor $r$. Hence $g(u_n)$ induces $prp^{-1}=r$. Since $g(u_n)$ is an automorphism of $X_n$, we obtain $g(u_n)=u_n$.
+
+The orbits $G\cdot X_n$ are disjoint because the number of points $3n$ is invariant. None contains a named object, since those have one, two and three points. Given finite $F$, choose $n$ so that $G\cdot X_n$ contains no endpoint of any arrow in $F$.
+
+For each object $Y$ put
+\[
+ v_Y=\begin{cases}g(u_n)&\text{if }Y=g(X_n)\text{ for some }g\in G,\\
+ 1_Y&\text{if }Y\notin G\cdot X_n.\end{cases}
+\]
+The stabilizer calculation makes the definition independent of $g$, and $h(v_Y)=v_{hY}$ for all $h\in G$. Form this family in the metatheory. For $a:Y\to Z$ define $z(a)=v_Z\circ a\circ v_Y^{-1}$. The middle factors cancel in composites. The automorphism $z$ fixes $F$ and the eight constants, satisfies $z^3=1$ and moves a point of $X_n$. Equivariance gives $hz=zh$ for every $h\in G$.
+
+\emph{An arbitrary model.} Let $A\models T_3$. Put $S=\cD(A)$ and $M=\Vm(S)$. By Proposition~\refI{pr:discretes} and Theorem~\ref{th:vm}, $S\models T_2$ and $M\models\ZFC$. Theorem~\ref{th:retornC} gives $A\simeq\Cat(S)$. By Theorem~\ref{th:retornS}, $S\simeq\Set(M)$, and Lemma~\ref{le:functorial}(a) gives $\Cat(S)\simeq\Cat(M)$. Composing yields an equivalence with constants $L:A\to\Cat(M)$.
+
+Choose $Y_n$ and an isomorphism $\lambda_n:L(Y_n)\to X_n$. Fullness and faithfulness transport the rotation to $Y_n$. If $\alpha:L\uu\to\uu$ and $\beta:L\dd\to\dd$ are the comparison isomorphisms, the two lists correspond bijectively via $a\mapsto\lambda_n\circ L(a)\circ\alpha^{-1}$ and $b\mapsto\lambda_n\circ L(b)\circ\beta^{-1}$. Endpoints are preserved because $\beta\circ L(i)=i\circ\alpha$ for $i=0,1$. The action of the automorphisms of $Y_n$ on its points is faithful, just as for $X_n$. We can therefore repeat the stabilizer and orbit calculation inside $A$ using its own group $\operatorname{Aut}(A)$. At no stage do we identify automorphism groups of equivalent structures.
+\end{proof}
+
+\begin{teorema}\label{th:separacio23}
+For any $A\models T_3$ and $B\models T_2$, the structures $A$ and $B$ are not bi-interpretable, even with finite parameters. If $\ZFC$ is consistent, the theories $T_2$ and $T_3$ are not bi-interpretable either, even with finite parameters.
+\end{teorema}
+\begin{proof}
+By Lemmas~\ref{le:centre3} and~\ref{le:centre2}, $\operatorname{Aut}(A)$ satisfies $(+)$ and $\operatorname{Aut}(B)$ satisfies $(-)$. Lemma~\ref{le:autret}(b) rules out simultaneous definability of the two returns. This conclusion about the pair of models requires no consistency assumption.
+
+If $\ZFC$ is consistent, take $M\models\ZFC$ by completeness. By Theorem~\refI{th:catm} we have $\Cat(M)\models T_3$. This witness suffices, since there is no model of $T_2$ with which both returns can be defined.
+\end{proof}
+\emph{Scope of the certificate.} In Lean's metatheory, \Lean{Param.noParameterReturns} negates the necessary semantic condition for the theories without premises. It constructs one model of the thirteen blocks satisfying $(+)$ and proves $(-)$ for every nonempty model of the ten blocks. It allows both choices of coordinate maps and separate parameters for each graph. The printed proof of $(+)$ for $\Cat(M)$ with arbitrary $M$ and the passage to every model of $T_3$ are manual. See the appendix and Section S5 of the supplement.
+
+\section{Transfer and admissibility}\label{sec:principal}
+
+We now bring together the preceding results. The theories are $T_1$, which is $\ZFC$ (Proposition~\ref{pr:zfc}), $T_2$, which is $\ETCS$ with the structural replacement schema (Corollary~\ref{co:etcs}), and $T_3$, which is also the theory of the presentation $\Fiii$ (Theorem~\refI{th:fiii}). We compare the typed sentences of $L_2$. We translate them into $L_1$ by $\tau_1$, which reads them in terms of sets and functions, and into $L_3$ by $\tau_3(\sigma)=\sigma\de$, which reads them in terms of discrete categories.
+
+\subsection{Equivalence of theorems}
+
+\begin{teorema}[Main theorem]\label{th:principal}
+For every typed sentence $\sigma$ of $L_2$,
+\[
+ T_1\vdash\tau_1(\sigma)\iff T_2\vdash\sigma\iff T_3\vdash\tau_3(\sigma).
+\]
+\end{teorema}
+\begin{proof}
+If $T_2\vdash\sigma$, Theorem~\ref{th:interpretacions}(a) gives $T_1\vdash\tau_1(\sigma)$ and Theorem~\ref{th:interpretacions}(c) gives $T_3\vdash\sigma\de$. The converses follow from Theorem~\ref{th:reciprocs}(a) and~(c).
+\end{proof}
+
+There is no consistency assumption. We use the metatheory of Section~\ref{sec:marc}. The equivalence follows from agreement model by model. We say that three models $M$ of $T_1$, $\cS$ of $T_2$ and $\cC$ of $T_3$ \emph{correspond} if $\cS$ is equivalent to $\Set(M)$ and there is an equivalence with constants between $\cC$ and $\Cat(\cS)$.
+
+\begin{proposicio}\label{pr:ternes}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Every model of any of the three theories belongs to a triple of corresponding models.
+\item If $M$, $\cS$ and $\cC$ correspond, then for every typed sentence $\sigma$ of $L_2$,
+\[
+ M\models\tau_1(\sigma)\iff\cS\models\sigma\iff\cC\models\tau_3(\sigma).
+\]
+\end{enumerate}
+\end{proposicio}
+\begin{proof}
+(a) Starting from $M$, take $\Set(M)$ and $\Cat(\Set(M))$. Starting from $\cS$, take $\Vm(\cS)$ and $\Cat(\cS)$. Then $\Set(\Vm(\cS))$ is equivalent to $\cS$ by Theorem~\ref{th:retornS}. Starting from $\cC$, take $\cD(\cC)$ and $\Vm(\cD(\cC))$ by Theorems~\ref{th:retornC} and~\ref{th:retornS}.
+
+(b) The first equivalence follows from~\eqref{eq:tau1} and Theorem~\ref{th:inveq}. For the second, $\cS\models\sigma$ if and only if $\cD(\Cat(\cS))\models\sigma$ (Theorems~\ref{th:cats} and~\ref{th:inveq}), if and only if $\Cat(\cS)\models\sigma\de$ (Lemma~\ref{le:relativitzacio}), if and only if $\cC\models\sigma\de$ since $\sigma\de$ is typed.
+\end{proof}
+
+The proposition allows us to add axioms. For a set $\Delta$ of sentences, let $\tau_1[\Delta]$ and $\tau_3[\Delta]$ denote the sets of their translations.
+
+\begin{corollari}\label{co:extensions}
+Let $\Delta$ be a set of typed sentences of $L_2$ and $\sigma$ a typed sentence of $L_2$. Then
+\[
+ T_1\cup\tau_1[\Delta]\vdash\tau_1(\sigma)\iff T_2\cup\Delta\vdash\sigma\iff T_3\cup\tau_3[\Delta]\vdash\tau_3(\sigma).
+\]
+In particular, if any of the three extended theories is consistent, all three are. If one neither proves nor refutes the translation of $\sigma$, the same holds for the other two.
+\end{corollari}
+\begin{proof}
+By Proposition~\ref{pr:ternes}, a model of one of the three extended theories in which the translation of $\sigma$ fails gives models of the other two with the same property. The conclusion follows by completeness. For consistency, take as $\sigma$ the typed sentence $\exists A\,\bigl(\Ob(A)\land\exists f\,(f:A\to A\land\neg\,f=f)\bigr)$. All its translations are false in every model. For the last assertion, apply the equivalence to $\sigma$ and to $\neg\sigma$ since $\tau_1$ and $\tau_3$ commute with negation.
+\end{proof}
+
+\subsection{Sentences of the other two languages}
+
+\begin{teorema}\label{th:complements}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every sentence $\varphi$ of $L_1$, $\;T_1\vdash\varphi\iff T_2\vdash I(\varphi)\iff T_3\vdash I(\varphi)\de$.
+\item For every typed sentence $\theta$ of $L_3$, $\;T_3\vdash\theta\iff T_2\vdash\kappa(\theta)\iff T_1\vdash\tau_1(\kappa(\theta))$.
+\end{enumerate}
+\end{teorema}
+\begin{proof}
+(a) The first equivalence follows from Theorems~\ref{th:interpretacions}(b) and~\ref{th:reciprocs}(b). The second follows from Theorem~\ref{th:principal} since $I(\varphi)$ is typed.
+
+(b) The first equivalence follows from Theorems~\ref{th:interpretacions}(d) and~\ref{th:reciprocs}(d). The second follows from Theorem~\ref{th:principal} since $\kappa(\theta)$ is typed.
+\end{proof}
+
+For example, if $\ZFC$ is consistent, it neither proves nor refutes the continuum hypothesis $\mathrm{CH}$ \cite[Theorems~13.3, 13.16, 13.18 and~13.20, pp.~176, 187, 188 and~190, and~14.32, p.~219]{jech}. By Lemmas~\ref{le:sat} and~\ref{le:relativitzacio}, $I$ and its relativization commute with negation up to provable equivalence in the respective target theories. Applying (a) to $\mathrm{CH}$ and to $\neg\mathrm{CH}$, we see that $T_2$ does not decide $I(\mathrm{CH})$ and $T_3$ does not decide $I(\mathrm{CH})\de$.
+
+\subsection{Algebras of sentences}
+
+Let $\mathcal L_1$ be the Lindenbaum algebra of $T_1$, formed from the sentences of $L_1$ by identifying $\varphi$ and $\varphi'$ whenever $T_1\vdash\varphi\Leftrightarrow\varphi'$, with the operations induced by the connectives. Define $\mathcal L_2$ and $\mathcal L_3$ similarly, using the typed sentences of $L_2$ modulo $T_2$ and the typed sentences of $L_3$ modulo $T_3$. Typed sentences are closed under the connectives and all three algebras are Boolean algebras. If the theories were inconsistent, each algebra would be trivial, with $0=1$.
+
+\begin{teorema}\label{th:algebres}
+$\tau_1$ induces an isomorphism from $\mathcal L_2$ to $\mathcal L_1$ with inverse induced by $I$, and $\tau_3$ induces one from $\mathcal L_2$ to $\mathcal L_3$ with inverse induced by $\kappa$.
+\end{teorema}
+\begin{proof}
+By definition, $\tau_1$ and $\tau_3$ commute with the connectives. Theorem~\ref{th:principal} applied to $\sigma\Leftrightarrow\sigma'$ shows that the induced maps are well defined and injective. By Theorem~\ref{th:reciprocs} every sentence $\varphi$ of $L_1$ is equivalent over $T_1$ to $\tau_1(I(\varphi))$, and every typed sentence $\theta$ of $L_3$ is equivalent over $T_3$ to $\tau_3(\kappa(\theta))$. Thus the maps are surjective and their inverses are as stated.
+\end{proof}
+
+\subsection{Admissible sentences}
+
+Theorem~\ref{th:principal} requires $\sigma$ to be typed. We determine how far it extends. For untyped sentences of $L_3$ we need a direct translation into $L_1$. A category equivalent to $\Cat(M)$ would not suffice since an untyped sentence may distinguish equivalent models. We must code the structure itself.
+
+Let $M$ be a model of $\ZFC$. Fix a set-theoretic coding of tuples of each arity occurring in the definition of $\Cat(M)$. An individual $(A,B,H)$ with $A=(O,R,P,d_0,d_1,e,p_1,p_2,c)$ and $H=(H_0,H_1)$ is then a set in $M$.
+\begin{itemize}
+\item \emph{The domain.} A formula $\mathrm{Fun}(f)$ of $L_1$ asserts that $f$ codes a triple $(A,B,H)$ where $A$ and $B$ are internal categories and $H$ is a functor. The typing conditions, C1--C5 and the functor conditions concern functions between sets and are first-order. We include all internal categories, with all possible choices of $P$.
+\item \emph{Equality} is literal equality of codes, with no identification up to isomorphism.
+\item \emph{The relations.} $\Dom((A,B,H),a)$ asserts that $a=(A,A,\mathrm{id}_A)$, $\Cod((A,B,H),b)$ that $b=(B,B,\mathrm{id}_B)$, and $\Com((A,B,H),(B',C,K),g)$ that $B=B'$ and $g=(A,C,K')$, where $K'$ is $H$ followed by $K$, componentwise.
+\item \emph{The constants.} Take $\{\varnothing\}$ as terminal object and the ordinal $n$ as the coproduct $n\cdot T$. Enumerate in lexicographic order the pairs $i\le j$ and triples $i\le j\le k$ of elements of the two- or three-element order. With these enumerations the categories $\uu$, $\dd$ and $\tr$ and the five face maps of Section~\ref{sec:categories} are individuals definable without parameters.
+\end{itemize}
+From now on $\Cat(M)$ always denotes the structure formed with these choices. The definitions are uniform across models. They require neither transitivity nor well-foundedness of $M$, nor a set in $M$ containing all small categories. They give an interpretation of $T_3$ in $T_1$ in the sense of Section~\ref{sec:interpretacions}. For each sentence $\theta$ of $L_3$, typed or untyped, let $\tau_{\Cat}(\theta)$ be the sentence of $L_1$ obtained by restricting the quantifiers to $\mathrm{Fun}$ and replacing the relations and constants by their definitions. By induction on formulas, for every model $M$ of $\ZFC$,
+\begin{equation}\label{eq:taucat}
+ M\models\tau_{\Cat}(\theta)\iff\Cat(M)\models\theta .
+\end{equation}
+
+\emph{Mutual interpretability.} The interpretations in Remark~\ref{ob:strict} and the coding in~\eqref{eq:taucat} give parameter-free interpretations in all six directions. In particular, to interpret $T_3$ in $T_2$ we apply $I$ to the coding of $T_3$ in $T_1$. The resulting translation is $\theta\mapsto I(\tau_{\Cat}(\theta))$ for every sentence $\theta$ of $L_3$. In the other direction we interpret $T_2$ in the discrete objects. To interpret $T_1$ in $T_3$, first translate $\varphi$ by $I$, then relativize to obtain $I(\varphi)\de$. The translation $\kappa$ of the typed fragment plays no part in either composition.
+
+\emph{One argument for both languages.} In each row, $M$ is a model of $T_1$, $A$ a model of the theory in that row, $\rho$ any sentence of its language and $\varphi$ a sentence of $L_1$.
+\[
+\begin{array}{c|cc|cc}
+ & F(M) & R(A) & t(\rho) & J(\varphi)\\ \hline
+ L_2 & \Set(M) & \Vm(A) & \tau_1(\rho) & I(\varphi)\\
+ L_3 & \Cat(M) & \Vm(\cD(A)) & \tau_{\Cat}(\rho) & I(\varphi)\de
+\end{array}
+\]
+In the second row $\simeq$ requires compatibility with the constants. In both rows $J(\varphi)$ is typed and we have
+\begin{align*}
+ M\models t(\rho)&\iff F(M)\models\rho,&
+ A\models J(\varphi)&\iff R(A)\models\varphi,\\
+ A&\simeq F(R(A)),&
+ R(F(M))&\cong M .
+\end{align*}
+The first two equivalences follow from \eqref{eq:tau1}, \eqref{eq:taucat} and Lemmas~\ref{le:sat} and~\ref{le:relativitzacio}. The returns in the first row are Theorems~\ref{th:retornS} and~\ref{th:retornM}. For the second row put $S=\cD(A)$. Theorem~\ref{th:retornC} gives $A\simeq\Cat(S)$, and Theorem~\ref{th:retornS} with Lemma~\ref{le:functorial}(a) gives $\Cat(S)\simeq\Cat(\Set(\Vm(S)))$. In the other direction, $\cD(\Cat(M))$ is equivalent to $\Set(M)$ by Theorem~\ref{th:cats}. Applying Lemma~\ref{le:functorial}(a) and Theorem~\ref{th:retornM} gives the stated isomorphism. The first line holds for $\rho$ without any typing restriction. Passing from $A$ to $F(R(A))$ will require invariance of the sentence.
+
+\begin{teorema}[Admissibility criterion]\label{th:admissibles}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For any sentence $\sigma$ of $L_2$ the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\sigma$ is equivalent over $T_2$ to a typed sentence of $L_2$.
+\item $\sigma$ has the same truth value in any two equivalent models of $T_2$.
+\item $T_2\vdash\sigma\Leftrightarrow I(\tau_1(\sigma))$.
+\end{enumerate}
+\item For any sentence $\theta$ of $L_3$ the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\theta$ is equivalent over $T_3$ to a typed sentence of $L_3$.
+\item $\theta$ has the same truth value in any two models of $T_3$ related by an equivalence with constants.
+\item $T_3\vdash\theta\Leftrightarrow I(\tau_{\Cat}(\theta))\de$.
+\end{enumerate}
+\end{enumerate}
+\end{teorema}
+\begin{proof}
+In either row, (i) implies (ii) by Theorems~\ref{th:inviso} and~\ref{th:inveq} and Remark~\ref{ob:tipus-constants}. Assume (ii). In every model $A$ of the corresponding theory,
+\[
+ A\models\rho \iff F(R(A))\models\rho
+ \iff R(A)\models t(\rho) \iff A\models J(t(\rho)).
+\]
+The first step applies (ii) to the return. The other steps are the satisfaction rules. Completeness gives (iii). Finally, $J(t(\rho))$ is typed, so (iii) implies (i).
+\end{proof}
+
+We call a sentence of $L_2$ or $L_3$ \emph{admissible} if it satisfies the conditions of the theorem. Every equivalence class of admissible sentences has a typed representative. Thus $\mathcal L_2$ and $\mathcal L_3$ are also the algebras of admissible sentences.
+
+The equivalence of (i) and (ii) in (a) is a case of the Freyd--Blanc characterization in Makkai's formulation \cite[§6, (2) and~(3), pp.~79--81]{makkai}. Indeed, by Corollary~\ref{co:sigma2-equiv} the models of $T_2$ are closed under equivalence, so the theory is normal in his sense. The version with constants in (b) is not stated there, but the equivalence of (i) and (ii) follows by compactness, as we explain below. Our proof proceeds via the returns, and condition (iii) gives an explicit construction of the typed representative. The criterion does not yield a decision procedure since one would have to decide whether the biconditional in (iii) is a theorem. At the end of this section we prove that if $\ZFC$ is consistent, no such procedure exists.
+
+\emph{The version with constants, by compactness.} The equivalence of (i) and (ii) in part (b) follows from the Freyd--Blanc characterization for finite diagrams in Makkai's formulation \cite[§6, (3), pp.~80--81]{makkai}. Moreover, in (ii) it suffices to require invariance under equivalences that transport the eight constants strictly.
+
+\emph{Context and hypotheses.} Replace the constants by the variables of a context $K$ with three objects and five arrows of the types in Definition~\ref{def:tipada}. By the paragraph following Lemma~\refI{le:tipus}, in any category with an assignment of these types, each of the nine blocks other than the category laws can be expressed by typed formulas. Let $S(K)$ be the resulting family, with one formula for each instance of $\SR\de$. This equivalence of formulas does not presuppose that the blocks hold.
+
+\emph{The two syntaxes.} An arbitrary sentence $\theta$ of $L_3$ gives a formula $\theta(K)$ of two-sorted first-order logic with equality, with sorts for objects and arrows. Individuals of $L_3$ are arrows, an object is represented by its identity, and $\Dom(f,a)$ asserts that $a$ is the identity on the domain of $f$. The treatment of $\Cod$ is analogous. Equality in the arrow sort allows comparison of nonparallel arrows, so $\theta(K)$ need not be typed. Conversely, every formula of Makkai's first-order logic with dependent sorts and restricted equality over the vocabulary of categories \cite[§1, pp.~17--19]{makkai} translates into a typed formula in the sense of Definition~\ref{def:tipada}. We read the identity relation $I(i)$ for $i:U\to U$ as $i=U$, with $U$ in arrow position. We read the composition relation $T(f,g,h)$ as $\Com(f,g,h)$. Restricted equality compares arrows of the same type. We retain the connectives and give the object and arrow quantifiers the guards of Definition~\ref{def:tipada}. By induction on the formula, the translation has the same truth value for every typed assignment in a category.
+
+\emph{Compactness.} Suppose $\theta$ has the same truth value in two models $\mathcal A$ and $\mathcal B$ of $T_3$ whenever there is an equivalence functor $F:\mathcal A\to\mathcal B$ sending each constant of $\mathcal A$ to the corresponding constant of $\mathcal B$. In first-order logic we can describe two categories $\mathcal A$ and $\mathcal B$, two diagrams $K$ and $K'$, a full, faithful and essentially surjective functor $F$ and the eight equalities $FK=K'$. Adding $S^{\mathcal A}(K)$, $S^{\mathcal B}(K')$ and the negation of $\theta^{\mathcal A}(K)\Leftrightarrow\theta^{\mathcal B}(K')$ gives a theory with no models. By compactness, a finite subset of each copy of $S$ suffices. Let $\Delta(K)$ be the conjunction of the union of the two finite subsets after identifying the two signatures.
+
+\emph{Application.} For any equivalence functor $F$ between categories with $FK=K'$, the typed formula $\Delta$ has the same truth value on both sides by Theorem~\ref{th:inveq}. If it is false, $\Delta\land\theta$ is false on both sides. If it is true, the choice of $\Delta$ precludes disagreement. Thus $\Delta(K)\land\theta(K)$ is preserved and reflected along every equivalence functor transporting the diagram. Apply Makkai's result to the theory of categories, which is normal in his sense. It gives a formula with restricted equality in context $K$ equivalent to $\Delta(K)\land\theta(K)$ in all categories, and we translate it as above. In $T_3$ we have $\Delta$ and by Lemma~\refI{le:tipus} the constants have the types specified by $K$. Substituting the constants and applying completeness gives (i). The implication from (i) to (ii) follows from Theorems~\ref{th:inviso} and~\ref{th:inveq}. It also follows that in (ii) invariance under strict transport is equivalent to invariance under equivalences with constants. This argument does not give the explicit representative in (iii), which comes from the proof via the returns.
+
+\begin{teorema}[Maximality]\label{th:maxim}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The admissible sentences of $L_2$ form the largest set $\mathcal K$ of sentences of $L_2$ containing the typed sentences, closed under the connectives and satisfying the following condition. For every $\sigma$ in $\mathcal K$, if $T_1\vdash\tau_1(\sigma)$, then $T_2\vdash\sigma$.
+\item The admissible sentences of $L_3$ form the largest set $\mathcal K$ of sentences of $L_3$ containing the typed sentences, closed under the connectives and satisfying the following condition. For every $\theta$ in $\mathcal K$, if $T_1\vdash\tau_{\Cat}(\theta)$, then $T_3\vdash\theta$.
+\end{enumerate}
+\end{teorema}
+\begin{proof}
+By invariance, the admissible sentences contain the typed ones and are closed under the connectives. If $T_1\vdash t(\rho)$, then $R(A)\models t(\rho)$ for every model $A$ in the row. Hence $A\models J(t(\rho))$. For admissible $\rho$, Theorem~\ref{th:admissibles} and completeness give the conclusion.
+
+Conversely, let $\rho\in\mathcal K$. The only use of closure is to ensure that $\eta=(\rho\Leftrightarrow J(t(\rho)))$ belongs to $\mathcal K$. For every $M\models T_1$,
+\[
+ F(M)\models\rho\iff M\models t(\rho)
+ \iff R(F(M))\models t(\rho)\iff F(M)\models J(t(\rho)).
+\]
+Thus $F(M)\models\eta$ and $M\models t(\eta)$. Completeness and the required property of $\mathcal K$ give first $T_1\vdash t(\eta)$ and then $\eta$ as a theorem of the row. This is (iii). Closure under biconditionals with a typed right operand therefore suffices.
+\end{proof}
+
+\begin{corollari}\label{co:admissibles}
+For every admissible sentence $\sigma$ of $L_2$ and every admissible sentence $\theta$ of $L_3$,
+\begin{gather*}
+ T_2\vdash\sigma\iff T_1\vdash\tau_1(\sigma)\iff T_3\vdash I(\tau_1(\sigma))\de,\\
+ T_3\vdash\theta\iff T_1\vdash\tau_{\Cat}(\theta)\iff T_2\vdash I(\tau_{\Cat}(\theta)).
+\end{gather*}
+\end{corollari}
+\begin{proof}
+By Theorem~\ref{th:admissibles}, $T_2\vdash\sigma$ if and only if $T_2\vdash I(\tau_1(\sigma))$, and $T_3\vdash\theta$ if and only if $T_3\vdash I(\tau_{\Cat}(\theta))\de$. Apply Theorem~\ref{th:complements}(a) to $\varphi=\tau_1(\sigma)$ and to $\varphi=\tau_{\Cat}(\theta)$.
+\end{proof}
+
+We do not write $\sigma\de$ or $\kappa(\theta)$ here since they are defined only for typed sentences.
+
+The closure condition cannot be dropped from Theorem~\ref{th:maxim}. Suppose $\ZFC$ is consistent and let $\sigma_0$ be the sentence “there are two distinct terminal objects”, which is admissible in neither $L_2$ nor $L_3$ (Proposition~\ref{pr:notipades}). Its negation $\neg\sigma_0$ is likewise inadmissible. Since $T_1$ refutes the translation of $\neg\sigma_0$, it does not prove it. Thus in either language the set consisting of the typed sentences together with $\neg\sigma_0$ contains the typed sentences and satisfies transfer, yet contains an inadmissible sentence. In particular, an inadmissible sentence may satisfy transfer on its own.
+
+\begin{teorema}[Effective reduction]\label{th:efectiva}
+In each categorical language the set of admissible sentences is recursively enumerable and, if $\ZFC$ is consistent, undecidable. More precisely, without any consistency assumption, with the same sentence $\sigma_0$, for every sentence $\varphi$ of $L_1$,
+\[
+ T_1\vdash\varphi\iff\sigma_0\lor I(\varphi)\ \text{is admissible in }L_2\iff\sigma_0\lor I(\varphi)\de\ \text{is admissible in }L_3 .
+\]
+\end{teorema}
+\begin{proof}
+If $T_1\vdash\varphi$, then $J(\varphi)$ holds in every model in the row and the disjunction is equivalent to it. Otherwise, by completeness, take $M\models T_1+\neg\varphi$. Since $R(F(M))\cong M$, $J(\varphi)$ fails in $F(M)$. It also fails in the subcategory used in the proof of Proposition~\ref{pr:notipades}, since $J(\varphi)$ is typed and the inclusion is an equivalence, with constants in the second row. Yet $\sigma_0$ holds in $F(M)$ and fails in the subcategory. The disjunction violates condition (ii) of Theorem~\ref{th:admissibles}.
+
+This equivalence requires no consistency assumption. The maps $\varphi\mapsto\sigma_0\lor I(\varphi)$ and $\varphi\mapsto\sigma_0\lor I(\varphi)\de$ are computable since $I$ and relativization are defined by recursion on formulas. Robinson arithmetic $Q$ is essentially undecidable \cite[p.~40]{visser}. Let $j$ be the effective interpretation of $Q$ in $\ZFC$ on $\omega$ with the usual zero, successor, addition and multiplication. If $\ZFC$ is consistent, the arithmetic sentences $\psi$ such that $\ZFC\vdash j(\psi)$ form a consistent extension of $Q$. A decision procedure for the theorems of $\ZFC$ would decide this extension, which is impossible. Thus neither the set of admissible sentences of $L_2$ nor that of $L_3$ is decidable. Both are recursively enumerable. By condition (iii) of Theorem~\ref{th:admissibles} it suffices to enumerate proofs of the biconditionals in $T_2$ and $T_3$, whose axiom sets are recursively enumerable. Indeed, one can enumerate the finite contexts, signatures and typing derivations of formulas. Each admissible datum effectively yields a closed instance of the schema and, in the third language, its relativization. Dovetailing the enumeration of proofs and of sentences $\rho$ yields exactly those $\rho$ for which a proof of $\rho\Leftrightarrow J(t(\rho))$ appears.
+\end{proof}
+
+\subsection{Scope of the theorem}
+
+We have compared the three axiomatizations in several ways that should not be confused.
+\begin{itemize}
+\item \emph{Independence} (Theorems~\ref{th:indep1}, \ref{th:indep2} and~\refI{th:indep3}) is a property of each presentation in blocks. It does not transfer from one axiomatization to another, and the proof of the main theorem does not use it.
+\item \emph{Equiconsistency} (Theorem~\ref{th:interpretacions}) compares the theories only as regards the existence of models.
+\item \emph{The correspondence between models} (Theorem~\ref{th:corresp}) is up to isomorphism for $T_1$, up to equivalence for $T_2$ and up to equivalence with constants for $T_3$. It is constructed in the metatheory and says nothing about derivations.
+\item \emph{Equivalence of theorems} (Theorem~\ref{th:complements} and Corollary~\ref{co:admissibles}) holds for all sentences of $L_1$ and for the admissible sentences of $L_2$ and $L_3$.
+\item \emph{Mutual interpretability} follows from Remark~\ref{ob:strict} and~\eqref{eq:taucat}. In particular, the interpretation of $T_3$ in $T_2$ is given by $I\circ\tau_{\Cat}$.
+\item \emph{Bi-interpretability} fails for every pair of models of different theories, even with finite parameters. If $\ZFC$ is consistent, the same holds for every pair of theories (Corollary~\ref{co:nobi} and Theorem~\ref{th:separacio23}).
+\end{itemize}
+
+Transfer is therefore exact on the admissible fragment, and Theorem~\ref{th:efectiva} gives a computational limit to recognizing that fragment. The external model correspondence preserves the information expressed by these sentences but may lose the multiplicity of isomorphic copies. The symmetry arguments distinguish the three theories even when we ask whether other interpretations could yield definable return isomorphisms.
+
+
+\section{The structural replacement schema without \texorpdfstring{$\mathrm H_2$}{H2}}\label{ap:h2}
+
+Hypothesis $\mathrm H_2$ of the schema requires structures to be unique up to unique isomorphism. Let $\SRm$ be the schema obtained from $\SR\de$ by deleting $\mathrm H_2$. Clearly $\SRm$ implies $\SR\de$. As in \cite[§\refIn{sec:categories}]{partI}, put
+\[
+ \Gamma_0=\{A_1,A_2,A_5,\Kb,(\mathrm U_1),\Ei,\Eii,\Eiii\},\qquad \Gamma=\Gamma_0\cup\{\Pp\de\}.
+\]
+In a model of $\Gamma$ the discrete objects form a category with terminal object $\uu$ and satisfy $\Pp$ by Lemma~\ref{le:relativitzacio}. Thus they form a topos by Proposition~\refI{pr:topos}, and points separate arrows by Theorem~\refI{th:separacio3}. Unless otherwise specified, epimorphisms, subobjects and coproducts in this section are taken in this full subcategory. For brevity we call a structure $\mathcal X$ satisfying $\mathrm{BF}(\mathcal X)$ a \emph{datum}, and a compatible isomorphism a \emph{transport}. Write $\top$ for the truth arrow $\uu\to\Omega$ of the subobject classifier and call the code of a subobject its \emph{characteristic arrow}, as in~(\refI{eq:car}). We indicate Lean certificates in square brackets.
+
+\begin{proposicio}\label{pr:consequencies}
+In a model of $\Gamma\cup\{\Dd\de\}$ the following hold.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item An arrow between discrete objects is epic if and only if it is surjective on points.
+\item An arrow between discrete objects that is bijective on points is an isomorphism.
+\item The discrete objects form a Boolean topos with exactly two truth values.
+\end{enumerate}
+\end{proposicio}
+\begin{proof}
+First, every discrete object $X$ without points is initial among the discrete objects. Let $O$ be the initial object of the topos of discrete objects. The arrow $O\to X$ is monic since $O$ is strict. Its characteristic arrow and the constant $!_X;\top$ agree on the points of $X$, of which there are none, and are equal by Theorem~\refI{th:separacio3}. Thus $O\to X$ is an isomorphism. In particular, two subobjects of $\uu$ without points are equal as subobjects.
+
+(a) Let $q:A\to B$ be epic and $b$ a point of $B$. By $\Dd\de$ there is a discrete object $E$ without points. The arrow $E\to\uu$ is monic. Let $\bot:\uu\to\Omega$ be its characteristic arrow. We have $\bot\neq\top$ since $E$ has no points. Any point of $\Omega$ other than $\top$ classifies a subobject of $\uu$ without points and hence equals $\bot$. If no point of $A$ maps to $b$, the characteristic arrow of $b:\uu\to B$ and the constant $\bot$ agree on points of $A$ after precomposition with $q$. By Theorem~\refI{th:separacio3} and since $q$ is epic, they are equal. At the point $b$ this gives $\top=\bot$. The converse follows from the same theorem.
+
+(b) The arrow is monic by Lemma~\refI{le:mono} and its characteristic arrow takes the value $\top$ at every point. By Theorem~\refI{th:separacio3} it is constant, so the arrow is an isomorphism.
+
+(c) As we saw in the proof of (a), $\Omega$ has precisely the two points $\top$ and $\bot$. Double negation fixes them, so by Theorem~\refI{th:separacio3} it is the identity.
+\end{proof}
+
+\begin{teorema}\label{th:h2}
+If $\ZFC$ has a model, $\SRm$ does not follow from $\Sigma_3\setminus\{\AC\de\}$. \textup{[Lean, \Lean{teoremaH2}, unconditionally.]}
+\end{teorema}
+\begin{proof}
+Start with a model $M$ of $\ZFC$ and take the category of symmetric sets $\cS_G$ constructed inside $M$ in \cite[Lemmas~\refIn{le:simetric}--\refIn{le:ac3}]{partI}. By Lemma~\refI{le:ac3}, $\Cat(\cS_G)$ satisfies every block of $\Sigma_3$ except $\AC\de$. We identify the discrete objects up to equivalence with $\cS_G$ by Theorem~\ref{th:cat}. The projection $q(k,b)=k$ on the atoms $\mathbb A=\{(k,b):k\in\omega,\ b\in\{0,1\}\}$ is surjective and has no section. Take $I=\omega$, the parameter $q:\mathbb A\to\omega$, the signature with a single component $(X,\mathbb A)$ and the formula asserting that $X$ and $D$ are terminal and that the element of $\mathbb A$ picked out by $D$ lies over $i$. We have $\mathrm H_1$ since $q$ is surjective. Now $\mathrm K$ would give $p:W\to\omega$ and a relation $D$ with projections $\delta:D\to W$ and $a:D\to\mathbb A$, with exactly one element of $D$ over each $n$, and $q(a(d))=n$ whenever $d$ lies over $n$. Then $\delta;p$ would be bijective on points and its inverse followed by $a$ would be a section of $q$, contrary to Lemma~\refI{le:simetric}.
+\end{proof}
+
+\begin{teorema}\label{th:h1ac}
+Every model of $\Gamma\cup\{\SRm\}$ satisfies $\AC\de$. Only one instance of $\SRm$ is used.
+\end{teorema}
+\begin{proof}
+If $\Dd\de$ fails, every discrete object has a point. The equalizer of any two points of a discrete object $X$ has a point, so they are equal. Thus $X$ has exactly one point and by separation is terminal. Every arrow between discrete objects is then an isomorphism and $\AC\de$ holds.
+
+Suppose $\Dd\de$ holds and let $q:A\to B$ be an epimorphism between discrete objects. Take the instance of Theorem~\ref{th:h2} with $B$ and $q$ in place of $\omega$ and the projection on atoms. By Proposition~\ref{pr:consequencies}(a) every point of $B$ lifts to $A$, which gives $\mathrm H_1$. The conclusion $\mathrm K$ gives $p:W\to B$ and a relation $D$ with projections $\delta:D\to W$ and $a:D\to A$.
+
+Let $b$ be a point of $B$. The fiber $W_b$ and its relation $D_b$ are terminal. The unique point of $D_b$ gives a point of $D$ over $b$, and its image under $a$ lies over $b$. Every point of $D$ over $b$ comes from $D_b$ by applying the restriction condition with $Z=\uu$, so it is this very point. Thus $\delta;p:D\to B$ is bijective on points and hence an isomorphism. Its inverse followed by $a$ is a section of $q$ since it is so on points and the terminal object separates arrows.
+\end{proof}
+
+\begin{teorema}\label{th:h2ac}
+Every model of $\Gamma\cup\{\AC\de,\SR\de\}$ satisfies $\SRm$.
+\end{teorema}
+\begin{proof}
+If $\Dd\de$ fails, every discrete object is terminal as in the preceding proof. Then $I$ has a single point, and the datum supplied by $\mathrm H_1$ on $X$ is itself the global datum, with $W=X$, the arrow $X\to I$ and the identity on $X$ as the fiber inclusion. [Lean, \Lean{senseH2DeD0}.] Henceforth assume $\Dd\de$.
+
+We work in the category of discrete objects. By Theorem~\refI{th:separacio3} and Proposition~\ref{pr:consequencies} this is a Boolean topos in which the terminal object separates arrows, the epimorphisms are the arrows surjective on points and a subobject is determined by its points. We also have choice and $\SR\de$. We do not use the natural numbers. Fix an admissible input satisfying $\mathrm H_1$.
+
+\emph{Typed separation.} For a typed formula $\psi(i)$ there is a subobject of $I$ whose points are exactly those satisfying the formula. Apply $\SR\de$ with the empty signature to “$X$ has at most one point and has a point if and only if $\psi(i)$”. A discrete object without points is initial and one with exactly one point is terminal. Between two initial objects or two terminal objects there is a unique isomorphism, so $\mathrm H_1$ and $\mathrm H_2$ hold. The resulting arrow $W\to I$ is injective on points and hence monic. [Lean, \Lean{separacioTipada}.] We shall also use the fact that two subobjects $S$ and $S'$ with the same points are equal as subobjects. Indeed, $S\cap S'\to S$ and $S\cap S'\to S'$ are bijective on points and thus isomorphisms by Proposition~\ref{pr:consequencies}(b).
+
+\emph{Comparison.} A well-order on $X$ is an internal total order in which every nonempty subobject of $X$ has a least element. We say that an internal relation $G$ between $X$ and $Y$ \emph{matches} $x$ and $y$ if the restriction of $G$ to the predecessors of $x$ and those of $y$ is the graph of an order isomorphism between these two segments. It pairs them bijectively and preserves and reflects the order on them. The pair $(x,y)$ need not belong to $G$.
+\begin{itemize}[leftmargin=6mm]
+\item \emph{Rigidity.} If $G$ matches $x$ and $y$, and $G'$ matches $x$ and $y'$, then $y=y'$. Restrict $G$ and $G'$ to the indicated predecessors, since their values elsewhere are irrelevant. If they disagreed on the predecessors of $x$, there would be a first point of disagreement $c$, with values $d<d'$, say. Then $G'$ would pair $d$ with some $e<c$, and so would $G$ since the restrictions agree below $c$. But $G$ pairs $c$ with $d$, contradicting injectivity. Thus the predecessors of $y$ and those of $y'$ coincide, and $y=y'$ by totality.
+\item \emph{Descent.} If $G$ matches $x$ and $y$ and $x'<x$, then $G$ itself matches $x'$ with some $y'<y$.
+\item \emph{Comparison.} Let $C$ be the relation consisting of the pairs $(x,y)$ matched by some $G$. It is definable and hence internal by separation. By the preceding arguments it is single-valued in both directions and preserves and reflects order. If there were unmatched points on both sides, $C$ itself would match the first ones, $x_0$ and $y_0$, a contradiction.
+\end{itemize}
+Thus there is an arrow between $X$ and $Y$, in one direction or the other, that is an isomorphism onto an initial segment. For each fixed direction rigidity gives uniqueness, and the segment is either the entire codomain or the segment of predecessors of a point. [Lean, \Lean{comparacioBlocs}.]
+
+\emph{Existence.} Every object admits a well-order. We use Zermelo's argument. The projection from the membership relation on nonempty subobjects of $X$ to the object of these subobjects is epic, so $\AC\de$ gives a choice function $c$. A well-order on a subobject $S$ of $X$ is \emph{generated} by $c$ if $x=c(X\setminus S_{<x})$ for every $x$ in $S$. We code the support and the relation together since the relation alone does not distinguish an empty support from a singleton.
+
+Any two generated approximations are comparable as initial segments. Indeed, call a point good if it belongs to both approximations and has the same predecessors in both. If neither approximation is an initial segment of the other, each has a first point that is not good, say $x$ and $y$, respectively. All their predecessors are good. If $z<x$ in the first approximation, then $z$ also precedes $y$ in the second. Indeed, $z=y$ would contradict the fact that $y$ is not good, and $y<z$ would make $y$ a predecessor of $x$ in the first approximation, which is also impossible. By symmetry, the predecessors of $y$ are exactly those of $x$. Thus $c$ chooses the same point in both cases, so $x=y$, making this point good, a contradiction.
+
+The union of the supports and the union of the relations are internal by typed separation applied to predicates quantifying over the data of a generated approximation. Together they form a generated well-order. The predecessors of a point do not change on passage to the union, so to find the least element of a nonempty subobject it suffices to take an approximation meeting it. If the union did not cover $X$, we could extend it by adjoining at the end the point that $c$ selects from the complement, contrary to the definition of the union. We may choose a jointly monic relation by taking the corresponding subobject of $X\times X$. [Lean, \Lean{bonOrdreBlocsCM}.]
+
+\emph{A family of supports.} Fix $i$ and write $P_i(X)$ if the support $X$ carries a datum satisfying $\varphi$ and the joint monicity guard (BF). We say that $(X,<)$ is \emph{minimal over $i$} if it is a well-order, $P_i(X)$ holds and there is no object $S$ with $P_i(S)$ and an injective embedding identifying $S$ with the predecessors of a point of $X$. This is a typed condition. The predicate $P_i$ quantifies over the components of the datum, and the cut predicate quantifies over the corresponding object and arrow. The predicate on admissible cut points is internal by typed separation.
+
+By $\mathrm H_1$ there is a datum on some support $X_0$. Well-order $X_0$. If there are admissible cuts, take the first one and use as support the witnessing object $S$ with $P_i(S)$ and the embedding identifying it with the segment. Transport the order to $S$. This avoids having to know whether $P_i$ is invariant under isomorphism. The order is minimal since otherwise composing two initial segment embeddings would give an admissible cut strictly before the first. If there is no admissible cut, $X_0$ itself is minimal. We may choose the order relation to be jointly monic without changing the admissible cuts.
+
+Two minimal orders over $i$ are comparable. If the embedding of one into the other had a proper initial segment as its image, its domain, which satisfies $P_i$, would give an admissible cut in the other. Thus the embedding is an isomorphism and is unique. By joint monicity of both relations an order isomorphism induces a compatible isomorphism of the relations. The pair of transported projections factors through the target relation since all its points belong to that relation, and the induced arrow is bijective on points. Conversely, a compatible transport is an order embedding.
+
+This verifies $\mathrm H_1$ and $\mathrm H_2$ literally for the typed minimality formula with the single-component signature $(X,X)$. Now $\SR\de$ gives $p:E\to I$ with fibers $E_i$ minimal over $i$, where fibers are pullbacks in the literal sense. In particular each fiber admits a datum for the original input. The minimality proof does not presuppose invariance of $P_i$ under isomorphism. [Lean, \Lean{familiaMinimBlocs}.]
+
+\emph{Codes.} Write $E$ for the total object of the family. For each component $j$ of the signature let $Q_j$ be the power object of $E$, $E\times E$, $E\times C$ or $C\times E$, according to its form, with membership relation $M_j\to Q_j$. Let $Q$ be the finite product of the $Q_j$. If the signature is empty, $Q$ is the empty product, that is, the terminal object. In this case there is nothing to choose or assemble, and the family $E$ already satisfies $\mathrm K$. If $v$ is a datum on $E_i$, its component $j$ transported along the inclusion $E_i\to E$ is a subobject of the ambient object and has a code. Together the codes give a point of $Q$.
+
+\emph{Choice.} Let $L\subseteq I\times Q$ be the subobject of pairs $(i,r)$ such that $r$ codes a datum $v$ on some fiber of $E$ over $i$ satisfying the guard (BF) and $\varphi$. This is a typed condition, so $L$ exists by separation. The projection $L\to I$ is surjective on points and hence epic. By $\AC\de$ it has a section giving $s:I\to Q$. The variable coordinates of the coded tuples automatically belong to the image of the fiber since $r$ comes from a datum on that fiber.
+
+\emph{Assembly.} Let $D_j\subseteq M_j$ be the subobject of members $m$ for which there exists a point $i$ of $I$ such that all variable coordinates of $m$ lie over $i$ and the code of $m$ is $s_j(i)$. It exists by separation. The coordinates determine a point of $D_j$ since at least one coordinate is variable and determines $i$. Then $i$ in turn determines the code, and membership is jointly monic. Since the terminal object separates arrows, this holds for all domains, giving the global guard (BF).
+
+Fix a point $i$. Choose together a fiber $E_i\to E$ and a datum $v$ on it witnessing $(i,s(i))\in L$. It remains to check the restriction condition. For every $Z$, a tuple of arrows to $E_i$ and the parameters factors through the component $v_j$ if and only if the transported tuple factors through $D_j$. We first check this on points. From local to global, the transported tuple belongs to the code $s_j(i)$ and all its variable coordinates lie over $i$, so it factors through $D_j$. From global to local, a variable coordinate first recovers the index, namely $i$. The member then belongs to the code $s_j(i)$ and comes from a point of $v_j$. Injectivity of $E_i\to E$ ensures that this point has the coordinates of the original tuple. To pass to arbitrary $Z$, take the inverse image of the subobject along the tuple. If every point of $Z$ factors through it, the characteristic arrow of this subobject of $Z$ is constant with value $\top$ by Theorem~\refI{th:separacio3}, so the subobject is all of $Z$. The local datum required by $\mathrm K$ is $v$ itself, so $\varphi$ holds without any invariance argument. [Lean, \Lean{reunioBlocs}. The full theorem is \Lean{teoremaSenseH2}.]
+\end{proof}
+
+In summary, over $\Gamma\cup\{\SR\de\}$, and in particular over $\Sigma_3\setminus\{\AC\de\}$, the blocks $\AC\de$ and $\SRm$ are equivalent. Neither $\Dd\de$ nor $\Nn\de$ is needed. Over $\Gamma$ alone, $\SRm$ is equivalent to the conjunction of $\AC\de$ and $\SR\de$. [Lean, \Lean{acSiiSenseH2} and \Lean{esquemaSii}.]
+Thus we can drop $\mathrm H_2$ in $\Sigma_3$ without changing the models. Since $\SRm$ already implies $\AC\de$ over $\Gamma$, retaining $\AC\de$ as a separate block would make the list dependent.
+
+
+\appendix
+\section{Concordance with Lean}\label{ap:lean}
+\small
+The table lists the statements with certificates, the corresponding declarations and the scope of each certificate. Section~\ref{sec:certificacio} explains the notation. We omit the common prefix \Lean{Fonaments}. The package contains 203 source files (202 compiled modules and \Lean{CatSdeps.lean}, which reports the assumptions) and was compiled with Lean 4.37.1 without external libraries. The supplementary file \Lean{RevisioEtapa4.lean}, distributed separately without modifying the package, adds eight declarations. The file \Lean{FinSub.lean} and the archive \Lean{Exemples-FIII.zip} contain the certificates for the two examples in Proposition~\refI{pr:e3fiii}. Their declarations are separate from the 69 in the joint query. They are queried in \Lean{Concordanca-exemples.lean} inside the archive and depend only on the three axioms listed below. The joint query is in \Lean{Concordanca-final.lean}. For each of the 69 declarations listed in \Lean{Concordanca-final.lean}, both \Lean{\#check} and \Lean{\#print axioms} were run. The resulting axiom dependencies are confined to \Lean{propext}, \Lean{Classical.choice} and \Lean{Quot.sound}. The generator definitions mentioned below were checked against the text by reading the code. The declaration \Lean{CatS.Complet.tancatA1}, cited in Remark~\refI{ob:certificats3}, is not among the 69. Its axiom dependencies, the same three, are reported when the package builds \Lean{CatScomplet.lean}.
+
+We distinguish three kinds of correspondence between a declaration and a statement.
+\begin{itemize}
+\item \emph{Full} means that the declaration or list of declarations gives the same statement, a more general form of it or a version with fewer assumptions.
+\item \emph{Partial} means that only the indicated part is covered.
+\item \emph{Auxiliary} marks a step in the formal proof that does not certify the written proof.
+\end{itemize}
+The certified independence results are semantic. They assert the existence of models. By “without consistency assumptions” we mean that there are no such assumptions in the statement. The models are constructed in Lean's type theory, a strong metatheory. This gives no proof of the consistency of $\ZFC$ within $\ZFC$.
+
+The instances of $\SR$ are those of \Lean{SR.directa}, defined using \Lean{SR.variant false}. The abbreviations $\mathrm{BF}$, $\mathrm{Fib}$ and $\mathrm{Res}$ of Appendix~\refI{ap:sr} correspond to \Lean{SR.bf}, \Lean{SR.fibra} and \Lean{SR.res}. The formula $\mathrm{Compat}$ corresponds to the conjunction of \Lean{SR.iso} applied to $u$ and \Lean{SR.tr} applied to the signature and to $u$. The conjunction is defined locally as \Lean{transport} in \Lean{SR.variant}. Fixed targets in $\mathrm{Compat}$ and on the right-hand side of $\mathrm{Res}$ use the atom $\Com$. The correspondence between the text and the generator has been checked by inspection and has no formal certificate. In the table, “full” describes coverage of the semantic statement as encoded. Transcription of the text and identity of the witnesses are separate questions.
+
+\begingroup\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{15mm}>{\raggedright\arraybackslash}p{60mm}>{\raggedright\arraybackslash}p{75mm}@{}}
+\toprule
+Result & Declaration & Scope\\
+\midrule
+\endhead
+\multicolumn{3}{@{}l}{\emph{Foundations in terms of maps}}\\
+\ref{th:indep2} & \Lean{Deu.independencia} & Full, without consistency assumptions\\
+ & \Lean{Deu.sepA1}, \Lean{.sepA2}, \Lean{.sepA5}, \Lean{.sepK}, \Lean{.sepA6}, \Lean{.sepP}, \Lean{.sepA10}, \Lean{.sepA11}, \Lean{.sepA12}, \Lean{.sepSR} & One countermodel per block. Those for $\AC$ and $\SR$ differ from the ones in the text\\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{The schema without $\mathrm H_2$}}\\
+\ref{th:h2} & \Lean{Tretze.teoremaH2} & Full, without consistency assumptions\\
+\ref{th:h1ac} & \Lean{Tretze.eleccioG} & Choice from the whole schema\\
+ & \Lean{Revisio4.una\_instancia} & A single instance suffices\\
+\ref{th:h2ac} & \Lean{Tretze.teoremaSenseH2}, \Lean{Tretze.acSiiSenseH2}, \Lean{Tretze.esquemaSii} & Full, including the consequences drawn here\\
+ & \Lean{Tretze.senseH2DeD0}, \Lean{.separacioTipada}, \Lean{.comparacioBlocs}, \Lean{.bonOrdreBlocsCM}, \Lean{.familiaMinimBlocs}, \Lean{.reunioBlocs} & Auxiliary results over $\Gamma$ and the blocks specified in each statement\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\emph{Additional results and scope.} The base archive includes \Lean{Lean02}, \Lean{Formal} and \Lean{Parameters}. Two addenda extend this development. Sections S5 and S6 of the supplement describe the formal arguments and give the verification instructions.
+\begin{itemize}\raggedright
+\item \ref{le:autfinit}--\ref{co:noequiv}. The ordinal proof in \Lean{II.Tags.finite} assumes the data of \Lean{II.Tags.Basis}. In the first addendum, \Lean{Seven.rigidity} gives an alternative proof from the seven blocks of $\Sigma_1$, with $C_5$ restricted to first-order formulas. Using the involutions of \ref{le:involucio}, \Lean{Seven.injection}, \Lean{Seven.pair2}, \Lean{Seven.pair3}, \Lean{Seven.faithful} and \Lean{Seven.fullRel} establish the obstructions for graphs on representatives, allowing finite parameters.
+\item \ref{le:autret}(a) and \ref{le:centre2}, parameter-free case. In \Lean{Separation}, \Lean{groupIso} gives the group isomorphism and \Lean{centerTwo} treats every nonempty model of the ten blocks. \Lean{allPoints} and \Lean{finiteWitness} prove \Lean{Input2} and \Lean{Input3} using \Lean{Deu.Val2} and \Lean{Tretze.Val}. \Lean{noReturns} and \Lean{noMutual} rule out the returns without assuming uniformity. For fixed formulas, \Lean{Uniform.noBiInterpretation} rules out parameter-free bi-interpretability.
+\item \ref{le:centre3}, a single rotation. \Lean{Separation.centerThree} gives one witness. \Lean{overBase} proves the result for every $\Cat(\cS)$ with the data of \Lean{Extensiva}, separation by points and a terminal object that is not initial. \Lean{overSecond} derives the latter two properties from the ten blocks. The application to $\cS=\Set(M)$ for every $M\models\ZFC$ uses Lemma~\refI{le:bases} and Theorem~\refI{th:setm} by hand, with chosen finite coproducts. For the proof using membership tables, \Lean{finiteFunctions} and \Lean{exactTables} check the finite part.
+\item \ref{le:autret}(b) and \ref{le:centre2}--\ref{th:separacio23}, finite parameters. In \Lean{Param}, \Lean{obstruction} proves the stabilizer criterion and \Lean{coordinates} allows changes of coordinate maps. \Lean{locked} establishes $(-)$ for every nonempty model of the ten blocks. \Lean{Many.arbitrarily} constructs the rotations over a base with the data specified in S5. \Lean{witnessThree} gives one witness for $(+)$. \Lean{noPair} assumes $(+)$ and \Lean{noParameterReturns} negates the necessary condition for the theories without premises. Extending $(+)$ to every model of $T_3$ is manual.
+\item \ref{th:principal}--\ref{co:admissibles}. In the first addendum, \Lean{Eight.Prior} takes the model constructions, returns, satisfaction laws and invariance as hypotheses. They yield semantic transfer and both criteria. \Lean{Eight.algebras} also uses the laws of the connectives. \Lean{Eight.maximal} and \Lean{Eight.withoutClosure} cover maximality and the counterexample.
+\item \ref{th:efectiva} [Lean, partial]. In the second addendum, \Lean{PaperII.enumerable} proves recursive enumerability for both sets of admissible sentences. The two criteria involving $\sigma_0$ and the primitive recursiveness of the two maps are certified. So is undecidability of theoremhood in $T_1$ if $T_1$ is consistent. The reduction from $T_1$ and the resulting undecidability in \Lean{PaperII.theorem89} use \Lean{Transfer84a}, the still partially formalized Theorem~\ref{th:complements}(a). See S6.
+\end{itemize}
+Independence for $\Sigma_1$, the comparison of schemas, the identification of graphs and Theorem~\ref{th:principal} have no complete certificate. The supplement points to the instructions, theorem statements and file digests.
+
+\emph{Use of artificial intelligence tools.} The author directed the preparation of this article. ChatGPT (OpenAI) and Claude (Anthropic) assisted with drafting, searching for and checking prior work, writing the Lean code, reviewing the proofs and translating the article into English. The author takes responsibility for the text, proofs, citations and correspondence between statements and certificates. The test using a central element of order three and the finite category in Lemma~\ref{le:centre3} originated in an AI-assisted review. This appendix specifies the scope of formal verification.
+
+\small\begin{thebibliography}{99}\small\setlength{\itemsep}{1.6pt}\setlength{\parsep}{0pt}
+\bibitem[I]{partI} M.~A.~Perelló, “The Category of Categories in First-Order Logic. Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants,” companion paper, 31 December 2026.
+\bibitem{abian} A.~Abian and S.~LaMacchia, “On the consistency and independence of some set-theoretical axioms,” \emph{Notre Dame Journal of Formal Logic} 19 (1978), 155--158.
+\bibitem{blanc} G.~Blanc, “Équivalence naturelle et formules logiques en théorie des catégories,” \emph{Archiv für mathematische Logik und Grundlagenforschung} 19 (1978), 131--137.
+\bibitem{cole} J.~C.~Cole, “Categories of sets and models of set theory,” in \emph{The Proceedings of the Bertrand Russell Memorial Conference (Uldum, 1971)}, Bertrand Russell Memorial Logic Conference, Leeds, 1973, 351--399.
+\bibitem{dm} E.~Daniyarova and A.~Myasnikov, “Theory of Interpretations I. Foundations,” preprint, 25 July 2026. \href{https://arxiv.org/abs/2511.13810v2}{arXiv:2511.13810v2}.
+\bibitem{enayat} A.~Enayat, “Automorphism groups of models of set theory,” preliminary draft, arXiv:2611.41031v4, 14 December 2026.
+\bibitem{forster} T.~Forster, \emph{Scrapbook on Set Theory with a Universal Set}, notes, version of 17 October 2026, \url{https://www.dpmms.cam.ac.uk/~tef10/NFnotesredux.pdf}.
+\bibitem{freyd} P.~Freyd, “Properties invariant within equivalence types of categories,” in \emph{Algebra, Topology, and Category Theory}, ed. A.~Heller and M.~Tierney, Academic Press, New York, 1976, 55--61.
+\bibitem{goldrappe} L.~Gold-Rappe and H.~Halvorson, \href{https://hanshalvorson.com/talks/equivalence-foundations/equivalence-foundations.pdf}{\emph{Equivalence in Foundations}}, slides, 28 June 2024.
+\bibitem{hamkinsyao} J.~D.~Hamkins and B.~Yao, “Reflection in second-order set theory with abundant urelements bi-interprets a supercompact cardinal,” \emph{The Journal of Symbolic Logic} 89 (2024), 1007--1043. \href{https://doi.org/10.1017/jsl.2022.87}{doi:10.1017/jsl.2022.87}.
+\bibitem{holmes} [M.~R.~Holmes], “ZFC without extensionality interpreted in Zermelo,” notes, version of 7 February 2013, \url{https://randall-holmes.github.io/Drafts/zfcminusext.pdf}. The document is unsigned. It is hosted on Holmes’s website and attributed to him by Enayat \cite[p.~48, reference~{[35]}]{enayat}.
+\bibitem{hughesmiranda} C.~Hughes and A.~Miranda, “The elementary theory of the 2-category of small categories,” \emph{Theory and Applications of Categories} 43, no.~8 (2025), 196--242.
+\bibitem{jech} T.~Jech, \emph{Set Theory. The Third Millennium Edition}, Springer, Berlin, 2003.
+\bibitem{kunen} K.~Kunen, \emph{Set Theory}, Studies in Logic 34, College Publications, London, 2011. We cite the revised edition of 2013.
+\bibitem{lawverepnas} F.~W.~Lawvere, “An elementary theory of the category of sets,” \emph{Proceedings of the National Academy of Sciences of the U.S.A.} 52 (1964), 1506--1511.
+\bibitem{lawvere66} F.~W.~Lawvere, “The category of categories as a foundation for mathematics,” in \emph{Proceedings of the Conference on Categorical Algebra (La Jolla, 1965)}, Springer, New York, 1966, 1--20.
+\bibitem{lawvere} F.~W.~Lawvere, “An elementary theory of the category of sets (long version) with commentary,” \emph{Reprints in Theory and Applications of Categories} 11 (2005), 1--35.
+\bibitem{leinster} T.~Leinster, “Rethinking set theory,” \emph{The American Mathematical Monthly} 121 (2014), 403--415. arXiv:1212.6543.
+\bibitem{levy} A.~Lévy, review of R.~O.~Gandy, “On the axiom of extensionality,” and D.~Scott, “More on the axiom of extensionality,” \emph{The Journal of Symbolic Logic} 29 (1964), 142. \href{https://doi.org/10.2307/2271630}{doi:10.2307/2271630}.
+\bibitem{makkai} M.~Makkai, \emph{First Order Logic with Dependent Sorts, with Applications to Category Theory}, preliminary version, McGill University, 6 November 1995.
+\bibitem{mclarty} C.~McLarty, “Exploring categorical structuralism,” \emph{Philosophia Mathematica} 12 (2004), 37--53.
+\bibitem{mclartynums} C.~McLarty, “Numbers can be just what they have to,” \emph{Noûs} 27 (1993), 487--498.
+\bibitem{mitchell} W.~Mitchell, “Boolean topoi and the theory of sets,” \emph{Journal of Pure and Applied Algebra} 2 (1972), 261--274.
+\bibitem{oman} G.~Oman, “On the axiom of union,” \emph{Archive for Mathematical Logic} 49 (2010), 283--289. \href{https://doi.org/10.1007/s00153-009-0163-1}{doi:10.1007/s00153-009-0163-1}.
+\bibitem{osius} G.~Osius, “Categorical set theory: a characterization of the category of sets,” \emph{Journal of Pure and Applied Algebra} 4 (1974), 79--119.
+\bibitem{perello} M.~A.~Perelló, \emph{Tres fonamentacions: Conjunts, aplicacions i functors}, version 0.1, working draft, December 2026. Revision consulted dated 27 December 2026.
+\bibitem{pollard} S.~Pollard, “A strengthening of Scott's $\mathrm{ZF}^{\neq}$ result,” \emph{Notre Dame Journal of Formal Logic} 31, no.~3 (1990), 369--370. \href{https://doi.org/10.1305/ndjfl/1093635500}{doi:10.1305/ndjfl/1093635500}.
+\bibitem{scott} D.~Scott, “More on the axiom of extensionality,” in \emph{Essays on the Foundations of Mathematics}, Magnes Press, Jerusalem, 1961, 115--131.
+\bibitem{shulman} M.~Shulman, “Comparing material and structural set theories,” \emph{Annals of Pure and Applied Logic} 170 (2019), 465--504. \href{https://doi.org/10.1016/j.apal.2018.11.002}{doi:10.1016/j.apal.2018.11.002}.
+\bibitem{visser} A.~Visser, “On $Q$,” \emph{Soft Computing} 21 (2017), 39--56. \href{https://doi.org/10.1007/s00500-016-2341-5}{doi:10.1007/s00500-016-2341-5}.
+\bibitem{williams} J.~K.~Williams, “Are bi-interpretable theories merely equivalent looks on the same thing? A possible counterexample,” online note, 18 May 2022, corrected 9 January 2025, \url{https://juliakw.net/2022/05/18/bi-interpretability.html}.
+\end{thebibliography}
+\end{document}
