@@ -1,0 +1,160 @@
+% !TeX program = xelatex
+% UTF-8
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,enumitem,booktabs,longtable,array,microtype}
+\usepackage[english]{babel}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\refI}[1]{I.\ref*{I:#1}}
+\newcommand{\refIn}[1]{\ref*{I:#1}}
+\setlist{itemsep=2pt,topsep=3pt}
+\emergencystretch=2em
+\newtheorem{teorema}{Theorem}[section]
+\newtheorem{lema}[teorema]{Lemma}
+\newtheorem{proposicio}[teorema]{Proposition}
+\newtheorem{corollari}[teorema]{Corollary}
+\newtheorem{principal}{Theorem}
+\renewcommand{\theprincipal}{\Alph{principal}}
+\theoremstyle{definition}
+\newtheorem{definicio}[teorema]{Definition}
+\newtheorem{observacio}[teorema]{Remark}
+\newcommand{\ZFC}{\mathrm{ZFC}}\newcommand{\ZF}{\mathrm{ZF}}
+\newcommand{\Dom}{\mathrm{Dom}}\newcommand{\Cod}{\mathrm{Cod}}\newcommand{\Com}{\mathrm{Com}}
+\newcommand{\Ob}{\mathrm{Ob}}\newcommand{\Disc}{\mathrm{Disc}}\newcommand{\Ter}{\mathrm{Term}}
+\newcommand{\CM}{\mathrm{CM}}\newcommand{\Epi}{\mathrm{Epi}}\newcommand{\Mono}{\mathrm{Mono}}
+\newcommand{\Set}{\mathrm{Set}}\newcommand{\Cat}{\mathrm{Cat}}\newcommand{\Vm}{\mathrm V}
+\newcommand{\cS}{\mathcal S}\newcommand{\cC}{\mathcal C}\newcommand{\cD}{\mathcal D}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\uu}{\mathbf 1}\newcommand{\dd}{\mathbf 2}\newcommand{\tr}{\mathbf 3}
+\newcommand{\Kb}{\mathrm K_!}
+\newcommand{\Uu}{(\mathrm U)}\newcommand{\Pp}{(\mathrm P)}\newcommand{\Dd}{(\mathrm D)}
+\newcommand{\Nn}{(\mathrm N)}\newcommand{\AC}{(\mathrm{AC})}\newcommand{\SR}{(\mathrm{SR})}
+\newcommand{\Ei}{(\mathrm{E1})}\newcommand{\Eii}{(\mathrm{E2})}\newcommand{\Eiii}{(\mathrm{E3})}
+\newcommand{\de}{^{\delta}}\newcommand{\sk}{\mathrm{sk}}\newcommand{\disc}{\mathrm{disc}}\newcommand{\Mar}{\mathrm{Mar}}\newcommand{\SRm}{(\mathrm{SR}^{-})\de}\newcommand{\eqc}{\approx}\newcommand{\pc}{\mathrel{\hat\in}}\newcommand{\rin}{\mathrel{\dot\in}}\newcommand{\ETCS}{\mathrm{ETCS}}
+\newcommand{\Fiii}{\mathcal F_{\mathrm{III}}}
+\newcommand{\buit}{\mathrm{Empty}}\newcommand{\disj}{\mathrm{Disj}}
+\newcommand{\eps}{\mathrel{\varepsilon}}
+\newcommand{\Lean}[1]{\texttt{\small #1}}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{174965}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\hd}[2]{\par\medskip{\large\color{ink}\sffamily\bfseries #1\quad #2}\par\smallskip}
+\hypersetup{pdfauthor={Miquel A. Perelló},pdftitle={Countermodels and certificates},pdflang={en}}
+\begin{document}
+{\small\sffamily\bfseries\color{ink}Paper II · Mathematical supplement · 1 January 2027\hfill Miquel A. Perelló}\par
+{\LARGE\bfseries Countermodels and certificates}\par
+Lemma and block numbers refer to Paper II. The following three proofs are in $\ZFC$. The witnesses in the final table are constructed in Lean’s type theory.
+\hd{S1}{Lemma 3.3. Closure of $G_\kappa$}
+For infinite $\kappa$, $x\in G_\kappa$ if each element of the transitive closure of $\{x\}$ has cardinality less than $\kappa$.
+\begin{proof}
+(i) Transitivity and the last assertion follow from the definition. By $\in$-induction, every $x\in G_\kappa$ has rank less than $\kappa^+$. The rank is the supremum of fewer than $\kappa$ ordinals $\operatorname{rank}(y)+1<\kappa^+$, and $\kappa^+$ is regular. Thus $G_\kappa\subseteq V_{\kappa^+}$, so the class is a set.
+
+(ii) $C_1$ and $C_6$ hold by transitivity. For $C_5$, let $\varphi$ be functional in $G_\kappa$ and let $a\in G_\kappa$. The set $b$ of all $y\in G_\kappa$ such that $\varphi(x,y)$ holds in $G_\kappa$ for some $x\in a$ satisfies $|b|\le|a|<\kappa$ and therefore belongs to $G_\kappa$ by (i). For $C_7$, let $F\in G_\kappa$ be a family of pairwise disjoint nonempty sets and choose $f(x)\in x$ for each $x\in F$. The set $t=\{f(x):x\in F\}$ is a subset of $G_\kappa$ with at most $|F|<\kappa$ elements, so $t\in G_\kappa$. By disjointness, $f(x)$ is the unique element of $x\cap t$.
+
+(iii) By transitivity, a witness to $C_2$ for $x$ must be $\bigcup x$. If $\kappa$ is regular, $\bigcup x$ is a union of fewer than $\kappa$ sets of cardinality less than $\kappa$, so $|\bigcup x|<\kappa$. Now let $\kappa=\beth_\omega$. Every ordinal $\beth_n$ belongs to $G_\kappa$, as does the countable set $x=\{\beth_n:n<\omega\}$. But $\bigcup x=\beth_\omega$ has cardinality $\kappa$ and does not belong to $G_\kappa$.
+
+(iv) If $x\in G_\kappa$, every subset of $x$ belongs to $G_\kappa$, so a witness to $C_3$ for $x$ must be $\Pow(x)$. It belongs to $G_\kappa$ precisely when $2^{|x|}<\kappa$. For $\kappa=\aleph_1$ this fails with $x=\omega$.
+
+(v) If $\kappa>\aleph_0$, then $\omega\in G_\kappa$ provides a witness. Suppose $I\in G_{\aleph_0}$ witnesses $C_4$. By transitivity, $\varnothing\in I$ and $y\cup\{y\}\in I$ for every $y\in I$. Thus $I$ contains all natural numbers and is infinite, a contradiction.
+\end{proof}
+\hd{S2}{Lemma 3.4. The missing image in $V_{\omega+\omega}$}
+\begin{proof}
+$C_1$ and $C_6$ hold by transitivity. If $x\in V_{\omega+\omega}$, then $\bigcup x$ and $\Pow(x)$ also belong to the structure, as does $\omega$. A transversal for $F$ can be chosen inside $\bigcup F$ and has rank less than $\omega+\omega$. Thus $C_2$, $C_3$, $C_4$ and $C_7$ hold.
+
+Let $\varphi(x,y,w)$ be the formula asserting that $x\in w$ and that there is a function $f$ with domain $x\cup\{x\}$ such that $f(\varnothing)=w$, $f(k\cup\{k\})=f(k)\cup\{f(k)\}$ for every $k\in x$, and $f(x)=y$. Apart from the quantifier over $f$, all quantifiers in $\varphi$ can be bounded. The function required for $x=n$ and $w=\omega$ belongs to $V_{\omega+\omega}$, since with Kuratowski pairs it has rank $\omega+n+3$. Thus $\varphi(x,y,\omega)$ holds in $V_{\omega+\omega}$ if and only if $x=n$ and $y=\omega+n$ for some $n<\omega$. For each $x$ there is at most one such $y$. The image of $\omega$ would have to be $\{\omega+n:n<\omega\}$, which has rank $\omega+\omega$ and does not belong to $V_{\omega+\omega}$. Hence the instance of $C_5$ for $\varphi$ with parameter $w=\omega$ fails.
+\end{proof}
+
+\newpage
+{\small\sffamily\bfseries\color{ink}Paper II · Mathematical supplement · 1 January 2027\hfill Miquel A. Perelló}\par
+\hd{S3}{Lemma 3.5. Recoding membership}
+Let $M$ be a model of $\ZFC$ and let $F,G:M\to M$ be class functions definable in $M$ such that $F(G(x))=x$ for every $x$ and $F^{-1}[A]$ is a set of $M$ for every set $A$ of $M$. Let $N$ be the structure with the same individuals as $M$ and the relation
+\[
+ x\eps y\iff x\in^M F(y).
+\]
+Then $N$ satisfies $C_2$, $C_3$, $C_4$, $C_5$ and $C_7$.
+\begin{proof}
+We reason inside $M$, which need be neither transitive nor externally well-founded. Sets, inverse images, operations and $\omega$ are those of $M$. The $\eps$-members of $y$ are the elements of $F(y)$. Thus every set $A$ is the collection of $\eps$-members of some individual, namely $G(A)$. It suffices to check that the collections required by the axioms are sets.
+
+\emph{$C_2$.} The collection is $\bigcup\{F(u):u\in F(x)\}$. \emph{$C_3$.} The condition on $z$ is $F(z)\subseteq F(x)$ and the collection is $F^{-1}[\Pow(F(x))]$, a set by hypothesis. \emph{$C_4$.} Define $e_0=G(\varnothing)$ and $e_{n+1}=G(F(e_n)\cup\{e_n\})$ by recursion on the natural numbers of $M$. The individual $e_0$ has no $\eps$-members, and the members of $e_{n+1}$ are those of $e_n$ together with $e_n$ itself, in the same sense. The individual $G(\{e_n:n\in\omega\})$ is a witness. \emph{$C_5$.} For each fixed formula, replacing each atom $u\eps v$ by $u\in F(v)$ gives a formula defining satisfaction in $N$ within $M$. No global truth predicate is needed. The collection is the image of the set $F(a)$ under a definable functional relation and hence a set by replacement in $M$. \emph{$C_7$.} Let $X$ be a family as in $C_7$ in the sense of $N$. The sets $F(x)$, for $x\in F(X)$, are nonempty and disjoint for distinct $x$. By choice in $M$ there is a set $T$ containing exactly one element of each, and $G(T)$ is the transversal.
+\end{proof}
+\hd{S4}{Theorem 4.6. Countermodels for the ten blocks}
+Each row gives the failed block, the construction in Paper I and the corresponding declaration in the namespace \Lean{Fonaments.Deu}. The last two columns concern the same property to be refuted. The witnesses may differ.
+\begin{center}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lll@{}}\toprule
+Block & Construction & Declaration\\\midrule
+$A_1$ & I.3.15 & \Lean{sepA1}\\
+$A_2$ & I.3.16 & \Lean{sepA2}\\
+$A_5$ & I.3.15 & \Lean{sepA5}\\
+$\Kb$ & I.3.17 & \Lean{sepK}\\
+\addlinespace
+$\Uu$ & I.3.11 & \Lean{sepA6}\\
+$\Pp$ & I.3.9 & \Lean{sepP}\\
+$\Dd$ & I.3.11 & \Lean{sepA10}\\
+$\Nn$ & I.3.9 & \Lean{sepA11}\\
+$\AC$ & I.3.13 & \Lean{sepA12}\\
+$\SR$ & I.3.12 & \Lean{sepSR}\\
+\bottomrule\end{tabular}
+\end{center}
+For $\AC$, Lean uses symmetric sets whose elements have finite support. For $\SR$, it uses sets covered by some iterated power set of the natural numbers and refutes the same instance as I.3.12. It also constructs the starting models for 4.6(b). The query \Lean{Concordanca-final.lean} checks the statements and axiom dependencies of the ten declarations and of \Lean{Deu.independencia}.
+
+\newpage
+{\small\sffamily\bfseries\color{ink}Paper II · Mathematical supplement · 1 January 2027\hfill Miquel A. Perelló}\par
+\hd{S5}{7.19. The parameter-free case}
+\textbf{Four steps.} In the \Lean{Separation} namespace the queries on \Lean{Conclusions} and \Lean{Complete23} give
+\begin{quote}\ttfamily\small
+allPoints : Input2\\
+finiteWitness : Input3\\
+noReturns : $\neg$ ReturnCondition\\
+noMutual : $\neg$ Nonempty Mutual
+\end{quote}
+The first two types were premises of \Lean{separation23}. Both now have proofs. The last two statements have no premises. The block predicates are \Lean{Deu.Val2} and \Lean{Tretze.Val} from the original package. A model of the second list must be nonempty. A model of the third list has named constants.
+
+\textbf{Points in the second theory.} \Lean{Rigid} applies $\SR$ with empty signature. Given distinct points $i,j:T\to I$ and a subterminal $V$, prescribe the fiber $V$ at $i$ and $T$ at every other point, up to isomorphism. Subterminality gives uniqueness of the isomorphism. If $z:Z\to T$ satisfies $z;i=z;j$, a section over $j$ gives an arrow $Z\to V$ by the pullback property at $i$.
+
+If $Z$ has no points, $z$ cannot be epic, since $\AC$ would supply a section. Thus two distinct points agree over $Z$. Taking the equalizer of any two points of the same object as $V$, we see that these points also agree over $Z$. The block $\Dd$ supplies a first object without points. From here \Lean{Detector} proves that points separate arrows and \Lean{Flip} realizes transpositions. The argument does not assume that the terminal object is a generator.
+
+\textbf{The witness for the third theory.} Take the category of internal categories over the base \Lean{extS0}, obtained by elementary descent in the package. \Lean{Triangle} builds the internal tables on three objects and fifteen arrows. For each second arrow there are five possible first arrows. The resulting 75 pairs form the pullback required for composition. \Lean{Sight} identifies the points and arrows seen from the first two constants. \Lean{Motion} realizes the rotation and checks the action of automorphisms. \Lean{Complete23} also checks that the object is distinct from all eight named individuals. The stabilizer and orbit argument of 7.18 now applies.
+
+\textbf{Returns.} \Lean{Uniform.Schemes} fixes the formulas for both domains, equality of classes, relations, names and the two return graphs before quantifying over models. Each free variable reads a coordinate or a constant. Include domain guards in each predicate and add a dummy coordinate if needed. \Lean{Realizes.quotient} proves that projection induces a bijection from the quotient to the interpreted model. The return graph reads an individual and a tuple of tuples. The passage to \Lean{Mutual} is proved in \Lean{Uniform.lean}. The final statement in the \Lean{Separation.Uniform} namespace is
+\begin{quote}\ttfamily\small
+noBiInterpretation : $\neg\exists s,$ Nonempty (BiInterpretation s)
+\end{quote}
+
+More generally, \Lean{overBase} gives the central element in $\Cat(\mathcal S)$ for any base equipped with \Lean{Extensiva} data whose terminal object is not initial and whose points separate arrows. For the second list, \Lean{overSecond} derives the last two properties from the blocks. This part certifies the existence of a central element of order three. Avoiding an arbitrary list of parameters requires the family of categories on the next page.
+
+\newpage
+{\small\sffamily\bfseries\color{ink}Paper II · Mathematical supplement · 1 January 2027\hfill Miquel A. Perelló}\par
+\hd{S5}{7.19. Finite parameters}
+The \Lean{Parameters} directory contains six proof modules. The final statement in namespace \Lean{Param} is
+\begin{quote}\ttfamily\small
+noParameterReturns : $\neg$ ParameterReturns
+\end{quote}
+The negated condition requires, for every model of the thirteen blocks with the eight constants, a nonempty model of the ten blocks and both definable returns. Formulas and parameters may be chosen separately for each model. Thus one model of the third theory for which this fails suffices.
+
+\textbf{The returns in 7.16(b).} \Lean{LocalReturns} adds the parameters to the individuals that automorphisms must fix. Given a finite list in the image, \Lean{finitePull} chooses representatives. Fixing their coordinates suffices to fix the list. In \Lean{Parameters.lean}, \Lean{ReturnMap} requires an isomorphism and a formula for its graph on tuples of tuples. The graph may have its own parameters. The lemmas \Lean{equiv} and \Lean{returnInj} give equivariance and injectivity on the respective stabilizers.
+
+\textbf{The four coordinate maps.} \Lean{Possible} allows two presentations $J,J'$ of the intermediate interpretation with the same parameters. It requires an injection from the second image into the first carrying the value of each representative to the value of that same representative. The bijection between two copies of the same quotient meets this requirement. The lemma \Lean{coordinates} shows that two automorphisms inducing the same action via $J$ do so via $J'$ as well. This suffices for \Lean{obstruction}.
+
+\textbf{The ten blocks.} \Lean{BlockTwo} proves \Lean{locked} for every nonempty model of the second list. The predicate \Lean{Blocked} expresses $(-)$ in 7.16. The witness $Q$ in the code can be enlarged by $P$ without losing the property. The lemma \Lean{anchors} supplies the split monomorphisms of 7.17.
+
+\textbf{The thirteen blocks.} \Lean{Many} encodes $n$ disjoint copies with $3n$ objects, $15n$ arrows and $75n$ composable pairs. \Lean{FreeOrbit} extends the rotation while avoiding the prescribed endpoints. In \Lean{BlockThree}, \Lean{Many.arbitrarily} proves \Lean{Near}, condition $(+)$, for $\Cat(\mathcal S)$ with \Lean{Extensiva} data, the category laws in the ambient category, a noninitial terminal object and separation by points in the base. The theorem \Lean{witnessThree} applies this to the specific base \Lean{extS0}.
+
+\textbf{Scope.} \Lean{noPair} rules out both returns with any model of the ten blocks, assuming $(+)$ for the other structure. The theorem \Lean{noParameterReturns} has no premises. Identifying the data for each $\Set(M)$, transporting the lists in 7.18 by 7.4, 7.3 and 7.7(a), and applying completeness in 7.19 are manual steps.
+
+\newpage
+{\small\sffamily\bfseries\color{ink}Paper II · Mathematical supplement · 1 January 2027\hfill Miquel A. Perelló}\par
+\hd{S6}{Further extensions of the verification}
+\textbf{7.10.} \Lean{II.Tags.Basis} takes extensionality, the strict linear ordering of ordinals by membership, the coding property below, one instance of separation and foundation. Coding requires each $x$ to belong to a transitive set $S$ such that each $y\in S$ has an ordinal label in a relation $r$ and no label names two distinct individuals. In $\ZFC$ take the transitive closure of $\{x\}$ and the graph of the inverse of the bijection in the proof of 7.10. The ordering of ordinals is the usual theorem of $\ZF$. Separation uses the instance of $C_5$ with output equal to input for the following property, with $r$ and $j(r)$ as parameters.
+
+An automorphism $j$ of finite order fixes the ordinals. Separate out those $y$ in $S$ for which some label of $y$ in $r$ is no longer a label of $y$ in $j(r)$. This subset contains every member of $S$ moved by $j$, by uniqueness of the individual bearing a given label. If it were nonempty, every member of a minimal element would be fixed, by transitivity of $S$. Extensionality would then fix the minimal element itself, contradicting loss of the label. Foundation is applied to an internal set, and $j$ itself is never used as an internal parameter. The first addendum proves \Lean{Seven.rigidity} directly from the seven blocks. It uses two columns of an internal chain fixed stage by stage to recognize the moved points.
+
+\textbf{7.11--7.14.} The formal proof avoids counting the points of finite coproducts. For each forbidden endpoint that is a retract of a base object with a point, choose one such object. In the third theory the chosen objects are discrete, and the retraction condition is checked in the ambient category. Their finite product $G$ has a point and each factor is a retract of it. The list also includes a representative of the terminal object.
+
+By Cantor's diagonal argument, no arrow $G\to\Pow(G)$ is surjective on points. Hence $\Pow(G)$ is not a retract of $G$. It has a point classifying the whole subobject, and must have another, since otherwise a constant arrow would be surjective on points. Thus no object isomorphic to $\Pow(G)$ is a forbidden endpoint. Transport a transposition to a representative of its class and apply the conjugation of 7.11. For 7.14 use also the invariance of the graph of the map on representatives.
+
+\textbf{8.9.} In the second addendum, \Lean{PaperII.criterion2} and \Lean{criterion3} relate admissibility of each disjunction to provability of the translated sentence in its target theory. Enumeration searches for a typed representative and a proof of equivalence. \Lean{PaperII.viaBase} derives the result under two sufficient hypotheses for 8.4(a). \Lean{GraphSound} requires a corresponding model of $T_1$ for every model of $T_2$. \Lean{GraphCover} requires every model of $T_1$ to be represented by such a base equipped with the \Lean{Extensiva} data. The graph constructions in 6.5 and 7.1 justify these inputs in the text.
+
+\textbf{Reproduction.} Unpack \Lean{Article-II-89-Lean.zip} and run \Lean{sh verify.sh} in the extracted directory with Lean 4.37.1. The script rebuilds the base and both addenda. Each addendum includes a \Lean{Checks} directory with the types and axiom dependencies.
+\end{document}
