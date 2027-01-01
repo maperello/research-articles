@@ -3,7 +3,7 @@
 **The Category of Categories in First-Order Logic**
 Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants
 
-Miquel A. Perelló · 31 December 2026
+Miquel A. Perelló · Version 1 · 31 December 2026
 
 | Document | Read online | PDF | TeX source |
 |---|---|---|---|

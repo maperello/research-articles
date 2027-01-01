@@ -2,7 +2,7 @@
 
 **Admissibility and the Limits of Definable Returns in Three First-Order Foundations**
 
-Miquel A. Perelló · 1 January 2027
+Miquel A. Perelló · Version 1 · 1 January 2027
 
 | Document | Read online | PDF | TeX source |
 |---|---|---|---|

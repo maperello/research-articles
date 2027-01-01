@@ -39,13 +39,13 @@
 \newcommand{\Lean}[1]{\texttt{\small #1}}
 \title{Admissibility and the Limits of Definable Returns in Three First-Order Foundations}
 \author{Miquel A. Perelló}
-\date{\normalsize Publication date\enspace$\cdot$\enspace 1 January 2027}
+\date{\normalsize Version 1\enspace$\cdot$\enspace Publication date\enspace$\cdot$\enspace 1 January 2027}
 \hypersetup{pdftitle={Admissibility and the Limits of Definable Returns in Three First-Order Foundations},pdfauthor={Miquel A. Perelló},pdflang={en}}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-Which sentences transfer between the theories of sets, maps, and categories and functors? We use Shulman's correspondence between models of $\ZFC$ and of $\ETCS$ with replacement of contexts, and the return with constants of Paper~I. For each sentence of either categorical language we construct a typed sentence. The original sentence is admissible exactly when the theory proves it equivalent to the one constructed. We prove maximality of this fragment and reduce provability in $\ZFC$ to admissibility. The three theories are mutually interpretable. For the two categorical theories, stabilizers of finite tuples distinguish any pair of models and rule out simultaneous definability of the two return isomorphisms. If $\ZFC$ is consistent, admissibility is undecidable and no two of the three theories are bi-interpretable, even with finitely many parameters. We also study independence of the presentations by blocks and prove that, over $\Gamma$, deleting $\mathrm H_2$ from relativized structural replacement is equivalent to retaining the schema and adding relativized choice.
+Which sentences transfer between the theories of sets, maps, and categories and functors? We use Shulman's correspondence between models of $\ZFC$ and of $\ETCS$ with replacement of contexts, and the return with constants of~\cite{partI}. For each sentence of either categorical language we construct a typed sentence. The original sentence is admissible exactly when the theory proves it equivalent to the one constructed. We prove maximality of this fragment and reduce provability in $\ZFC$ to admissibility. The three theories are mutually interpretable. For the two categorical theories, stabilizers of finite tuples distinguish any pair of models and rule out simultaneous definability of the two return isomorphisms. If $\ZFC$ is consistent, admissibility is undecidable and no two of the three theories are bi-interpretable, even with finitely many parameters. We also study independence of the presentations by blocks and prove that, over $\Gamma$, deleting $\mathrm H_2$ from relativized structural replacement is equivalent to retaining the schema and adding relativized choice.
 \end{abstract}
 \tableofcontents
 \section{Introduction}
@@ -129,7 +129,7 @@ Invariance and typing \cite[§6]{makkai}. & Explicit representatives, maximality
 \addlinespace
 Action on ordinals \cite[4.9]{enayat} and the automorphism method. & Obstruction to definable functors (\ref{co:noequiv}) and separation of $T_2$ and $T_3$ with finite parameters (\ref{th:separacio23}).\\
 \addlinespace
-Classical countermodels and constructions from Paper~I. & Independence by blocks (\ref{th:indep1}, \ref{th:indep2}) and the effect of deleting $\mathrm H_2$ (§\ref{ap:h2}).\\
+Classical countermodels and constructions from~\cite{partI}. & Independence by blocks (\ref{th:indep1}, \ref{th:indep2}) and the effect of deleting $\mathrm H_2$ (§\ref{ap:h2}).\\
 \addlinespace
 \bottomrule
 \end{longtable}
@@ -145,7 +145,7 @@ Section~\ref{sec:marc} sets out the common framework. Sections~\ref{sec:classica
 
 Statements whose headings refer to \cite{partI} are taken from that paper and given without proof. In Lemma~\ref{le:kappa} the reference applies only to (a). We prove (b) here. A reference of the form I.$n$ is to result or section $n$ of \cite{partI}.
 
-\emph{Dependencies.} Theorem~\ref{th:esquemes} allows us to apply Shulman's theorem to $\Sigma_2$ in Theorem~\ref{th:vm}. The returns \ref{th:retornM}, \ref{th:retornS} and \ref{th:retornC} give the converses for transfer and the admissibility criterion. These arguments do not depend on the independence matrices. Paper~I does not depend on this paper.
+\emph{Dependencies.} Theorem~\ref{th:esquemes} allows us to apply Shulman's theorem to $\Sigma_2$ in Theorem~\ref{th:vm}. The returns \ref{th:retornM}, \ref{th:retornS} and \ref{th:retornC} give the converses for transfer and the admissibility criterion. These arguments do not depend on the independence matrices. The paper~\cite{partI} does not depend on this one.
 
 \section{Logical and metatheoretical framework}\label{sec:marc}
 
@@ -1460,7 +1460,7 @@ Independence for $\Sigma_1$, the comparison of schemas, the identification of gr
 \emph{Use of artificial intelligence tools.} The author directed the preparation of this article. ChatGPT (OpenAI) and Claude (Anthropic) assisted with drafting, searching for and checking prior work, writing the Lean code, reviewing the proofs and translating the article into English. The author takes responsibility for the text, proofs, citations and correspondence between statements and certificates. The test using a central element of order three and the finite category in Lemma~\ref{le:centre3} originated in an AI-assisted review. This appendix specifies the scope of formal verification.
 
 \small\begin{thebibliography}{99}\small\setlength{\itemsep}{1.6pt}\setlength{\parsep}{0pt}
-\bibitem[I]{partI} M.~A.~Perelló, “The Category of Categories in First-Order Logic. Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants,” companion paper, 31 December 2026.
+\bibitem[I]{partI} M.~A.~Perelló, “The Category of Categories in First-Order Logic. Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants,” companion paper, version 1, 31 December 2026, \url{https://github.com/maperello/research-articles/tree/main/article-I}.
 \bibitem{abian} A.~Abian and S.~LaMacchia, “On the consistency and independence of some set-theoretical axioms,” \emph{Notre Dame Journal of Formal Logic} 19 (1978), 155--158.
 \bibitem{blanc} G.~Blanc, “Équivalence naturelle et formules logiques en théorie des catégories,” \emph{Archiv für mathematische Logik und Grundlagenforschung} 19 (1978), 131--137.
 \bibitem{cole} J.~C.~Cole, “Categories of sets and models of set theory,” in \emph{The Proceedings of the Bertrand Russell Memorial Conference (Uldum, 1971)}, Bertrand Russell Memorial Logic Conference, Leeds, 1973, 351--399.

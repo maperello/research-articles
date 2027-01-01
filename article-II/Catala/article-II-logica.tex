@@ -39,7 +39,7 @@
 \newcommand{\Lean}[1]{\texttt{\small #1}}
 \title{Admissibilitat i límits dels retorns definibles en tres fonamentacions de primer ordre}
 \author{Miquel A. Perelló}
-\date{\normalsize Data de publicació\enspace$\cdot$\enspace 1 de gener de 2027}
+\date{\normalsize Versió 1\enspace$\cdot$\enspace Data de publicació\enspace$\cdot$\enspace 1 de gener de 2027}
 \hypersetup{pdftitle={Admissibilitat i límits dels retorns definibles en tres fonamentacions de primer ordre},pdfauthor={Miquel A. Perelló},pdflang={ca}}
 \LoadMicrotypeFile{LatinModernRoman}
 \usepackage{newunicodechar}
@@ -47,7 +47,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Quines sentències es poden traslladar entre la teoria de conjunts, la d'aplicacions i la de categories i functors? Partim de la correspondència de Shulman entre models de $\ZFC$ i d'$\ETCS$ amb reemplaçament de contextos i del retorn amb constants de l'article~I. Per a cada sentència dels dos llenguatges categòrics construïm una sentència tipada. La sentència inicial és admissible si i només si la teoria en demostra l'equivalència amb la construïda. Provem la maximalitat d'aquest fragment i hi reduïm la demostrabilitat en $\ZFC$. Les tres teories són mútuament interpretables. Per a les dues teories categòriques, els estabilitzadors de tuples finites distingeixen qualsevol parella de models i impedeixen que tots dos isomorfismes de retorn siguin definibles alhora. Si $\ZFC$ és consistent, l'admissibilitat és indecidible i cap parella de les tres teories no és biinterpretable, ni amb paràmetres finits. També estudiem la independència de les presentacions per blocs i provem que, sobre $\Gamma$, suprimir $\mathrm H_2$ de la substitució estructural relativitzada equival a mantenir l'esquema i afegir-hi l'elecció relativitzada.
+Quines sentències es poden traslladar entre la teoria de conjunts, la d'aplicacions i la de categories i functors? Partim de la correspondència de Shulman entre models de $\ZFC$ i d'$\ETCS$ amb reemplaçament de contextos i del retorn amb constants de~\cite{partI}. Per a cada sentència dels dos llenguatges categòrics construïm una sentència tipada. La sentència inicial és admissible si i només si la teoria en demostra l'equivalència amb la construïda. Provem la maximalitat d'aquest fragment i hi reduïm la demostrabilitat en $\ZFC$. Les tres teories són mútuament interpretables. Per a les dues teories categòriques, els estabilitzadors de tuples finites distingeixen qualsevol parella de models i impedeixen que tots dos isomorfismes de retorn siguin definibles alhora. Si $\ZFC$ és consistent, l'admissibilitat és indecidible i cap parella de les tres teories no és biinterpretable, ni amb paràmetres finits. També estudiem la independència de les presentacions per blocs i provem que, sobre $\Gamma$, suprimir $\mathrm H_2$ de la substitució estructural relativitzada equival a mantenir l'esquema i afegir-hi l'elecció relativitzada.
 \end{abstract}
 \tableofcontents
 \section{Introducció}
@@ -131,7 +131,7 @@ Invariància i tipatge \cite[§6]{makkai}. & Representants explícits, maximalit
 \addlinespace
 Acció sobre els ordinals \cite[4.9]{enayat} i mètode dels automorfismes. & Obstrucció als functors definibles (\ref{co:noequiv}) i separació de $T_2$ i $T_3$ amb paràmetres finits (\ref{th:separacio23}).\\
 \addlinespace
-Contramodels clàssics i construccions de l'article~I. & Independència per blocs (\ref{th:indep1}, \ref{th:indep2}) i efecte de suprimir $\mathrm H_2$ (§\ref{ap:h2}).\\
+Contramodels clàssics i construccions de~\cite{partI}. & Independència per blocs (\ref{th:indep1}, \ref{th:indep2}) i efecte de suprimir $\mathrm H_2$ (§\ref{ap:h2}).\\
 \addlinespace
 \bottomrule
 \end{longtable}
@@ -147,7 +147,7 @@ L'apartat~\ref{sec:marc} fixa el marc comú. Els apartats~\ref{sec:classica}--\r
 
 Els enunciats que porten al títol una remissió a \cite{partI} són d'aquell article, i els donem sense prova. Al lema~\ref{le:kappa} la remissió afecta només (a), i aquí provem (b). Una remissió de la forma I.$n$ és a l'enunciat o a l'apartat $n$ de \cite{partI}.
 
-\emph{Dependències.} El teorema~\ref{th:esquemes} permet aplicar el teorema de Shulman a $\Sigma_2$ en el teorema~\ref{th:vm}. Els retorns \ref{th:retornM}, \ref{th:retornS} i \ref{th:retornC} donen els recíprocs de la transferència i el criteri d'admissibilitat. Cap d'aquests passos no depèn de les matrius d'independència. L'article~I no depèn d'aquest article.
+\emph{Dependències.} El teorema~\ref{th:esquemes} permet aplicar el teorema de Shulman a $\Sigma_2$ en el teorema~\ref{th:vm}. Els retorns \ref{th:retornM}, \ref{th:retornS} i \ref{th:retornC} donen els recíprocs de la transferència i el criteri d'admissibilitat. Cap d'aquests passos no depèn de les matrius d'independència. L'article~\cite{partI} no depèn d'aquest.
 
 \section{Marc lògic i metateòric}\label{sec:marc}
 
@@ -1462,7 +1462,7 @@ La independència de $\Sigma_1$, la comparació d'esquemes, la identificació de
 \emph{Ús d'eines d'intel·ligència artificial.} L'autor ha dirigit l'elaboració d'aquest article. Ha comptat amb l'ajut de ChatGPT (OpenAI) i Claude (Anthropic) per a la redacció, la cerca i el contrast d'antecedents bibliogràfics, l'escriptura del codi Lean, la revisió de les demostracions i la traducció a l'anglès. L'autor assumeix la responsabilitat del text, les demostracions, les citacions i la correspondència entre els enunciats i els certificats. El criteri de l'element central d'ordre tres i la categoria finita del lema~\ref{le:centre3} provenen d'una revisió amb l'ajut d'intel·ligència artificial. Aquest apèndix especifica l'abast de la verificació formal.
 
 \small\begin{thebibliography}{99}\small\setlength{\itemsep}{1.6pt}\setlength{\parsep}{0pt}
-\bibitem[I]{partI} M.~A.~Perelló, «La categoria de les categories en primer ordre. Independència de tretze blocs i reconstrucció amb vuit constants», article complementari, 31 de desembre de 2026.
+\bibitem[I]{partI} M.~A.~Perelló, «La categoria de les categories en primer ordre. Independència de tretze blocs i reconstrucció amb vuit constants», article complementari, versió 1, 31 de desembre de 2026, \url{https://github.com/maperello/research-articles/tree/main/article-I}.
 \bibitem{abian} A.~Abian i S.~LaMacchia, «On the consistency and independence of some set-theoretical axioms», \emph{Notre Dame Journal of Formal Logic} 19 (1978), 155--158.
 \bibitem{blanc} G.~Blanc, «Équivalence naturelle et formules logiques en théorie des catégories», \emph{Archiv für mathematische Logik und Grundlagenforschung} 19 (1978), 131--137.
 \bibitem{cole} J.~C.~Cole, «Categories of sets and models of set theory», a \emph{The Proceedings of the Bertrand Russell Memorial Conference (Uldum, 1971)}, Bertrand Russell Memorial Logic Conference, Leeds, 1973, 351--399.
